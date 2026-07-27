@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { Loader2 } from "lucide-react"
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger"
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger" | "gradient"
   size?: "sm" | "md" | "lg" | "xl"
   asChild?: boolean
   loading?: boolean
@@ -22,18 +22,19 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
 
-          variant === "primary" && "bg-primary text-white hover:bg-primary-dark focus-visible:ring-primary shadow-sm hover:shadow-md",
-          variant === "secondary" && "bg-secondary text-white hover:bg-primary focus-visible:ring-secondary shadow-sm hover:shadow-md",
-          variant === "outline" && "border-2 border-primary text-primary hover:bg-primary hover:text-white focus-visible:ring-primary",
-          variant === "ghost" && "text-primary hover:bg-light-green focus-visible:ring-primary",
+          variant === "primary" && "bg-primary text-white hover:bg-primary-dark focus-visible:ring-primary shadow-sm hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98]",
+          variant === "secondary" && "bg-secondary text-white hover:bg-secondary-dark focus-visible:ring-secondary shadow-sm hover:shadow-lg hover:shadow-secondary/20 active:scale-[0.98]",
+          variant === "gradient" && "bg-gradient-to-r from-primary to-secondary text-white hover:shadow-lg hover:shadow-primary/20 focus-visible:ring-primary active:scale-[0.98]",
+          variant === "outline" && "border-2 border-border text-text hover:border-primary hover:text-primary focus-visible:ring-primary bg-white hover:bg-primary/5",
+          variant === "ghost" && "text-text-secondary hover:text-primary hover:bg-primary/5 focus-visible:ring-primary",
           variant === "danger" && "bg-danger text-white hover:bg-red-600 focus-visible:ring-red-500 shadow-sm",
 
-          size === "sm" && "h-9 px-3 text-sm rounded-lg",
-          size === "md" && "h-10 px-4 text-sm rounded-xl",
+          size === "sm" && "h-9 px-4 text-sm rounded-lg",
+          size === "md" && "h-11 px-5 text-sm rounded-xl",
           size === "lg" && "h-12 px-6 text-base rounded-xl",
-          size === "xl" && "h-14 px-8 text-lg rounded-xl",
+          size === "xl" && "h-14 px-8 text-lg rounded-2xl",
 
           className
         )}

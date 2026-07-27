@@ -4,11 +4,13 @@ export default function robots(): MetadataRoute.Robots {
   const baseUrl = process.env.NEXT_PUBLIC_URL || "https://edvols.com"
 
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/"],
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/login", "/checkout", "/success"],
+      },
+    ],
     sitemap: `${baseUrl}/sitemap.xml`,
   }
 }

@@ -1,81 +1,119 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useState, useEffect, useCallback } from "react"
+import { motion, AnimatePresence } from "framer-motion"
 import { Section, SectionHeader, SectionBackground } from "@/components/ui/section"
 import { AnimatedSection } from "@/components/ui/animated-section"
-import { Quote } from "lucide-react"
-
-const testimonials = [
-  {
-    name: "Priya Sharma",
-    role: "CSE, Tier 2 College",
-    quote: "EDVOLS completely changed how I prepare for placements. The AI feedback after every mock interview helped me fix mistakes I didn't even know I was making. Landed a 12 LPA offer.",
-    score: "12 LPA",
-    color: "bg-primary",
-  },
-  {
-    name: "Arun Kumar",
-    role: "ECE Final Year",
-    quote: "The personalized practice sessions made all the difference. EDVOLS knew exactly where I was weak and kept pushing me there until I improved. It's like having a personal placement coach 24/7.",
-    score: "9 LPA",
-    color: "bg-secondary",
-  },
-  {
-    name: "Neha Patel",
-    role: "IT Graduate",
-    quote: "What I love most is the confidence tracking. Seeing my scores go up interview after interview kept me motivated. I felt truly prepared when I walked into the actual interview.",
-    score: "15 LPA",
-    color: "bg-primary",
-  },
-  {
-    name: "Rahul Verma",
-    role: "ME, Tier 3 College",
-    quote: "Coming from a Tier 3 college, I never thought I'd crack a top company. EDVOLS leveled the playing field. The AI doesn't care where you study — it just makes you better.",
-    score: "8 LPA",
-    color: "bg-secondary",
-  },
-]
+import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react"
+import { TESTIMONIALS } from "@/lib/constants"
+import { cn } from "@/lib/utils"
 
 export function TestimonialsSection() {
+  const [current, setCurrent] = useState(0)
+  const [direction, setDirection] = useState(0)
+
+  const next = useCallback(() => {
+    setDirection(1)
+    setCurrent((prev) => (prev + 1) % TESTIMONIALS.length)
+  }, [])
+
+  const prev = useCallback(() => {
+    setDirection(-1)
+    setCurrent((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
+  }, [])
+
+  useEffect(() => {
+    const interval = setInterval(next, 5000)
+    return () => clearInterval(interval)
+  }, [next])
+
+  const variants = {
+    enter: (dir: number) => ({ x: dir > 0 ? 200 : -200, opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (dir: number) => ({ x: dir > 0 ? -200 : 200, opacity: 0 }),
+  }
+
   return (
-    <Section className="bg-white">
+    <Section id="testimonials" className="bg-white">
       <SectionBackground variant="grid" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection>
-          <SectionHeader
-            title="Real Students, Real Results"
-            subtitle="Hear from students who cracked their dream placements with EDVOLS"
-          />
-        </AnimatedSection>
+        <SectionHeader
+          badge="Success Stories"
+          title="Real Students, Real Results"
+          subtitle="Hear from students and institutions who transformed their placement journey with EDVOLS."
+        />
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={t.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              whileHover={{ y: -4 }}
-              className="relative bg-light-green rounded-2xl p-6 card-shadow border border-border"
-            >
-              <Quote size={20} className="text-primary/20 absolute top-4 right-4" />
-              <div className="flex items-center gap-3 mb-3">
-                <div className={`w-10 h-10 ${t.color} rounded-xl flex items-center justify-center text-white font-bold text-sm`}>
-                  {t.name.split(" ").map(n => n[0]).join("")}
-                </div>
-                <div>
-                  <h4 className="font-bold text-primary text-sm">{t.name}</h4>
-                  <p className="text-[11px] text-muted">{t.role}</p>
-                </div>
-                <div className="ml-auto bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
-                  {t.score}
-                </div>
+        <AnimatedSection>
+          <div className="max-w-3xl mx-auto">
+            <div className="relative min-h-[280px]">
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={current}
+                  custom={direction}
+                  variants={variants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="absolute inset-0"
+                >
+                  <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-3xl p-8 md:p-10 border border-primary/10">
+                    <Quote size={32} className="text-primary/20 mb-4" />
+                    <p className="text-lg md:text-xl text-text leading-relaxed mb-6 italic">
+                      &ldquo;{TESTIMONIALS[current].quote}&rdquo;
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className={`w-12 h-12 ${TESTIMONIALS[current].color} rounded-xl flex items-center justify-center text-white font-bold text-sm`}>
+                          {TESTIMONIALS[current].avatar}
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-text">{TESTIMONIALS[current].name}</h4>
+                          <p className="text-sm text-text-secondary">{TESTIMONIALS[current].role}</p>
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-xl px-4 py-2 card-shadow text-center">
+                        <div className="flex items-center gap-0.5 mb-0.5">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} size={12} className="text-yellow-400 fill-yellow-400" />
+                          ))}
+                        </div>
+                        <div className="text-sm font-bold text-text">{TESTIMONIALS[current].score}</div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="flex items-center justify-center gap-4 mt-8">
+              <button
+                onClick={prev}
+                className="w-10 h-10 bg-white rounded-xl card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <div className="flex gap-2">
+                {TESTIMONIALS.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i) }}
+                    className={cn(
+                      "w-2.5 h-2.5 rounded-full transition-all duration-300",
+                      i === current ? "bg-primary w-8" : "bg-border hover:bg-primary/30"
+                    )}
+                  />
+                ))}
               </div>
-              <p className="text-sm text-muted leading-relaxed italic">&ldquo;{t.quote}&rdquo;</p>
-            </motion.div>
-          ))}
-        </div>
+              <button
+                onClick={next}
+                className="w-10 h-10 bg-white rounded-xl card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+        </AnimatedSection>
       </div>
     </Section>
   )

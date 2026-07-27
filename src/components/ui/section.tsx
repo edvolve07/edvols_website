@@ -15,8 +15,8 @@ export function Section({ children, className, id, dark }: SectionProps) {
     <section
       id={id}
       className={cn(
-        "relative py-20 md:py-28",
-        dark && "bg-primary text-white",
+        "relative py-24 md:py-32",
+        dark && "bg-slate-900 text-white",
         className
       )}
     >
@@ -30,25 +30,39 @@ export function SectionHeader({
   subtitle,
   center = true,
   light = false,
+  badge,
 }: {
   title: string
   subtitle?: string
   center?: boolean
   light?: boolean
+  badge?: string
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
       className={cn("max-w-3xl mb-16", center && "mx-auto text-center")}
     >
-      <h2 className={cn("text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight", light ? "text-white" : "text-text")}>
+      {badge && (
+        <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-5">
+          <span className="text-sm font-medium text-primary">{badge}</span>
+        </div>
+      )}
+      <h2 className={cn(
+        "text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-balance",
+        light ? "text-white" : "text-text"
+      )}>
         {title}
       </h2>
       {subtitle && (
-        <p className={cn("mt-4 text-lg md:text-xl leading-relaxed max-w-2xl", center && "mx-auto", light ? "text-white/70" : "text-muted")}>
+        <p className={cn(
+          "mt-5 text-lg md:text-xl leading-relaxed max-w-2xl",
+          center && "mx-auto",
+          light ? "text-white/60" : "text-text-secondary"
+        )}>
           {subtitle}
         </p>
       )}

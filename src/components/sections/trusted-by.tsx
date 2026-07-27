@@ -1,18 +1,14 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { Building2, GraduationCap, Users, School } from "lucide-react"
 
 const TRUSTED_ENTITIES = [
-  "Engineering Colleges",
-  "Universities",
-  "Training Institutes",
-  "Placement Cells",
-  "Coaching Institutes",
-  "Engineering Colleges",
-  "Universities",
-  "Training Institutes",
-  "Placement Cells",
-  "Coaching Institutes",
+  { name: "Engineering Colleges", icon: Building2 },
+  { name: "Universities", icon: GraduationCap },
+  { name: "Training Institutes", icon: School },
+  { name: "Placement Cells", icon: Users },
+  { name: "Coaching Centers", icon: Building2 },
 ]
 
 export function TrustedBy() {
@@ -23,23 +19,23 @@ export function TrustedBy() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center text-sm font-medium text-muted mb-8"
+          className="text-center text-sm font-medium text-muted mb-10 uppercase tracking-wider"
         >
-          TRUSTED BY EDUCATIONAL INSTITUTIONS NATIONWIDE
+          Trusted by leading educational institutions nationwide
         </motion.p>
 
         <div className="relative overflow-hidden">
-          <div className="flex gap-16 animate-slide-scroll">
-            {TRUSTED_ENTITIES.map((name, i) => (
+          <div className="flex gap-20 animate-slide-scroll">
+            {[...TRUSTED_ENTITIES, ...TRUSTED_ENTITIES, ...TRUSTED_ENTITIES].map((entity, i) => (
               <div
-                key={`${name}-${i}`}
+                key={`${entity.name}-${i}`}
                 className="flex-shrink-0 flex items-center gap-3"
               >
-                <div className="w-10 h-10 bg-light-green rounded-xl flex items-center justify-center">
-                  <div className="w-5 h-5 bg-primary rounded" />
+                <div className="w-11 h-11 bg-primary/5 rounded-xl flex items-center justify-center">
+                  <entity.icon size={20} className="text-primary" />
                 </div>
-                <span className="text-lg font-semibold text-primary whitespace-nowrap">
-                  {name}
+                <span className="text-lg font-semibold text-text whitespace-nowrap">
+                  {entity.name}
                 </span>
               </div>
             ))}

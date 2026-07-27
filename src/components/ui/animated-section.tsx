@@ -1,7 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { useInView } from "framer-motion"
+import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 
 interface AnimatedSectionProps {
@@ -18,14 +17,14 @@ export function AnimatedSection({
   direction = "up",
 }: AnimatedSectionProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-50px" })
+  const isInView = useInView(ref, { once: true, margin: "-80px" })
 
   const getInitial = () => {
     switch (direction) {
-      case "up": return { opacity: 0, y: 40 }
-      case "down": return { opacity: 0, y: -40 }
-      case "left": return { opacity: 0, x: -40 }
-      case "right": return { opacity: 0, x: 40 }
+      case "up": return { opacity: 0, y: 50 }
+      case "down": return { opacity: 0, y: -50 }
+      case "left": return { opacity: 0, x: -50 }
+      case "right": return { opacity: 0, x: 50 }
       case "none": return { opacity: 0 }
     }
   }
@@ -35,7 +34,7 @@ export function AnimatedSection({
       ref={ref}
       initial={getInitial()}
       animate={isInView ? { opacity: 1, y: 0, x: 0 } : getInitial()}
-      transition={{ duration: 0.6, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ duration: 0.7, delay, ease: [0.25, 0.1, 0.25, 1] }}
       className={className}
     >
       {children}
@@ -46,14 +45,14 @@ export function AnimatedSection({
 export function StaggerContainer({
   children,
   className,
-  staggerDelay = 0.1,
+  staggerDelay = 0.08,
 }: {
   children: React.ReactNode
   className?: string
   staggerDelay?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-50px" })
+  const isInView = useInView(ref, { once: true, margin: "-80px" })
 
   return (
     <motion.div
@@ -85,8 +84,8 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] } },
+        hidden: { opacity: 0, y: 30 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] } },
       }}
       className={className}
     >
