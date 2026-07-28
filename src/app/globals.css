@@ -1,27 +1,32 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #123D32;
-  --color-primary-dark: #0D2B24;
-  --color-primary-light: #1A5743;
-  --color-secondary: #2F7D5B;
-  --color-secondary-dark: #256A4A;
-  --color-accent: #2F7D5B;
-  --color-accent-light: #3D9E73;
-  --color-light-green: #EAF5F0;
-  --color-background: #F8FAF8;
+  --color-primary: #1B4332;
+  --color-primary-dark: #143328;
+  --color-primary-light: #2D6A4F;
+  --color-secondary: #52B788;
+  --color-secondary-dark: #40916C;
+  --color-accent: #52B788;
+  --color-accent-light: #74C69D;
+  --color-mint: #95D5B2;
+  --color-light-green: #D8F3DC;
+  --color-charcoal: #0D1117;
+  --color-charcoal-light: #161B22;
+  --color-charcoal-mid: #21262D;
+  --color-background: #FAFBFC;
   --color-white: #FFFFFF;
-  --color-text: #1B1B1B;
-  --color-text-secondary: #4A5568;
-  --color-border: #E2E8E5;
-  --color-border-light: #F0F4F2;
-  --color-muted: #6B7280;
-  --color-success: #2F7D5B;
+  --color-text: #0D1117;
+  --color-text-secondary: #656D76;
+  --color-text-tertiary: #8B949E;
+  --color-border: #D0D7DE;
+  --color-border-light: #E6EDF3;
+  --color-muted: #656D76;
+  --color-success: #52B788;
   --color-warning: #F59E0B;
   --color-danger: #EF4444;
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 * {
@@ -37,6 +42,12 @@ body {
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 .glass {
@@ -50,45 +61,45 @@ body {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(226, 232, 229, 0.6);
+  border: 1px solid rgba(208, 215, 222, 0.6);
 }
 
 .glass-dark {
-  background: rgba(18, 61, 50, 0.8);
+  background: rgba(27, 67, 50, 0.8);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .card-shadow {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .card-shadow-md {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 10px 20px -2px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
 }
 
 .card-shadow-lg {
-  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.06), 0 20px 50px -4px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 20px 50px -4px rgba(0, 0, 0, 0.06);
 }
 
 .card-shadow-glow {
-  box-shadow: 0 0 0 1px rgba(47, 125, 91, 0.05), 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 10px 20px -2px rgba(47, 125, 91, 0.08);
+  box-shadow: 0 0 0 1px rgba(27, 67, 50, 0.05), 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 10px 20px -2px rgba(27, 67, 50, 0.08);
 }
 
 .hero-gradient {
-  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(47, 125, 91, 0.15), transparent);
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(82, 183, 136, 0.12), transparent);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #123D32, #2F7D5B);
+  background: linear-gradient(135deg, #1B4332, #52B788);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-text-accent {
-  background: linear-gradient(135deg, #2F7D5B, #123D32);
+  background: linear-gradient(135deg, #52B788, #1B4332);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -104,11 +115,35 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, #123D32, #2F7D5B);
+  background: linear-gradient(135deg, #1B4332, #52B788);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(27, 67, 50, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 67, 50, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dot-bg {
+  background-image: radial-gradient(circle, rgba(27, 67, 50, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark-dot-bg {
+  background-image: radial-gradient(circle, rgba(82, 183, 136, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 @keyframes float {
@@ -132,9 +167,14 @@ body {
   100% { background-position: 0% 50%; }
 }
 
-@keyframes counter {
-  from { --num: 0; }
-  to { --num: var(--target); }
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
 }
 
 .animate-float {
@@ -158,14 +198,42 @@ body {
   animation: gradient-shift 6s ease infinite;
 }
 
+.animate-terminal-blink {
+  animation: terminal-blink 1s step-end infinite;
+}
+
 .text-balance {
   text-wrap: balance;
 }
 
 .mesh-gradient {
   background:
-    radial-gradient(at 0% 0%, rgba(47, 125, 91, 0.1) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(18, 61, 50, 0.06) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(47, 125, 91, 0.04) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(18, 61, 50, 0.04) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, rgba(82, 183, 136, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(27, 67, 50, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(82, 183, 136, 0.03) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(27, 67, 50, 0.03) 0px, transparent 50%);
+}
+
+.mono-number {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.terminal-cursor::after {
+  content: '█';
+  animation: terminal-blink 1s step-end infinite;
+  color: var(--color-secondary);
+}
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
 }

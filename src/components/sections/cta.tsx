@@ -1,61 +1,78 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ArrowRight, Play } from "lucide-react"
+import { ArrowRight, Building2, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { AnimatedSection } from "@/components/ui/animated-section"
 
 export function CTASection() {
   return (
-    <section className="relative py-24 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary-dark to-secondary" />
-      <div className="absolute inset-0 opacity-10"
-        style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: "32px 32px" }}
-      />
+    <section className="relative py-24 overflow-hidden bg-charcoal">
+      <div className="absolute inset-0 dark-dot-bg opacity-40" />
+      <div className="absolute inset-0 dark-grid-bg opacity-20" />
 
-      {[
-        { x: "10%", y: "20%", size: "w-64 h-64", delay: 0 },
-        { x: "80%", y: "70%", size: "w-80 h-80", delay: 1 },
-        { x: "50%", y: "30%", size: "w-48 h-48", delay: 2 },
-      ].map((orb, i) => (
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-secondary/20 to-transparent" />
+
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          key={i}
-          animate={{ y: [0, -15, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: orb.delay }}
-          className={`absolute ${orb.size} bg-white/5 rounded-full blur-3xl`}
-          style={{ left: orb.x, top: orb.y }}
-        />
-      ))}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-5 text-balance">
+            Ready to get placed?
+          </h2>
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Choose your path. Start preparing today.
+          </p>
+        </motion.div>
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <AnimatedSection>
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
+        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <motion.a
+            href="https://app.edvols.in/signup?plan=advanced"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            whileHover={{ y: -2 }}
+            className="group bg-charcoal-light border border-white/10 rounded-lg p-8 text-left hover:border-secondary/30 transition-all duration-200"
           >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 text-balance">
-              Ready to Become Placement Ready?
-            </h2>
-            <p className="text-lg text-white/70 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Join thousands of students preparing for placements using AI-powered interviews, programming practice, aptitude tests, communication evaluation, resume optimization, and structured placement journeys.
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-4">
-              <a href="https://app.edvols.in/signup?plan=advanced" target="_blank" rel="noopener noreferrer">
-                <Button variant="secondary" size="xl" icon={<ArrowRight size={18} />}>
-                  Start Your Journey
-                </Button>
-              </a>
-              <a href="/enterprise">
-                <Button variant="ghost" size="xl" className="text-white border border-white/20 hover:bg-white/10" icon={<Play size={18} />}>
-                  Book Demo
-                </Button>
-              </a>
+            <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-5">
+              <User size={24} className="text-secondary" />
             </div>
-          </motion.div>
-        </AnimatedSection>
+            <h3 className="text-xl font-bold text-white mb-2">Individual Student</h3>
+            <p className="text-sm text-slate-400 mb-5 leading-relaxed">
+              24 AI interviews, coding practice, aptitude tests, resume builder, and analytics. Start from ₹199/month.
+            </p>
+            <div className="flex items-center gap-2 text-secondary text-sm font-semibold group-hover:gap-3 transition-all">
+              Start Free Trial <ArrowRight size={16} />
+            </div>
+          </motion.a>
+
+          <motion.a
+            href="/enterprise"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            whileHover={{ y: -2 }}
+            className="group bg-charcoal-light border border-white/10 rounded-lg p-8 text-left hover:border-secondary/30 transition-all duration-200"
+          >
+            <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-5">
+              <Building2 size={24} className="text-secondary" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-2">Institution / Placement Cell</h3>
+            <p className="text-sm text-slate-400 mb-5 leading-relaxed">
+              Bulk access for students, department analytics, placement tracking, and role-based dashboards.
+            </p>
+            <div className="flex items-center gap-2 text-secondary text-sm font-semibold group-hover:gap-3 transition-all">
+              Request Demo <ArrowRight size={16} />
+            </div>
+          </motion.a>
+        </div>
       </div>
     </section>
   )

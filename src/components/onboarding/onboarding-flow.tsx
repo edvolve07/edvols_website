@@ -442,7 +442,6 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                   variant="primary"
                   onClick={handleNext}
                   icon={<ArrowRight size={16} />}
-                  iconPosition="right"
                 >
                   {currentStep === 0 ? "Get Started" : "Continue"}
                 </Button>

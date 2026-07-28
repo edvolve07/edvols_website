@@ -3,7 +3,8 @@
 import { motion } from "framer-motion"
 
 interface Skill {
-  name: string
+  name?: string
+  skill?: string
   score: number
   level: number
   trend: "improving" | "stable" | "declining"
@@ -104,7 +105,7 @@ export function SkillRadar({ skills, size = 200, delay = 0 }: SkillRadarProps) {
                 dominantBaseline="middle"
                 className="text-xs fill-text-secondary"
               >
-                {skill.name.length > 8 ? skill.name.slice(0, 8) + "..." : skill.name}
+                {(skill.name || skill.skill || "").length > 8 ? (skill.name || skill.skill || "").slice(0, 8) + "..." : (skill.name || skill.skill || "")}
               </text>
             </g>
           )
@@ -113,13 +114,13 @@ export function SkillRadar({ skills, size = 200, delay = 0 }: SkillRadarProps) {
 
       <div className="flex flex-wrap gap-3 mt-4 pt-4 border-t border-border-light">
         {skills.map((skill) => (
-          <div key={skill.name} className="flex items-center gap-2">
+          <div key={skill.name || skill.skill} className="flex items-center gap-2">
             <div
               className="w-2 h-2 rounded-full"
               style={{ backgroundColor: trendColors[skill.trend] }}
             />
             <span className="text-xs text-text-secondary">
-              {skill.name}: {skill.score}%
+              {skill.name || skill.skill}: {skill.score}%
             </span>
           </div>
         ))}

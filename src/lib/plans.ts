@@ -255,7 +255,6 @@ export const INDIVIDUAL_DURATIONS: DurationConfig[] = [
         priceLabel: "₹549",
         period: "/month",
         description: "Full access with cross questioning and AI coach",
-        popular: true,
         tagline: "Everything in Intermediate, plus:",
         features: [
           "Everything in Intermediate",
@@ -328,7 +327,6 @@ export const INDIVIDUAL_DURATIONS: DurationConfig[] = [
         priceLabel: "₹849",
         period: "/quarter",
         description: "Full preparation with AI Memory Engine",
-        popular: true,
         tagline: "Everything in Intermediate, plus:",
         features: [
           "Everything in Intermediate",

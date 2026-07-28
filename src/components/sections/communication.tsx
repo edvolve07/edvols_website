@@ -2,86 +2,151 @@
 
 import { motion } from "framer-motion"
 import { MessageSquare, Mic, Users, Mail, Headphones } from "lucide-react"
-import { Section, SectionHeader, SectionBackground } from "@/components/ui/section"
-import { ProductScreenshot } from "@/components/ui/product-screenshot"
 
 const skills = [
-  { icon: MessageSquare, title: "English Communication", desc: "Improve fluency, grammar, and vocabulary with AI-powered conversation practice.", color: "#123D32" },
-  { icon: Mic, title: "HR Communication", desc: "Practice professional communication for HR rounds — elevator pitch, behavioral responses, and more.", color: "#2F7D5B" },
-  { icon: Users, title: "Group Discussion", desc: "Simulate group discussions with AI participants. Practice initiating, summarizing, and countering points.", color: "#1A5743" },
-  { icon: Mail, title: "Email Writing", desc: "Craft professional emails — follow-ups, thank-you notes, and formal business communication.", color: "#123D32" },
-  { icon: Headphones, title: "AI Feedback", desc: "Get instant feedback on pronunciation, fluency, tone, and clarity with our AI speech analyzer.", color: "#2F7D5B" },
+  { icon: MessageSquare, title: "English Communication", desc: "Improve fluency, grammar, and vocabulary with AI-powered conversation practice.", color: "#1B4332" },
+  { icon: Mic, title: "HR Communication", desc: "Practice professional communication for HR rounds — elevator pitch, behavioral responses.", color: "#2F7D5B" },
+  { icon: Users, title: "Group Discussion", desc: "Simulate group discussions with AI participants. Practice initiating, summarizing, countering.", color: "#1A5743" },
+  { icon: Mail, title: "Email Writing", desc: "Craft professional emails — follow-ups, thank-you notes, formal business communication.", color: "#123D32" },
+  { icon: Headphones, title: "AI Feedback", desc: "Get instant feedback on pronunciation, fluency, tone, and clarity.", color: "#2F7D5B" },
 ]
 
 export function CommunicationSection() {
   return (
-    <Section className="bg-white">
-      <SectionBackground variant="grid" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge="Communication"
-          title="Communicate with Confidence"
-          subtitle="AI-powered communication practice covering English fluency, HR communication, group discussions, and more."
-        />
+    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
+      <div className="absolute inset-0 grid-bg opacity-30" />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
-          <div className="grid md:grid-cols-2 gap-6">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
+          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
+            <span className="text-xs font-medium text-primary font-mono">COMMUNICATION</span>
+          </div>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+            Communicate with <span className="gradient-text">confidence</span>
+          </h2>
+          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+            AI-powered communication practice covering English fluency, HR communication, group discussions, and more.
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Skills list */}
+          <div className="space-y-3">
             {skills.map((skill, i) => (
               <motion.div
                 key={skill.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                whileHover={{ y: -4 }}
-                className="bg-white rounded-2xl p-6 card-shadow border border-border group"
+                className="flex items-start gap-4 group p-4 rounded-lg hover:bg-background transition-colors"
               >
                 <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
                   style={{ backgroundColor: skill.color + "10" }}
                 >
-                  <skill.icon size={22} style={{ color: skill.color }} />
+                  <skill.icon size={18} style={{ color: skill.color }} />
                 </div>
-                <h3 className="text-lg font-bold text-text mb-2">{skill.title}</h3>
-                <p className="text-sm text-text-secondary leading-relaxed">{skill.desc}</p>
+                <div>
+                  <h4 className="text-sm font-bold text-text mb-0.5">{skill.title}</h4>
+                  <p className="text-xs text-text-secondary leading-relaxed">{skill.desc}</p>
+                </div>
               </motion.div>
             ))}
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.4 }}
-              className="bg-gradient-to-br from-primary to-secondary rounded-2xl p-6 text-white flex flex-col justify-between"
-            >
-              <div>
-                <h3 className="text-lg font-bold mb-2">AI Speech Analysis</h3>
-                <p className="text-sm text-white/80 leading-relaxed">Our AI analyzes your speech for pronunciation, fluency, confidence, and clarity — giving you actionable feedback in real-time.</p>
+          {/* Coded speech analysis mockup */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            <div className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden">
+              {/* Browser chrome */}
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+                </div>
+                <div className="flex-1 flex justify-center">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono">
+                    app.edvols.in/communication/session
+                  </div>
+                </div>
               </div>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="flex -space-x-2">
-                  {["F", "P", "C"].map((letter, i) => (
-                    <div key={i} className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold border-2 border-white/30">
-                      {letter}
+
+              <div className="p-5">
+                {/* Session header */}
+                <div className="flex items-center justify-between mb-5">
+                  <div>
+                    <div className="text-xs font-mono font-bold text-text-tertiary">COMMUNICATION PRACTICE</div>
+                    <div className="text-[10px] text-text-tertiary mt-0.5">HR Communication · Session 3</div>
+                  </div>
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 bg-secondary/10 rounded">
+                    <div className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+                    <span className="text-[10px] font-mono font-bold text-secondary">REC</span>
+                  </div>
+                </div>
+
+                {/* Waveform */}
+                <div className="bg-background rounded-lg p-4 mb-4 border border-border-light">
+                  <div className="flex items-end gap-[3px] h-16 justify-center">
+                    {[...Array(40)].map((_, i) => (
+                      <div
+                        key={i}
+                        className="w-1.5 bg-secondary/30 rounded-full"
+                        style={{
+                          height: `${Math.random() * 60 + 10}%`,
+                          backgroundColor: i > 30 ? "#52B788" : undefined,
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <div className="text-center mt-2 text-[10px] font-mono text-text-tertiary">00:42 / 02:00</div>
+                </div>
+
+                {/* AI Analysis */}
+                <div className="space-y-3 mb-4">
+                  <div className="text-[10px] font-mono font-bold text-text-tertiary uppercase tracking-wider">AI Analysis</div>
+                  
+                  {[
+                    { label: "Fluency", score: 82, color: "#1B4332" },
+                    { label: "Pronunciation", score: 76, color: "#52B788" },
+                    { label: "Confidence", score: 71, color: "#2D6A4F" },
+                    { label: "Clarity", score: 88, color: "#40916C" },
+                  ].map((metric) => (
+                    <div key={metric.label}>
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-[11px] text-text-secondary">{metric.label}</span>
+                        <span className="text-[11px] font-mono font-bold" style={{ color: metric.color }}>{metric.score}%</span>
+                      </div>
+                      <div className="h-1.5 bg-border-light rounded-full overflow-hidden">
+                        <div className="h-full rounded-full" style={{ width: `${metric.score}%`, backgroundColor: metric.color }} />
+                      </div>
                     </div>
                   ))}
                 </div>
-                <span className="text-sm text-white/80">Fluency • Pronunciation • Confidence</span>
-              </div>
-            </motion.div>
-          </div>
 
-          <div>
-            <ProductScreenshot
-              title="Communication Practice Session"
-              image="/product-images/communication/session.png"
-              alt="EDVOLS Communication Practice Interface"
-              caption="AI-powered feedback on pronunciation, fluency, and clarity"
-              highlight="AI Feedback"
-            />
-          </div>
+                {/* Feedback */}
+                <div className="p-3 bg-secondary/5 rounded-lg border border-secondary/10">
+                  <div className="text-[10px] font-mono font-bold text-secondary mb-1">AI FEEDBACK</div>
+                  <p className="text-[11px] text-text-secondary leading-relaxed">
+                    Good fluency and clarity. Consider pausing more between sentences for emphasis. Your pronunciation of technical terms is excellent — keep practicing the &quot;th&quot; sounds.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
-    </Section>
+    </section>
   )
 }

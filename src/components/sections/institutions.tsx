@@ -1,14 +1,20 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Building2, BarChart3, Users, ArrowRight, Shield, Globe } from "lucide-react"
+import { Building2, BarChart3, Users, ArrowRight, Shield } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ProductScreenshot } from "@/components/ui/product-screenshot"
 
 const stats = [
   { value: "200+", label: "Institutions" },
   { value: "20K+", label: "Students" },
   { value: "95%", label: "Readiness" },
+]
+
+const departmentData = [
+  { name: "CSE", students: 240, avg: 84, ready: 78 },
+  { name: "ECE", students: 180, avg: 79, ready: 71 },
+  { name: "EEE", students: 120, avg: 76, ready: 68 },
+  { name: "ME", students: 150, avg: 72, ready: 62 },
 ]
 
 export function InstitutionsSection() {
@@ -26,7 +32,7 @@ export function InstitutionsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-full px-4 py-1.5 mb-5">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded px-4 py-1.5 mb-5">
               <Building2 size={14} className="text-green-400" />
               <span className="text-sm font-medium text-white/80">For Institutions</span>
             </div>
@@ -46,7 +52,7 @@ export function InstitutionsSection() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
                 >
-                  <div className="text-3xl font-bold text-white">{stat.value}</div>
+                  <div className="text-3xl font-bold text-white font-mono">{stat.value}</div>
                   <div className="text-sm text-white/50">{stat.label}</div>
                 </motion.div>
               ))}
@@ -91,19 +97,106 @@ export function InstitutionsSection() {
             </div>
           </motion.div>
 
+          {/* Coded institution dashboard mockup */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <ProductScreenshot
-              title="Institution Dashboard"
-              image="/product-images/institution/dashboard.png"
-              alt="EDVOLS Institution Management Dashboard"
-              caption="Complete institution control with analytics and student management"
-              highlight="Enterprise"
-            />
+            <div className="bg-white rounded-lg border border-border card-shadow-lg overflow-hidden">
+              {/* Browser chrome */}
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+                </div>
+                <div className="flex-1 flex justify-center">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono">
+                    app.edvols.in/admin/dashboard
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex min-h-[340px]">
+                {/* Sidebar */}
+                <div className="w-[140px] bg-charcoal border-r border-white/5 p-3 hidden md:block">
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="w-6 h-6 bg-secondary rounded flex items-center justify-center">
+                      <span className="text-charcoal text-[10px] font-bold font-mono">E</span>
+                    </div>
+                    <span className="text-[10px] font-bold text-white">EDVOLS</span>
+                  </div>
+                  <nav className="space-y-0.5">
+                    {["Dashboard", "Students", "Departments", "Reports", "Settings"].map((item, i) => (
+                      <div
+                        key={item}
+                        className={`flex items-center gap-2 px-2 py-1.5 rounded text-[10px] ${
+                          i === 0 ? "bg-secondary/15 text-secondary" : "text-slate-400"
+                        }`}
+                      >
+                        {item}
+                      </div>
+                    ))}
+                  </nav>
+                </div>
+
+                {/* Main content */}
+                <div className="flex-1 p-4 bg-background">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <div className="text-xs font-bold text-text">Institution Dashboard</div>
+                      <div className="text-[9px] text-text-tertiary">VIT Vellore · Placement Cell</div>
+                    </div>
+                    <div className="px-2 py-1 bg-secondary text-white rounded text-[9px] font-mono">Admin</div>
+                  </div>
+
+                  {/* Stats */}
+                  <div className="grid grid-cols-3 gap-2 mb-4">
+                    {[
+                      { label: "Total Students", value: "690", color: "#1B4332" },
+                      { label: "Avg. Readiness", value: "76%", color: "#52B788" },
+                      { label: "Placement Rate", value: "78%", color: "#2D6A4F" },
+                    ].map((stat) => (
+                      <div key={stat.label} className="bg-white rounded p-2 border border-border-light">
+                        <div className="text-[8px] text-text-tertiary">{stat.label}</div>
+                        <div className="text-sm font-bold font-mono" style={{ color: stat.color }}>{stat.value}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Department table */}
+                  <div className="bg-white rounded border border-border-light overflow-hidden">
+                    <div className="px-3 py-2 border-b border-border-light">
+                      <span className="text-[9px] font-mono font-bold text-text-tertiary">DEPARTMENT PERFORMANCE</span>
+                    </div>
+                    <div className="divide-y divide-border-light">
+                      {departmentData.map((dept) => (
+                        <div key={dept.name} className="flex items-center gap-3 px-3 py-2">
+                          <span className="text-[10px] font-mono font-bold text-text w-10">{dept.name}</span>
+                          <span className="text-[10px] text-text-secondary flex-1">{dept.students} students</span>
+                          <div className="w-16">
+                            <div className="h-1 bg-border rounded-full overflow-hidden">
+                              <div className="h-full bg-secondary rounded-full" style={{ width: `${dept.avg}%` }} />
+                            </div>
+                          </div>
+                          <span className="text-[10px] font-mono font-bold text-secondary w-8 text-right">{dept.avg}%</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Data privacy note */}
+            <div className="mt-4 flex items-center gap-2 px-3 py-2 bg-white/5 rounded border border-white/10">
+              <Shield size={12} className="text-green-400 flex-shrink-0" />
+              <span className="text-[10px] text-white/50 font-mono">
+                All data encrypted at rest and in transit · SOC 2 Type II · GDPR compliant
+              </span>
+            </div>
           </motion.div>
         </div>
       </div>

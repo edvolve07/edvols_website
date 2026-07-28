@@ -11,9 +11,9 @@ import { Mail, Phone, MapPin, Clock, Send, Check, ExternalLink, MessageCircle, G
 import { motion } from "framer-motion"
 
 const CONTACT_INFO = [
-  { icon: Mail, label: "Support Email", value: "support@edvols.com", href: "mailto:support@edvols.com", sub: "We respond within 24 hours" },
-  { icon: Mail, label: "Sales Email", value: "sales@edvols.com", href: "mailto:sales@edvols.com", sub: "For enterprise inquiries" },
-  { icon: Phone, label: "Phone", value: "+91 98765 43210", href: "tel:+919876543210", sub: "Mon - Sat, 9 AM - 6 PM" },
+  { icon: Mail, label: "Support Email", value: "info@edvols.in", href: "mailto:info@edvols.in", sub: "We respond within 24 hours" },
+  { icon: Mail, label: "Alternate Email", value: "edvols.tech@gmail.com", href: "mailto:edvols.tech@gmail.com", sub: "For enterprise inquiries" },
+  { icon: Phone, label: "Phone", value: "+91 90193 82425", href: "tel:+919019382425", sub: "Mon - Sat, 9 AM - 6 PM" },
   { icon: MapPin, label: "Office", value: "Bengaluru, Karnataka, India", sub: "INDIA" },
   { icon: Clock, label: "Business Hours", value: "Monday - Saturday", sub: "9:00 AM - 6:00 PM IST" },
 ]

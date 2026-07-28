@@ -16,7 +16,7 @@ export function Section({ children, className, id, dark }: SectionProps) {
       id={id}
       className={cn(
         "relative py-24 md:py-32",
-        dark && "bg-slate-900 text-white",
+        dark && "bg-charcoal text-white",
         className
       )}
     >
@@ -40,26 +40,26 @@ export function SectionHeader({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
       className={cn("max-w-3xl mb-16", center && "mx-auto text-center")}
     >
       {badge && (
-        <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-5">
-          <span className="text-sm font-medium text-primary">{badge}</span>
+        <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
+          <span className="text-xs font-medium text-primary font-mono">{badge}</span>
         </div>
       )}
       <h2 className={cn(
-        "text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-balance",
+        "text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-balance leading-[1.1]",
         light ? "text-white" : "text-text"
       )}>
         {title}
       </h2>
       {subtitle && (
         <p className={cn(
-          "mt-5 text-lg md:text-xl leading-relaxed max-w-2xl",
+          "mt-5 text-base md:text-lg leading-relaxed max-w-2xl",
           center && "mx-auto",
           light ? "text-white/60" : "text-text-secondary"
         )}>
@@ -77,13 +77,10 @@ export function SectionBackground({ variant = "grid" }: { variant?: "grid" | "do
         <div className="absolute inset-0 hero-gradient" />
       )}
       {variant === "grid" && (
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, #123D32 1px, transparent 0)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
+        <div className="absolute inset-0 grid-bg opacity-40" />
+      )}
+      {variant === "dots" && (
+        <div className="absolute inset-0 dot-bg opacity-40" />
       )}
     </div>
   )

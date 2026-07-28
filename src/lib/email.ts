@@ -19,7 +19,7 @@ export interface EmailOptions {
 export async function sendEmail(options: EmailOptions) {
   try {
     await transporter.sendMail({
-      from: `"EDVOLS" <${process.env.SMTP_USER || "noreply@edvols.com"}>`,
+      from: `"EDVOLS" <${process.env.SMTP_USER || "info@edvols.in"}>`,
       ...options,
     })
     return { success: true }
@@ -94,7 +94,7 @@ export function getWelcomeEmail(params: {
         </div>
         <div class="footer">
           <p>EDVOLS - AI Powered Career Readiness Platform</p>
-          <p>Need help? Contact support@edvols.com</p>
+          <p>Need help? Contact info@edvols.in</p>
         </div>
       </div>
     </body>

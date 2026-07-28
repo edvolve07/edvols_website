@@ -4,6 +4,8 @@ import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { HeroSection } from "@/components/sections/hero"
 import { TrustedBy } from "@/components/sections/trusted-by"
+import { AdaptiveIntelligence } from "@/components/sections/adaptive-intelligence"
+import { ProductShowcase } from "@/components/sections/product-showcase"
 import { FeaturesSection } from "@/components/sections/features"
 import { PlacementJourney } from "@/components/sections/placement-journey"
 import { AIInterviewSection } from "@/components/sections/ai-interview"
@@ -25,10 +27,12 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection />
         <TrustedBy />
+        <AdaptiveIntelligence />
+        <ProductShowcase />
         <FeaturesSection />
-        <PlacementJourney />
         <AIInterviewSection />
         <ProgrammingSection />
+        <PlacementJourney />
         <AptitudeSection />
         <CommunicationSection />
         <ResumeSection />

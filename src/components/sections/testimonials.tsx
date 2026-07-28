@@ -2,9 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Section, SectionHeader, SectionBackground } from "@/components/ui/section"
-import { AnimatedSection } from "@/components/ui/animated-section"
-import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react"
+import { Quote, ChevronLeft, ChevronRight, BadgeCheck } from "lucide-react"
 import { TESTIMONIALS } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
@@ -23,7 +21,7 @@ export function TestimonialsSection() {
   }, [])
 
   useEffect(() => {
-    const interval = setInterval(next, 5000)
+    const interval = setInterval(next, 6000)
     return () => clearInterval(interval)
   }, [next])
 
@@ -34,87 +32,166 @@ export function TestimonialsSection() {
   }
 
   return (
-    <Section id="testimonials" className="bg-white">
-      <SectionBackground variant="grid" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge="Success Stories"
-          title="Real Students, Real Results"
-          subtitle="Hear from students and institutions who transformed their placement journey with EDVOLS."
-        />
+    <section id="testimonials" className="relative py-24 md:py-32 bg-background overflow-hidden">
+      <div className="absolute inset-0 grid-bg opacity-30" />
 
-        <AnimatedSection>
-          <div className="max-w-3xl mx-auto">
-            <div className="relative min-h-[280px]">
-              <AnimatePresence mode="wait" custom={direction}>
-                <motion.div
-                  key={current}
-                  custom={direction}
-                  variants={variants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="absolute inset-0"
-                >
-                  <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-3xl p-8 md:p-10 border border-primary/10">
-                    <Quote size={32} className="text-primary/20 mb-4" />
-                    <p className="text-lg md:text-xl text-text leading-relaxed mb-6 italic">
-                      &ldquo;{TESTIMONIALS[current].quote}&rdquo;
-                    </p>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-12 h-12 ${TESTIMONIALS[current].color} rounded-xl flex items-center justify-center text-white font-bold text-sm`}>
-                          {TESTIMONIALS[current].avatar}
-                        </div>
-                        <div>
-                          <h4 className="font-bold text-text">{TESTIMONIALS[current].name}</h4>
-                          <p className="text-sm text-text-secondary">{TESTIMONIALS[current].role}</p>
-                        </div>
-                      </div>
-                      <div className="bg-white rounded-xl px-4 py-2 card-shadow text-center">
-                        <div className="flex items-center gap-0.5 mb-0.5">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} size={12} className="text-yellow-400 fill-yellow-400" />
-                          ))}
-                        </div>
-                        <div className="text-sm font-bold text-text">{TESTIMONIALS[current].score}</div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="flex items-center justify-center gap-4 mt-8">
-              <button
-                onClick={prev}
-                className="w-10 h-10 bg-white rounded-xl card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <div className="flex gap-2">
-                {TESTIMONIALS.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i) }}
-                    className={cn(
-                      "w-2.5 h-2.5 rounded-full transition-all duration-300",
-                      i === current ? "bg-primary w-8" : "bg-border hover:bg-primary/30"
-                    )}
-                  />
-                ))}
-              </div>
-              <button
-                onClick={next}
-                className="w-10 h-10 bg-white rounded-xl card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
+          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
+            <span className="text-xs font-medium text-primary font-mono">SUCCESS STORIES</span>
           </div>
-        </AnimatedSection>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+            Real students. <span className="gradient-text">Real results.</span>
+          </h2>
+          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+            Verified outcomes from students and institutions across India.
+          </p>
+        </motion.div>
+
+        {/* Masonry-style grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+          {/* Featured testimonial - spans 2 columns */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.05 }}
+            className="md:col-span-2 bg-white rounded-lg border border-border p-6 card-shadow-md"
+          >
+            <Quote size={20} className="text-primary/15 mb-3" />
+            <p className="text-base text-text leading-relaxed mb-5">
+              &ldquo;{TESTIMONIALS[0].quote}&rdquo;
+            </p>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className={`w-10 h-10 ${TESTIMONIALS[0].color} rounded-lg flex items-center justify-center text-white font-bold text-xs font-mono`}>
+                  {TESTIMONIALS[0].avatar}
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <h4 className="font-bold text-text text-sm">{TESTIMONIALS[0].name}</h4>
+                    <BadgeCheck size={13} className="text-secondary" />
+                  </div>
+                  <p className="text-xs text-text-secondary">{TESTIMONIALS[0].role}</p>
+                </div>
+              </div>
+              <div className="bg-primary/5 border border-primary/10 rounded-lg px-3 py-2 text-center">
+                <div className="text-sm font-bold text-primary font-mono">{TESTIMONIALS[0].score}</div>
+                <div className="text-[9px] text-text-tertiary font-mono">PLACED</div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Regular testimonials */}
+          {TESTIMONIALS.slice(1, 4).map((testimonial, i) => (
+            <motion.div
+              key={testimonial.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
+              className="bg-white rounded-lg border border-border p-5 card-shadow"
+            >
+              <Quote size={16} className="text-primary/15 mb-2" />
+              <p className="text-xs text-text leading-relaxed mb-4">
+                &ldquo;{testimonial.quote}&rdquo;
+              </p>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-white font-bold text-[10px] font-mono`}>
+                    {testimonial.avatar}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1">
+                      <h4 className="font-bold text-text text-xs">{testimonial.name}</h4>
+                      <BadgeCheck size={11} className="text-secondary" />
+                    </div>
+                    <p className="text-[10px] text-text-secondary">{testimonial.role}</p>
+                  </div>
+                </div>
+                <div className="bg-primary/5 border border-primary/10 rounded px-2 py-1 text-center">
+                  <div className="text-xs font-bold text-primary font-mono">{testimonial.score}</div>
+                  <div className="text-[8px] text-text-tertiary font-mono">
+                    {testimonial.type === "student" ? "PLACED" : "OUTCOME"}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+
+          {/* Bottom row - 2 regular + institution quote */}
+          {TESTIMONIALS.slice(4).map((testimonial, i) => (
+            <motion.div
+              key={testimonial.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.2 + i * 0.06 }}
+              className={cn(
+                "bg-white rounded-lg border border-border p-5 card-shadow",
+                i === 0 && "md:col-span-1"
+              )}
+            >
+              <Quote size={16} className="text-primary/15 mb-2" />
+              <p className="text-xs text-text leading-relaxed mb-4">
+                &ldquo;{testimonial.quote}&rdquo;
+              </p>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-white font-bold text-[10px] font-mono`}>
+                    {testimonial.avatar}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1">
+                      <h4 className="font-bold text-text text-xs">{testimonial.name}</h4>
+                      <BadgeCheck size={11} className="text-secondary" />
+                    </div>
+                    <p className="text-[10px] text-text-secondary">{testimonial.role}</p>
+                  </div>
+                </div>
+                <div className="bg-primary/5 border border-primary/10 rounded px-2 py-1 text-center">
+                  <div className="text-xs font-bold text-primary font-mono">{testimonial.score}</div>
+                  <div className="text-[8px] text-text-tertiary font-mono">OUTCOME</div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Carousel controls */}
+        <div className="flex items-center justify-center gap-4">
+          <button
+            onClick={prev}
+            className="w-9 h-9 bg-white rounded-lg card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <div className="flex gap-1.5">
+            {TESTIMONIALS.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i) }}
+                className={cn(
+                  "h-1.5 rounded-full transition-all duration-300",
+                  i === current ? "bg-primary w-6" : "bg-border hover:bg-primary/30 w-1.5"
+                )}
+              />
+            ))}
+          </div>
+          <button
+            onClick={next}
+            className="w-9 h-9 bg-white rounded-lg card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
       </div>
-    </Section>
+    </section>
   )
 }
