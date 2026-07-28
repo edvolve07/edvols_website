@@ -97,7 +97,7 @@ export function Dashboard({ user, progress }: DashboardProps) {
   ]
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -233,11 +233,11 @@ export function Dashboard({ user, progress }: DashboardProps) {
               />
             </div>
 
-            <div className="bg-gradient-to-r from-primary to-primary-dark rounded-2xl p-6 text-white">
+            <div className="bg-gradient-to-r from-primary to-primary-dark rounded-2xl p-6 text-text">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-semibold mb-1">Continue Your Journey</h3>
-                  <p className="text-white/80 text-sm">
+                  <p className="text-text/80 text-sm">
                     You're on Level {progress.currentLevel}. Complete {progress.levels[progress.currentLevel - 1]?.interviewsRequired - progress.levels[progress.currentLevel - 1]?.interviewsCompleted || 0} more interviews to unlock the next level.
                   </p>
                 </div>

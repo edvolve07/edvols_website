@@ -12,7 +12,7 @@ const features = [
 
 export function ResumeSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Coded resume mockup */}
@@ -25,14 +25,14 @@ export function ResumeSection() {
           >
             <div className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden">
               {/* Browser chrome */}
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
                 <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
                     app.edvols.in/resume/builder
                   </div>
                 </div>
@@ -40,7 +40,7 @@ export function ResumeSection() {
 
               <div className="flex min-h-[340px]">
                 {/* Resume preview */}
-                <div className="flex-1 p-4 border-r border-border/50">
+                <div className="flex-1 p-4 border-r border-border">
                   <div className="bg-white rounded border border-border p-4 text-[10px] space-y-3">
                     <div className="text-center border-b border-border pb-2">
                       <div className="text-sm font-bold text-text">Priya Sharma</div>
@@ -63,7 +63,7 @@ export function ResumeSection() {
                 </div>
 
                 {/* ATS Analysis panel */}
-                <div className="w-[180px] p-4 bg-background">
+                <div className="w-[180px] p-4 bg-white-mid">
                   <div className="text-[10px] font-mono font-bold text-text-tertiary uppercase tracking-wider mb-3">ATS Analysis</div>
                   
                   {/* Overall score */}

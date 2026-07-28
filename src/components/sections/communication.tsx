@@ -45,7 +45,7 @@ export function CommunicationSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="flex items-start gap-4 group p-4 rounded-lg hover:bg-background transition-colors"
+                className="flex items-start gap-4 group p-4 rounded-lg hover:bg-white transition-colors"
               >
                 <div
                   className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
@@ -70,14 +70,14 @@ export function CommunicationSection() {
           >
             <div className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden">
               {/* Browser chrome */}
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
                 <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
                     app.edvols.in/communication/session
                   </div>
                 </div>
@@ -87,7 +87,7 @@ export function CommunicationSection() {
                 {/* Session header */}
                 <div className="flex items-center justify-between mb-5">
                   <div>
-                    <div className="text-xs font-mono font-bold text-text-tertiary">COMMUNICATION PRACTICE</div>
+                    <div className="text-xs font-mono font-bold text-text-secondary">COMMUNICATION PRACTICE</div>
                     <div className="text-[10px] text-text-tertiary mt-0.5">HR Communication · Session 3</div>
                   </div>
                   <div className="flex items-center gap-1.5 px-2.5 py-1 bg-secondary/10 rounded">
@@ -97,7 +97,7 @@ export function CommunicationSection() {
                 </div>
 
                 {/* Waveform */}
-                <div className="bg-background rounded-lg p-4 mb-4 border border-border-light">
+                <div className="bg-white-mid rounded-lg p-4 mb-4 border border-border-light">
                   <div className="flex items-end gap-[3px] h-16 justify-center">
                     {[...Array(40)].map((_, i) => (
                       <div
@@ -115,7 +115,7 @@ export function CommunicationSection() {
 
                 {/* AI Analysis */}
                 <div className="space-y-3 mb-4">
-                  <div className="text-[10px] font-mono font-bold text-text-tertiary uppercase tracking-wider">AI Analysis</div>
+                  <div className="text-[10px] font-mono font-bold text-text-secondary uppercase tracking-wider">AI Analysis</div>
                   
                   {[
                     { label: "Fluency", score: 82, color: "#1B4332" },

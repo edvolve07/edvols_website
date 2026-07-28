@@ -72,7 +72,7 @@ const branches = [
 
 export function EngineeringSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-background overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
       <div className="absolute inset-0 grid-bg" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -119,7 +119,7 @@ export function EngineeringSection() {
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {branch.companies.map((c) => (
-                      <span key={c} className="text-[10px] font-mono font-medium bg-charcoal/5 text-text-secondary px-2 py-0.5 rounded">
+                      <span key={c} className="text-[10px] font-mono font-medium bg-gray-50/80 text-text-secondary px-2 py-0.5 rounded">
                         {c}
                       </span>
                     ))}
@@ -136,7 +136,7 @@ export function EngineeringSection() {
                 ))}
               </div>
 
-              <div className="bg-charcoal/3 border border-border rounded-lg p-4">
+              <div className="bg-white border border-border rounded-lg p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider">Sample Question</span>
                 </div>

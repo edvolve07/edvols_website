@@ -32,7 +32,7 @@ export function TestimonialsSection() {
   }
 
   return (
-    <section id="testimonials" className="relative py-24 md:py-32 bg-background overflow-hidden">
+    <section id="testimonials" className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -70,7 +70,7 @@ export function TestimonialsSection() {
             </p>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 ${TESTIMONIALS[0].color} rounded-lg flex items-center justify-center text-white font-bold text-xs font-mono`}>
+                <div className={`w-10 h-10 ${TESTIMONIALS[0].color} rounded-lg flex items-center justify-center text-text font-bold text-xs font-mono`}>
                   {TESTIMONIALS[0].avatar}
                 </div>
                 <div>
@@ -104,7 +104,7 @@ export function TestimonialsSection() {
               </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-white font-bold text-[10px] font-mono`}>
+                  <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-text font-bold text-[10px] font-mono`}>
                     {testimonial.avatar}
                   </div>
                   <div>
@@ -144,7 +144,7 @@ export function TestimonialsSection() {
               </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-white font-bold text-[10px] font-mono`}>
+                  <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-text font-bold text-[10px] font-mono`}>
                     {testimonial.avatar}
                   </div>
                   <div>

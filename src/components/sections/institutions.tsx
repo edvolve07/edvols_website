@@ -19,7 +19,7 @@ const departmentData = [
 
 export function InstitutionsSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-slate-900 overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
       <div className="absolute inset-0 opacity-10"
         style={{ backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0)`, backgroundSize: "40px 40px" }}
       />
@@ -32,14 +32,14 @@ export function InstitutionsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded px-4 py-1.5 mb-5">
+            <div className="inline-flex items-center gap-2 bg-gray-100/80 border border-gray-200/60 rounded px-4 py-1.5 mb-5">
               <Building2 size={14} className="text-green-400" />
-              <span className="text-sm font-medium text-white/80">For Institutions</span>
+              <span className="text-sm font-medium text-text/80">For Institutions</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.1] text-balance mb-5">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-text leading-[1.1] text-balance mb-5">
               Enterprise placement management
             </h2>
-            <p className="text-lg text-white/60 leading-relaxed mb-8">
+            <p className="text-lg text-text/60 leading-relaxed mb-8">
               Comprehensive dashboards, analytics, and management tools for colleges, universities, and training institutes.
             </p>
 
@@ -52,8 +52,8 @@ export function InstitutionsSection() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
                 >
-                  <div className="text-3xl font-bold text-white font-mono">{stat.value}</div>
-                  <div className="text-sm text-white/50">{stat.label}</div>
+                  <div className="text-3xl font-bold text-text font-mono">{stat.value}</div>
+                  <div className="text-sm text-text/50">{stat.label}</div>
                 </motion.div>
               ))}
             </div>
@@ -72,12 +72,12 @@ export function InstitutionsSection() {
                   transition={{ duration: 0.4, delay: 0.4 + i * 0.08 }}
                   className="flex items-center gap-3 group"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white/10 transition-colors">
+                  <div className="w-9 h-9 rounded-lg bg-gray-50/80 border border-gray-200/60 flex items-center justify-center flex-shrink-0 group-hover:bg-gray-100/80 transition-colors">
                     <item.icon size={16} className="text-green-400" />
                   </div>
                   <div>
-                    <span className="text-sm font-semibold text-white">{item.title}</span>
-                    <span className="text-sm text-white/40 ml-2">{item.desc}</span>
+                    <span className="text-sm font-semibold text-text">{item.title}</span>
+                    <span className="text-sm text-text/40 ml-2">{item.desc}</span>
                   </div>
                 </motion.div>
               ))}
@@ -90,7 +90,7 @@ export function InstitutionsSection() {
                 </Button>
               </a>
               <a href="/enterprise">
-                <Button variant="ghost" size="lg" className="text-white border border-white/20 hover:bg-white/10">
+                <Button variant="ghost" size="lg" className="text-text border border-gray-200 hover:bg-gray-100/80">
                   Talk to Sales
                 </Button>
               </a>
@@ -106,14 +106,14 @@ export function InstitutionsSection() {
           >
             <div className="bg-white rounded-lg border border-border card-shadow-lg overflow-hidden">
               {/* Browser chrome */}
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
                 <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
                     app.edvols.in/admin/dashboard
                   </div>
                 </div>
@@ -121,19 +121,19 @@ export function InstitutionsSection() {
 
               <div className="flex min-h-[340px]">
                 {/* Sidebar */}
-                <div className="w-[140px] bg-charcoal border-r border-white/5 p-3 hidden md:block">
+                <div className="w-[140px] bg-white border-r border-white/5 p-3 hidden md:block">
                   <div className="flex items-center gap-2 mb-4">
                     <div className="w-6 h-6 bg-secondary rounded flex items-center justify-center">
-                      <span className="text-charcoal text-[10px] font-bold font-mono">E</span>
+                      <span className="text-primary text-[10px] font-bold font-mono">E</span>
                     </div>
-                    <span className="text-[10px] font-bold text-white">EDVOLS</span>
+                    <span className="text-[10px] font-bold text-text">EDVOLS</span>
                   </div>
                   <nav className="space-y-0.5">
                     {["Dashboard", "Students", "Departments", "Reports", "Settings"].map((item, i) => (
                       <div
                         key={item}
                         className={`flex items-center gap-2 px-2 py-1.5 rounded text-[10px] ${
-                          i === 0 ? "bg-secondary/15 text-secondary" : "text-slate-400"
+                          i === 0 ? "bg-secondary/15 text-secondary" : "text-text-secondary"
                         }`}
                       >
                         {item}
@@ -143,13 +143,13 @@ export function InstitutionsSection() {
                 </div>
 
                 {/* Main content */}
-                <div className="flex-1 p-4 bg-background">
+                <div className="flex-1 p-4 bg-white-mid">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <div className="text-xs font-bold text-text">Institution Dashboard</div>
                       <div className="text-[9px] text-text-tertiary">VIT Vellore · Placement Cell</div>
                     </div>
-                    <div className="px-2 py-1 bg-secondary text-white rounded text-[9px] font-mono">Admin</div>
+                    <div className="px-2 py-1 bg-secondary text-text rounded text-[9px] font-mono">Admin</div>
                   </div>
 
                   {/* Stats */}
@@ -159,7 +159,7 @@ export function InstitutionsSection() {
                       { label: "Avg. Readiness", value: "76%", color: "#52B788" },
                       { label: "Placement Rate", value: "78%", color: "#2D6A4F" },
                     ].map((stat) => (
-                      <div key={stat.label} className="bg-white rounded p-2 border border-border-light">
+                      <div key={stat.label} className="bg-white rounded p-2 border border-border">
                         <div className="text-[8px] text-text-tertiary">{stat.label}</div>
                         <div className="text-sm font-bold font-mono" style={{ color: stat.color }}>{stat.value}</div>
                       </div>
@@ -167,7 +167,7 @@ export function InstitutionsSection() {
                   </div>
 
                   {/* Department table */}
-                  <div className="bg-white rounded border border-border-light overflow-hidden">
+                  <div className="bg-white rounded border border-border overflow-hidden">
                     <div className="px-3 py-2 border-b border-border-light">
                       <span className="text-[9px] font-mono font-bold text-text-tertiary">DEPARTMENT PERFORMANCE</span>
                     </div>
@@ -191,9 +191,9 @@ export function InstitutionsSection() {
             </div>
 
             {/* Data privacy note */}
-            <div className="mt-4 flex items-center gap-2 px-3 py-2 bg-white/5 rounded border border-white/10">
+            <div className="mt-4 flex items-center gap-2 px-3 py-2 bg-gray-50/80 rounded border border-gray-200/60">
               <Shield size={12} className="text-green-400 flex-shrink-0" />
-              <span className="text-[10px] text-white/50 font-mono">
+              <span className="text-[10px] text-text/50 font-mono">
                 All data encrypted at rest and in transit · SOC 2 Type II · GDPR compliant
               </span>
             </div>

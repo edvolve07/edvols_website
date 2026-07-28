@@ -50,7 +50,7 @@ export function DashboardMockup() {
           <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
         <div className="flex-1 flex justify-center">
-          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono max-w-[260px]">
+          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-[260px]">
             <svg className="w-3 h-3 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
             app.edvols.in/dashboard
           </div>
@@ -61,13 +61,13 @@ export function DashboardMockup() {
       {/* App layout */}
       <div className="flex min-h-[480px]">
         {/* Sidebar */}
-        <div className="w-[180px] bg-charcoal border-r border-white/5 flex-shrink-0 hidden md:flex flex-col">
+        <div className="w-[180px] bg-white border-r border-white/5 flex-shrink-0 hidden md:flex flex-col">
           <div className="p-3 border-b border-white/5">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 bg-secondary rounded flex items-center justify-center">
-                <span className="text-charcoal text-[10px] font-bold font-mono">E</span>
+                <span className="text-primary text-[10px] font-bold font-mono">E</span>
               </div>
-              <span className="text-xs font-bold text-white">EDVOLS</span>
+              <span className="text-xs font-bold text-text">EDVOLS</span>
             </div>
           </div>
           <nav className="flex-1 p-2 space-y-0.5">
@@ -84,7 +84,7 @@ export function DashboardMockup() {
                 className={`flex items-center gap-2 px-2.5 py-1.5 rounded text-xs ${
                   item.active
                     ? "bg-secondary/15 text-secondary"
-                    : "text-slate-400 hover:text-white hover:bg-white/5"
+                    : "text-text-secondary hover:text-text hover:bg-white/5"
                 }`}
               >
                 <item.icon size={13} />
@@ -94,17 +94,17 @@ export function DashboardMockup() {
           </nav>
           <div className="p-2 border-t border-white/5">
             <div className="flex items-center gap-2 px-2.5 py-1.5">
-              <div className="w-6 h-6 rounded bg-primary/30 flex items-center justify-center text-[9px] font-bold text-white font-mono">PS</div>
+              <div className="w-6 h-6 rounded bg-primary/30 flex items-center justify-center text-[9px] font-bold text-text font-mono">PS</div>
               <div className="flex-1 min-w-0">
-                <div className="text-[11px] font-medium text-white truncate">Priya Sharma</div>
-                <div className="text-[9px] text-slate-500 font-mono">Level 4 · 81%</div>
+                <div className="text-[11px] font-medium text-text truncate">Priya Sharma</div>
+                <div className="text-[9px] text-text-tertiary font-mono">Level 4 · 81%</div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Main content */}
-        <div className="flex-1 bg-background p-4 space-y-4 overflow-hidden">
+        <div className="flex-1 bg-white p-4 space-y-4 overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
@@ -116,7 +116,7 @@ export function DashboardMockup() {
                 <Flame size={11} className="text-orange-500" />
                 <span className="font-bold text-orange-600">12</span> day streak
               </div>
-              <div className="px-2.5 py-1 bg-secondary text-white rounded text-[10px] font-medium cursor-pointer">
+              <div className="px-2.5 py-1 bg-secondary text-text rounded text-[10px] font-medium cursor-pointer">
                 Continue Interview →
               </div>
             </div>
@@ -193,7 +193,7 @@ export function DashboardMockup() {
             </div>
             <div className="space-y-1.5">
               {recentSessions.map((session, i) => (
-                <div key={i} className="flex items-center gap-2.5 p-2 rounded hover:bg-background transition-colors">
+                <div key={i} className="flex items-center gap-2.5 p-2 rounded hover:bg-white transition-colors">
                   <span className="text-sm">{session.icon}</span>
                   <div className="flex-1 min-w-0">
                     <div className="text-[11px] font-medium text-text">{session.type}</div>

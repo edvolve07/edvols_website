@@ -230,7 +230,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                       }
                       className={`flex-1 py-2 rounded-xl border text-sm font-medium transition-all ${
                         data.education.currentYear === y
-                          ? "bg-primary text-white border-primary"
+                          ? "bg-primary text-text border-primary"
                           : "border-border hover:border-primary/20"
                       }`}
                     >
@@ -266,7 +266,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                       }
                       className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
                         data.targetPlacement.targetRole === role
-                          ? "bg-primary text-white"
+                          ? "bg-primary text-text"
                           : "bg-gray-100 hover:bg-gray-200"
                       }`}
                     >
@@ -287,7 +287,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                       onClick={() => toggleArrayItem("targetCompanies", company)}
                       className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
                         data.targetPlacement.targetCompanies.includes(company)
-                          ? "bg-primary text-white"
+                          ? "bg-primary text-text"
                           : "bg-gray-100 hover:bg-gray-200"
                       }`}
                     >
@@ -306,7 +306,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                       onClick={() => toggleArrayItem("skills", skill)}
                       className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
                         data.targetPlacement.skills.includes(skill)
-                          ? "bg-primary text-white"
+                          ? "bg-primary text-text"
                           : "bg-gray-100 hover:bg-gray-200"
                       }`}
                     >
@@ -325,7 +325,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                       onClick={() => toggleArrayItem("programmingLanguages", lang)}
                       className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
                         data.targetPlacement.programmingLanguages.includes(lang)
-                          ? "bg-primary text-white"
+                          ? "bg-primary text-text"
                           : "bg-gray-100 hover:bg-gray-200"
                       }`}
                     >
@@ -383,7 +383,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
       <div className="w-full max-w-lg">
         <div className="bg-white rounded-3xl shadow-xl border border-border overflow-hidden">
           <div className="p-6 border-b border-border">
@@ -398,7 +398,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                       i < currentStep
                         ? "bg-green-100 text-green-600"
                         : i === currentStep
-                        ? "bg-primary text-white"
+                        ? "bg-primary text-text"
                         : "bg-gray-100 text-gray-400"
                     }`}
                   >

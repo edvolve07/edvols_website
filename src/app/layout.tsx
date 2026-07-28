@@ -39,6 +39,12 @@ export const metadata: Metadata = {
     description: "AI-powered placement preparation platform. Mock Interviews, Coding, Aptitude, Communication, Resume Builder.",
     images: [`${siteUrl}/og-image.png`],
   },
+  icons: {
+    icon: [
+      { url: "/images/logo.png", type: "image/png" },
+    ],
+    apple: "/images/logo.png",
+  },
   robots: {
     index: true,
     follow: true,
@@ -129,7 +135,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "EDVOLS",
               url: siteUrl,
-              logo: `${siteUrl}/logo.png`,
+              logo: `${siteUrl}/images/logo.png`,
               sameAs: [
                 "https://linkedin.com/company/edvols",
                 "https://twitter.com/edvols",

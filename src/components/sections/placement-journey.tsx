@@ -9,20 +9,20 @@ import { Button } from "@/components/ui/button"
 
 const difficultyColor: Record<string, string> = {
   Easy: "bg-secondary/10 text-secondary border-secondary/20",
-  Medium: "bg-violet/10 text-violet border-violet/20",
+  Medium: "bg-primary/10 text-primary border-primary/20",
   Hard: "bg-primary/10 text-primary border-primary/20",
 }
 
 const nodeColor: Record<string, string> = {
   Easy: "border-secondary bg-white",
-  Medium: "border-violet bg-white",
+  Medium: "border-primary bg-white",
   Hard: "border-primary bg-white",
 }
 
 const nodeActiveColor: Record<string, string> = {
-  Easy: "border-secondary bg-secondary text-white",
-  Medium: "border-violet bg-violet text-white",
-  Hard: "border-primary bg-primary text-white",
+  Easy: "border-secondary bg-secondary text-text",
+  Medium: "border-primary bg-primary text-text",
+  Hard: "border-primary bg-primary text-text",
 }
 
 const planBadge: Record<string, { label: string; icon: React.ReactNode }> = {
@@ -37,7 +37,7 @@ export function PlacementJourney() {
   const [expandedLevel, setExpandedLevel] = useState<number | null>(1)
 
   return (
-    <section id="journey" className="relative py-24 md:py-32 bg-background overflow-hidden">
+    <section id="journey" className="relative py-24 md:py-32 bg-white overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-40" />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,7 +48,7 @@ export function PlacementJourney() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
+          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded px-3 py-1.5 mb-4">
             <span className="text-xs font-medium text-primary font-mono">24 INTERVIEWS · 6 LEVELS · 1 PATH</span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
@@ -62,7 +62,7 @@ export function PlacementJourney() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical path line — green to violet gradient */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-secondary/40 via-violet/30 to-secondary/40 md:-translate-x-px" />
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-secondary/40 via-secondary/20 to-secondary/40 md:-translate-x-px" />
 
           <div className="space-y-8">
             {JOURNEY_LEVELS.map((level, index) => {
@@ -99,7 +99,7 @@ export function PlacementJourney() {
                     >
                       <span className={cn(
                         "text-xs font-bold font-mono",
-                        isExpanded ? "text-white" : "text-text"
+                        isExpanded ? "text-text" : "text-slate-300"
                       )}>
                         L{level.level}
                       </span>
@@ -143,12 +143,12 @@ export function PlacementJourney() {
                       </div>
 
                       <h3 className="text-sm font-bold text-text mb-0.5">{level.title}</h3>
-                      <p className="text-[11px] text-text-tertiary font-mono">
+                      <p className="text-[11px] text-text-secondary font-mono">
                         Interviews {level.interviews[0].id}–{level.interviews[level.interviews.length - 1].id} · {level.unlock}
                       </p>
 
                       {planInfo && (
-                        <div className="inline-flex items-center gap-1 mt-2 px-1.5 py-0.5 rounded bg-primary/5 border border-primary/10 text-[9px] font-mono font-bold text-primary">
+                        <div className="inline-flex items-center gap-1 mt-2 px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20 text-[9px] font-mono font-bold text-primary">
                           {planInfo.icon}
                           {planInfo.label}
                         </div>
@@ -171,7 +171,7 @@ export function PlacementJourney() {
                                 initial={{ opacity: 0, y: 5 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.2, delay: i * 0.04 }}
-                                className="flex items-start gap-2.5 p-2.5 rounded bg-background border border-border-light hover:border-primary/20 transition-colors"
+                                className="flex items-start gap-2.5 p-2.5 rounded bg-white-mid border border-border-light hover:border-primary/20 transition-colors"
                               >
                                 <div
                                   className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-1.5"
@@ -207,7 +207,7 @@ export function PlacementJourney() {
         >
           {[
             { plan: "Basic", level: "Level 1", interviews: "1–4", color: "border-secondary/20 bg-secondary/5", text: "text-secondary" },
-            { plan: "Advanced", level: "Levels 1–3", interviews: "1–12", color: "border-violet/20 bg-violet/5", text: "text-violet" },
+            { plan: "Advanced", level: "Levels 1–3", interviews: "1–12", color: "border-primary/20 bg-primary/5", text: "text-primary" },
             { plan: "Professional", level: "All 6 Levels", interviews: "1–24", color: "border-primary/20 bg-primary/5", text: "text-primary" },
           ].map((item) => (
             <div key={item.plan} className={cn("rounded-lg border p-4 text-center", item.color)}>

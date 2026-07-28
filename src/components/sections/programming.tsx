@@ -19,10 +19,7 @@ const testCases = [
 
 export function ProgrammingSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-slate-900 overflow-hidden">
-      <div className="absolute inset-0 opacity-20"
-        style={{ backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`, backgroundSize: "32px 32px" }}
-      />
+    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -32,14 +29,14 @@ export function ProgrammingSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded px-4 py-1.5 mb-5">
+            <div className="inline-flex items-center gap-2 bg-gray-100/80 border border-gray-200/60 rounded px-4 py-1.5 mb-5">
               <Code2 size={14} className="text-green-400" />
-              <span className="text-sm font-medium text-white/80">Programming</span>
+              <span className="text-sm font-medium text-text/80">Programming</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.1] text-balance mb-5">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-text leading-[1.1] text-balance mb-5">
               Code your way to placement
             </h2>
-            <p className="text-lg text-white/60 leading-relaxed mb-8">
+            <p className="text-lg text-text/60 leading-relaxed mb-8">
               Practice coding problems with multi-language support, AI evaluation, and real-time performance tracking.
             </p>
 
@@ -53,12 +50,12 @@ export function ProgrammingSection() {
                   transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }}
                   className="flex items-center gap-3 group"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white/10 transition-colors">
+                  <div className="w-9 h-9 rounded-lg bg-gray-50/80 border border-gray-200/60 flex items-center justify-center flex-shrink-0 group-hover:bg-gray-100/80 transition-colors">
                     <item.icon size={16} className="text-green-400" />
                   </div>
                   <div>
-                    <span className="text-sm font-semibold text-white">{item.title}</span>
-                    <span className="text-sm text-white/40 ml-2">{item.desc}</span>
+                    <span className="text-sm font-semibold text-text">{item.title}</span>
+                    <span className="text-sm text-text/40 ml-2">{item.desc}</span>
                   </div>
                 </motion.div>
               ))}
@@ -73,16 +70,16 @@ export function ProgrammingSection() {
             className="relative"
           >
             {/* Code editor mockup */}
-            <div className="rounded-lg overflow-hidden border border-white/10 card-shadow-lg">
-              <div className="flex items-center gap-2 px-4 py-3 bg-slate-800 border-b border-white/10">
+            <div className="rounded-lg overflow-hidden card-shadow-lg">
+              <div className="flex items-center gap-2 px-4 py-3 bg-slate-800 border-b border-white/[0.06]">
                 <div className="flex items-center gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-red-400/80" />
                   <div className="w-3 h-3 rounded-full bg-yellow-400/80" />
                   <div className="w-3 h-3 rounded-full bg-green-400/80" />
                 </div>
-                <span className="text-xs text-white/40 ml-2 font-mono">solution.py</span>
+                <span className="text-xs text-slate-400 ml-2 font-mono">solution.py</span>
                 <div className="ml-auto flex items-center gap-2">
-                  <span className="text-[10px] text-white/30 font-mono">Two Sum</span>
+                  <span className="text-[10px] text-slate-500 font-mono">Two Sum</span>
                   <span className="px-1.5 py-0.5 bg-green-500/20 text-green-400 text-[9px] font-mono rounded">Easy</span>
                 </div>
               </div>
@@ -124,7 +121,7 @@ export function ProgrammingSection() {
               </div>
               <div className="space-y-1.5">
                 {testCases.map((tc, i) => (
-                  <div key={i} className="flex items-center gap-3 p-2 bg-background rounded border border-border-light">
+                  <div key={i} className="flex items-center gap-3 p-2 bg-white rounded border border-border-light">
                     <CheckCircle size={12} className="text-secondary flex-shrink-0" />
                     <span className="text-[10px] font-mono text-text-secondary flex-1">{tc.input}</span>
                     <span className="text-[10px] font-mono text-secondary font-bold">{tc.output}</span>

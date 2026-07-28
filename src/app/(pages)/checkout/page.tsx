@@ -46,7 +46,7 @@ function CheckoutContent() {
             <div key={s.num} className="flex items-center gap-2">
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
-                  step >= s.num ? "bg-primary text-white" : "bg-gray-100 text-gray-400"
+                  step >= s.num ? "bg-primary text-text" : "bg-gray-100 text-gray-400"
                 }`}
               >
                 {step > s.num ? <Check size={16} /> : s.num}
@@ -174,7 +174,7 @@ function CheckoutContent() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs text-muted mb-6">
+                  <div className="flex items-center gap-2 text-xs text-text-tertiary mb-6">
                     <Lock size={14} />
                     <span>Secured by Razorpay &amp; Stripe. Your payment info is encrypted.</span>
                   </div>

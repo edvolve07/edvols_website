@@ -14,7 +14,7 @@ const companies = ["TCS", "Infosys", "Wipro", "Cognizant", "HCL", "Tech Mahindra
 
 export function AptitudeSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-background overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
       <div className="absolute inset-0 hero-gradient" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -71,14 +71,14 @@ export function AptitudeSection() {
           >
             <div className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden">
               {/* Browser chrome */}
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
                 <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
                     app.edvols.in/aptitude/assessment
                   </div>
                 </div>
@@ -122,7 +122,7 @@ export function AptitudeSection() {
                       }`}
                     >
                       <div className={`w-7 h-7 rounded flex items-center justify-center text-[10px] font-bold font-mono ${
-                        opt.correct ? "bg-secondary text-white" : "bg-background text-text-tertiary border border-border"
+                        opt.correct ? "bg-secondary text-text" : "bg-white-mid text-text-secondary border border-border-light"
                       }`}>
                         {opt.correct ? <CheckCircle2 size={12} /> : opt.label}
                       </div>
@@ -134,7 +134,7 @@ export function AptitudeSection() {
                 </div>
 
                 {/* Stats bar */}
-                <div className="flex items-center justify-between p-3 bg-background rounded-lg border border-border-light">
+                <div className="flex items-center justify-between p-3 bg-white-mid rounded-lg border border-border-light">
                   <div className="flex items-center gap-4 text-[10px] text-text-tertiary font-mono">
                     <span>Attempted: <span className="text-text font-bold">13/14</span></span>
                     <span>Correct: <span className="text-secondary font-bold">11</span></span>
@@ -150,7 +150,7 @@ export function AptitudeSection() {
               <div className="text-[10px] font-mono font-bold text-text-tertiary uppercase tracking-wider mb-3">Company Patterns</div>
               <div className="flex flex-wrap gap-2">
                 {companies.map((company) => (
-                  <span key={company} className="text-[11px] font-medium bg-background px-2.5 py-1 rounded border border-border text-text-secondary font-mono">
+                  <span key={company} className="text-[11px] font-medium bg-white-mid px-2.5 py-1 rounded border border-border-light text-text-secondary font-mono">
                     {company}
                   </span>
                 ))}

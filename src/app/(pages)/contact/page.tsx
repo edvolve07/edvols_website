@@ -41,11 +41,10 @@ export default function ContactPage() {
       <main className="flex-1">
         <section className="relative pt-32 pb-20 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
-          <div className="absolute inset-0 mesh-gradient" />
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection>
               <div className="text-center mb-12">
-                <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-4">
+                <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-4">
                   <MessageCircle size={14} className="text-primary" />
                   <span className="text-sm font-medium text-primary">Get in Touch</span>
                 </div>
@@ -74,7 +73,7 @@ export default function ContactPage() {
                           ) : (
                             <p className="text-sm font-medium text-text">{item.value}</p>
                           )}
-                          <p className="text-[10px] text-muted mt-0.5">{item.sub}</p>
+                          <p className="text-[10px] text-text-tertiary mt-0.5">{item.sub}</p>
                         </div>
                       </CardContent>
                     </Card>
@@ -84,7 +83,7 @@ export default function ContactPage() {
                     <p className="text-xs font-semibold text-text uppercase tracking-wider mb-3">Follow Us</p>
                     <div className="flex gap-3">
                       {SOCIAL_LINKS.map((link) => (
-                        <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-white rounded-xl flex items-center justify-center hover:bg-primary hover:text-white transition-all card-shadow text-text-secondary">
+                        <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-white rounded-xl flex items-center justify-center hover:bg-primary hover:text-text transition-all card-shadow text-text-secondary">
                           <link.icon size={16} />
                         </a>
                       ))}
@@ -117,7 +116,7 @@ export default function ContactPage() {
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-text mb-1.5">Message</label>
-                          <textarea className="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-text transition-all placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none resize-none" rows={5} placeholder="Tell us more about your inquiry..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
+                          <textarea className="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-text transition-all placeholder:text-text-tertiary focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none resize-none" rows={5} placeholder="Tell us more about your inquiry..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
                         </div>
                         <Button variant="primary" size="lg" type="submit" className="w-full">
                           <Send size={18} className="mr-2" /> Send Message

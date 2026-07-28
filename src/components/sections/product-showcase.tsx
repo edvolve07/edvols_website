@@ -37,8 +37,8 @@ export function ProductShowcase() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded text-xs font-medium transition-all ${
                   activeTab === tab.id
-                    ? "bg-secondary text-white shadow-sm"
-                    : "text-text-tertiary hover:text-text"
+                    ? "bg-secondary text-text shadow-sm"
+                    : "text-text-secondary hover:text-text"
                 }`}
               >
                 <tab.icon size={14} />
@@ -50,7 +50,7 @@ export function ProductShowcase() {
 
         {/* Tab description */}
         <div className="text-center mb-6">
-          <p className="text-sm text-text-tertiary">
+          <p className="text-sm text-text-secondary">
             {tabs.find((t) => t.id === activeTab)?.description}
           </p>
         </div>

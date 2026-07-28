@@ -32,7 +32,7 @@ const skillBreakdown = [
 
 export function AnalyticsSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-background overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -91,14 +91,14 @@ export function AnalyticsSection() {
               className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden"
             >
               {/* Browser chrome */}
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
                 <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
                     app.edvols.in/analytics
                   </div>
                 </div>
@@ -113,11 +113,11 @@ export function AnalyticsSection() {
                     { label: "Day Streak", value: "12", sub: "days", color: "#D97706" },
                     { label: "Readiness", value: "81", sub: "%", color: "#2D6A4F" },
                   ].map((stat) => (
-                    <div key={stat.label} className="bg-background rounded-lg p-3 border border-border-light">
+                    <div key={stat.label} className="bg-white-mid rounded-lg p-3 border border-border-light">
                       <div className="text-[9px] text-text-tertiary mb-1">{stat.label}</div>
                       <div className="flex items-baseline gap-0.5">
                         <span className="text-lg font-bold font-mono text-text">{stat.value}</span>
-                        <span className="text-[10px] text-text-tertiary font-mono">{stat.sub}</span>
+                        <span className="text-[10px] text-text-secondary font-mono">{stat.sub}</span>
                       </div>
                     </div>
                   ))}
@@ -125,8 +125,8 @@ export function AnalyticsSection() {
 
                 <div className="grid grid-cols-2 gap-4">
                   {/* Weekly chart */}
-                  <div className="bg-background rounded-lg p-4 border border-border-light">
-                    <div className="text-[10px] font-mono font-bold text-text-tertiary mb-3">SCORE PROGRESS</div>
+                  <div className="bg-white-mid rounded-lg p-4 border border-border-light">
+                    <div className="text-[10px] font-mono font-bold text-text-secondary mb-3">SCORE PROGRESS</div>
                     <div className="flex items-end gap-2 h-24">
                       {weeklyScores.map((item, i) => (
                         <div key={i} className="flex-1 flex flex-col items-center gap-1">
@@ -144,7 +144,7 @@ export function AnalyticsSection() {
                   </div>
 
                   {/* Skill breakdown */}
-                  <div className="bg-background rounded-lg p-4 border border-border-light">
+                  <div className="bg-white-mid rounded-lg p-4 border border-border-light">
                     <div className="text-[10px] font-mono font-bold text-text-tertiary mb-3">SKILL BREAKDOWN</div>
                     <div className="space-y-2">
                       {skillBreakdown.map((skill) => (

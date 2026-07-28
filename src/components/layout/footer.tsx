@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { Mail, Phone, MapPin, Shield, ArrowUpRight } from "lucide-react"
 
 const FOOTER_LINKS = {
@@ -38,35 +39,39 @@ const FOOTER_LINKS = {
 
 export function Footer() {
   return (
-    <footer className="bg-charcoal text-white border-t border-white/5">
+    <footer className="bg-primary/5 border-t border-primary/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-16">
             <div className="lg:col-span-2">
               <div className="flex items-center gap-2.5 mb-5">
-                <div className="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center">
-                  <span className="text-charcoal font-bold text-sm font-mono">E</span>
-                </div>
-                <span className="text-lg font-bold tracking-tight">EDVOLS</span>
+                <Image
+                  src="/images/logo.png"
+                  alt="EDVOLS"
+                  width={45}
+                  height={32}
+                  className="flex-shrink-0 object-contain"
+                />
+                <span className="text-lg font-bold text-text tracking-tight">EDVOLS</span>
               </div>
-              <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
+              <p className="text-text-secondary text-sm leading-relaxed max-w-sm mb-6">
                 The placement operating system for engineering students. Built by engineers who went through the grind.
               </p>
 
               <div className="space-y-2.5 mb-6">
-                <a href="mailto:info@edvols.in" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-                  <Mail size={14} className="text-slate-500" />
+                <a href="mailto:info@edvols.in" className="flex items-center gap-2 text-sm text-text-secondary hover:text-primary transition-colors">
+                  <Mail size={14} className="text-text-tertiary" />
                   <span>info@edvols.in</span>
                 </a>
-                <a href="mailto:edvols.tech@gmail.com" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-                  <Mail size={14} className="text-slate-500" />
+                <a href="mailto:edvols.tech@gmail.com" className="flex items-center gap-2 text-sm text-text-secondary hover:text-primary transition-colors">
+                  <Mail size={14} className="text-text-tertiary" />
                   <span>edvols.tech@gmail.com</span>
                 </a>
-                <a href="tel:+919019382425" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-                  <Phone size={14} className="text-slate-500" />
+                <a href="tel:+919019382425" className="flex items-center gap-2 text-sm text-text-secondary hover:text-primary transition-colors">
+                  <Phone size={14} className="text-text-tertiary" />
                   <span>+91 90193 82425</span>
                 </a>
-                <div className="flex items-center gap-2 text-sm text-slate-500">
+                <div className="flex items-center gap-2 text-sm text-text-tertiary">
                   <MapPin size={14} />
                   <span>Bengaluru, India</span>
                 </div>
@@ -79,7 +84,7 @@ export function Footer() {
                     href={`https://${platform.toLowerCase()}.com/edvols`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono text-slate-500 hover:text-secondary transition-colors flex items-center gap-1"
+                    className="text-xs font-mono text-text-tertiary hover:text-primary transition-colors flex items-center gap-1"
                   >
                     {platform} <ArrowUpRight size={10} />
                   </a>
@@ -89,11 +94,11 @@ export function Footer() {
 
             {Object.values(FOOTER_LINKS).map((section) => (
               <div key={section.title}>
-                <h3 className="font-mono text-xs font-bold text-slate-300 mb-4 uppercase tracking-wider">{section.title}</h3>
+                <h3 className="font-mono text-xs font-bold text-text mb-4 uppercase tracking-wider">{section.title}</h3>
                 <ul className="space-y-2.5">
                   {section.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} className="text-sm text-slate-400 hover:text-white transition-colors">
+                      <a href={link.href} className="text-sm text-text-secondary hover:text-primary transition-colors">
                         {link.label}
                       </a>
                     </li>
@@ -103,8 +108,8 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-4 text-xs text-slate-500">
+          <div className="pt-8 border-t border-primary/10 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-4 text-xs text-text-tertiary">
               <span className="font-mono">&copy; {new Date().getFullYear()} EDVOLS</span>
               <span className="hidden md:inline">·</span>
               <div className="hidden md:flex items-center gap-1.5">
@@ -112,7 +117,7 @@ export function Footer() {
                 <span className="font-mono">SOC 2 · GDPR · 256-bit encryption</span>
               </div>
             </div>
-            <p className="text-xs text-slate-600 font-mono">
+            <p className="text-xs text-text-tertiary font-mono">
               Built for engineers, by engineers.
             </p>
           </div>

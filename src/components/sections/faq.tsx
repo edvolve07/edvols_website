@@ -74,7 +74,7 @@ export function FAQSection() {
                     <motion.div
                       key={item.q}
                       className={cn(
-                        "bg-white rounded-lg border overflow-hidden transition-all duration-300",
+                        "bg-white rounded-lg border border-border overflow-hidden transition-all duration-300",
                         isOpen ? "card-shadow-md border-primary/20" : "card-shadow border-border"
                       )}
                     >
@@ -116,9 +116,9 @@ export function FAQSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          className="mt-16 text-center bg-gradient-to-br from-violet/5 to-secondary/5 rounded-lg p-8 border border-violet/10"
+          className="mt-16 text-center bg-gradient-to-br from-primary/5 to-secondary/5 rounded-lg p-8 border border-primary/10"
         >
-          <MessageCircle size={32} className="mx-auto mb-3 text-violet" />
+          <MessageCircle size={32} className="mx-auto mb-3 text-primary" />
           <h3 className="text-xl font-bold text-text mb-2">Still have questions?</h3>
           <p className="text-sm text-text-secondary mb-6">We&apos;re here to help. Reach out to our support team.</p>
           <div className="flex flex-wrap justify-center gap-4">

@@ -51,22 +51,22 @@ export function PricingSection() {
               className={cn(
                 "relative bg-white rounded-lg border-2 transition-all duration-200 flex flex-col overflow-hidden",
                 plan.popular
-                  ? "border-violet card-shadow-lg shadow-violet/10 scale-[1.02] z-10"
-                  : "border-border hover:border-violet/20 card-shadow"
+                  ? "border-amber card-shadow-lg shadow-primary/10 scale-[1.02] z-10"
+                  : "border-border hover:border-primary/20 card-shadow"
               )}
             >
               {plan.popular && (
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-violet to-secondary" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-amber to-secondary" />
               )}
 
               <div className="p-6">
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <h3 className="text-lg font-bold text-text">{plan.name}</h3>
-                    <p className="text-xs text-text-tertiary mt-0.5">{plan.tagline}</p>
+                    <p className="text-xs text-text-secondary mt-0.5">{plan.tagline}</p>
                   </div>
                   {plan.popular && (
-                    <span className="inline-flex items-center gap-1 bg-violet/10 text-violet text-[10px] font-mono font-bold px-2 py-1 rounded">
+                    <span className="inline-flex items-center gap-1 bg-primary/10 text-primary text-[10px] font-mono font-bold px-2 py-1 rounded">
                       <Sparkles size={10} />
                       POPULAR
                     </span>
@@ -76,19 +76,19 @@ export function PricingSection() {
                 <div className="mb-4">
                   <div className="flex items-baseline gap-1">
                     <span className="text-4xl font-extrabold text-text font-mono tracking-tight">{plan.priceLabel}</span>
-                    <span className="text-sm text-text-tertiary font-mono">{plan.period}</span>
+                    <span className="text-sm text-text-secondary font-mono">{plan.period}</span>
                   </div>
-                  <p className="text-xs text-text-tertiary mt-1.5">{planTags[plan.id]}</p>
+                  <p className="text-xs text-text-secondary mt-1.5">{planTags[plan.id]}</p>
                 </div>
 
-                <div className="flex items-center gap-4 mb-5 pb-5 border-b border-border-light">
+                <div className="flex items-center gap-4 mb-5 pb-5 border-b border-border">
                   <div className="flex-1 text-center">
-                    <div className="text-[10px] text-text-tertiary font-mono uppercase">Levels</div>
+                    <div className="text-[10px] text-text-secondary font-mono uppercase">Levels</div>
                     <div className="text-lg font-bold text-text font-mono mt-0.5">{plan.levels}</div>
                   </div>
                   <div className="w-px h-8 bg-border-light" />
                   <div className="flex-1 text-center">
-                    <div className="text-[10px] text-text-tertiary font-mono uppercase">Interviews</div>
+                    <div className="text-[10px] text-text-secondary font-mono uppercase">Interviews</div>
                     <div className="text-lg font-bold text-text font-mono mt-0.5">{plan.interviewCount}</div>
                   </div>
                 </div>
@@ -134,7 +134,7 @@ export function PricingSection() {
                 transition={{ duration: 0.3, delay: i * 0.06 }}
                 className={cn(
                   "bg-white rounded-lg border transition-all duration-200 overflow-hidden",
-                  plan.popular ? "border-primary card-shadow-md" : "border-border card-shadow"
+                  plan.popular ? "border-amber card-shadow-md" : "border-border card-shadow"
                 )}
               >
                 <button
@@ -150,14 +150,14 @@ export function PricingSection() {
                     </div>
                     <div className="flex items-baseline gap-1 mt-1">
                       <span className="text-xl font-extrabold text-text font-mono">{plan.priceLabel}</span>
-                      <span className="text-xs text-text-tertiary font-mono">{plan.period}</span>
+                      <span className="text-xs text-text-secondary font-mono">{plan.period}</span>
                     </div>
                   </div>
-                  <ChevronDown size={16} className={cn("text-text-tertiary transition-transform", isExpanded && "rotate-180")} />
+                  <ChevronDown size={16} className={cn("text-text-secondary transition-transform", isExpanded && "rotate-180")} />
                 </button>
 
                 {isExpanded && (
-                  <div className="px-4 pb-4 border-t border-border-light pt-3">
+                  <div className="px-4 pb-4 border-t border-border pt-3">
                     <div className="space-y-2 mb-4">
                       {plan.features.map((feature) => (
                         <div key={feature} className="flex items-start gap-2">

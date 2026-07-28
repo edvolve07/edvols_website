@@ -63,7 +63,7 @@ function StepCard({ step, index }: { step: typeof steps[0]; index: number }) {
           transition={{ duration: 0.4, delay: 0.2, type: "spring", stiffness: 200 }}
           className={`w-12 h-12 rounded-full flex items-center justify-center border-2 border-white card-shadow-md ${step.dotColor}`}
         >
-          <step.icon size={20} className="text-white" />
+          <step.icon size={20} className="text-text" />
         </motion.div>
 
         {/* Connecting line */}
@@ -129,7 +129,7 @@ export function AdaptiveIntelligence() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
 
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 bg-background overflow-hidden">
+    <section ref={sectionRef} className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

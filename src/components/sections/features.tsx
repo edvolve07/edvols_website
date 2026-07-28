@@ -19,33 +19,33 @@ const modules = [
     mockContent: (
       <div className="space-y-2">
         {/* Question as text */}
-        <div className="p-2 rounded bg-charcoal border border-white/10">
+        <div className="p-2 rounded bg-white border border-gray-200/60">
           <div className="text-[8px] font-mono text-secondary mb-0.5">QUESTION 3 OF 5</div>
-          <p className="text-[10px] text-white leading-relaxed">Tell me about a time you led a team through a difficult technical challenge.</p>
+          <p className="text-[10px] text-text leading-relaxed">Tell me about a time you led a team through a difficult technical challenge.</p>
         </div>
         {/* Camera preview placeholder */}
         <div className="flex gap-2">
-          <div className="flex-1 h-16 bg-charcoal-mid rounded border border-white/10 flex items-center justify-center relative">
+          <div className="flex-1 h-16 bg-white-mid rounded border border-gray-200/60 flex items-center justify-center relative">
             <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-              <span className="text-[8px] font-bold text-white/50 font-mono">PS</span>
+              <span className="text-[8px] font-bold text-text/50 font-mono">PS</span>
             </div>
-            <div className="absolute bottom-1 left-1.5 flex items-center gap-1 text-[7px] text-white/40">
+            <div className="absolute bottom-1 left-1.5 flex items-center gap-1 text-[7px] text-text/40">
               <Video size={7} /> Camera On
             </div>
             <div className="absolute top-1 right-1.5 w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
           </div>
           <div className="w-16 space-y-1">
-            <div className="p-1 bg-charcoal rounded border border-white/5 flex items-center gap-1">
+            <div className="p-1 bg-white rounded border border-white/5 flex items-center gap-1">
               <Mic size={7} className="text-secondary" />
-              <div className="h-1 flex-1 bg-white/5 rounded-full overflow-hidden"><div className="h-full w-[70%] bg-secondary/40 rounded-full" /></div>
+              <div className="h-1 flex-1 bg-gray-50/80 rounded-full overflow-hidden"><div className="h-full w-[70%] bg-secondary/40 rounded-full" /></div>
             </div>
-            <div className="p-1 bg-charcoal rounded border border-white/5 flex items-center gap-1">
+            <div className="p-1 bg-white rounded border border-white/5 flex items-center gap-1">
               <Eye size={7} className="text-blue-400" />
-              <span className="text-[7px] text-white/50 font-mono">92%</span>
+              <span className="text-[7px] text-text/50 font-mono">92%</span>
             </div>
-            <div className="p-1 bg-charcoal rounded border border-white/5 flex items-center gap-1">
+            <div className="p-1 bg-white rounded border border-white/5 flex items-center gap-1">
               <Brain size={7} className="text-amber-400" />
-              <span className="text-[7px] text-white/50 font-mono">87%</span>
+              <span className="text-[7px] text-text/50 font-mono">87%</span>
             </div>
           </div>
         </div>
@@ -128,15 +128,15 @@ const modules = [
           <span className="text-[10px] font-mono text-secondary font-bold">78%</span>
         </div>
         <div className="grid grid-cols-3 gap-2 text-[10px]">
-          <div className="text-center p-1.5 rounded bg-background border border-border">
+          <div className="text-center p-1.5 rounded bg-white-mid border border-border-light">
             <div className="font-bold text-text">82%</div>
             <div className="text-text-tertiary">Fluency</div>
           </div>
-          <div className="text-center p-1.5 rounded bg-background border border-border">
+          <div className="text-center p-1.5 rounded bg-white-mid border border-border-light">
             <div className="font-bold text-text">75%</div>
             <div className="text-text-tertiary">Clarity</div>
           </div>
-          <div className="text-center p-1.5 rounded bg-background border border-border">
+          <div className="text-center p-1.5 rounded bg-white-mid border border-border-light">
             <div className="font-bold text-text">71%</div>
             <div className="text-text-tertiary">Tone</div>
           </div>
@@ -212,7 +212,7 @@ const modules = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section id="features" className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-50" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -223,7 +223,7 @@ export function FeaturesSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
+          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded px-3 py-1.5 mb-4">
             <span className="text-xs font-medium text-primary font-mono">ALL-IN-ONE PLATFORM</span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
@@ -264,7 +264,7 @@ export function FeaturesSection() {
               <h3 className="text-base font-bold text-text mb-1.5">{module.title}</h3>
               <p className="text-sm text-text-secondary leading-relaxed mb-4">{module.description}</p>
 
-              <div className="bg-background/80 rounded-lg p-3 border border-border-light">
+              <div className="bg-white-mid rounded-lg p-3 border border-border-light">
                 {module.mockContent}
               </div>
             </motion.div>

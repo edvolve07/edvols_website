@@ -30,7 +30,7 @@ export default function LoginPage() {
           >
             <div className="text-center mb-8">
               <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">E</span>
+                <span className="text-text font-bold text-xl">E</span>
               </div>
               <h1 className="text-2xl font-bold text-primary">Welcome back</h1>
               <p className="text-sm text-muted mt-1">Sign in to your EDVOLS account</p>

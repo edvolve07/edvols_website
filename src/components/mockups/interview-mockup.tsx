@@ -27,14 +27,14 @@ export function InterviewMockup() {
   return (
     <div className="bg-white rounded-lg border border-border overflow-hidden card-shadow-lg">
       {/* Browser chrome */}
-      <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+      <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
         <div className="flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
         <div className="flex-1 flex justify-center">
-          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono max-w-[260px]">
+          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-[260px]">
             <svg className="w-3 h-3 flex-shrink-0 text-secondary" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
             app.edvols.in/interview/active
           </div>
@@ -44,12 +44,12 @@ export function InterviewMockup() {
 
       <div className="flex min-h-[500px]">
         {/* Main interview area */}
-        <div className="flex-1 flex flex-col bg-background">
+        <div className="flex-1 flex flex-col bg-white">
           {/* Interview header bar */}
           <div className="flex items-center justify-between px-4 py-2 bg-white border-b border-border">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded bg-primary flex items-center justify-center">
-                <span className="text-white text-[10px] font-bold font-mono">E</span>
+                <span className="text-text text-[10px] font-bold font-mono">E</span>
               </div>
               <div>
                 <div className="text-[11px] font-bold text-text">Technical Interview — Round 3</div>
@@ -74,12 +74,12 @@ export function InterviewMockup() {
           {/* Video + Code split */}
           <div className="flex-1 flex">
             {/* Video interview area */}
-            <div className="flex-1 relative bg-charcoal">
+            <div className="flex-1 relative bg-white">
               {/* Question as text overlay */}
               <div className="absolute top-3 left-3 right-3 z-10">
                 <div className="bg-black/60 backdrop-blur-sm rounded-lg px-3 py-2 border border-white/10">
                   <div className="text-[9px] font-mono text-secondary/80 mb-1">QUESTION 3 OF 5 — DEBUGGING</div>
-                  <p className="text-[11px] text-white leading-relaxed">
+                  <p className="text-[11px] text-text leading-relaxed">
                     You discover a critical production issue. A specific ORM query is holding database connections too long under load. Walk me through how you&apos;d debug and fix this.
                   </p>
                 </div>
@@ -88,29 +88,29 @@ export function InterviewMockup() {
               {/* Camera preview — large centered */}
               <div className="absolute inset-0 flex items-center justify-center pt-12">
                 <div className="w-28 h-28 rounded-full bg-primary/15 border-2 border-primary/25 flex items-center justify-center">
-                  <span className="text-2xl font-bold text-white/30 font-mono">PS</span>
+                  <span className="text-2xl font-bold text-text/30 font-mono">PS</span>
                 </div>
               </div>
 
               {/* Camera On label */}
-              <div className="absolute bottom-3 left-3 flex items-center gap-1 px-2 py-1 bg-black/40 rounded text-[9px] text-white/50 z-10">
+              <div className="absolute bottom-3 left-3 flex items-center gap-1 px-2 py-1 bg-black/40 rounded text-[9px] text-text/50 z-10">
                 <Video size={9} /> Camera On
               </div>
 
               {/* Mini self-view */}
-              <div className="absolute bottom-3 right-3 w-20 h-14 rounded border border-white/20 bg-charcoal-mid overflow-hidden z-10">
+              <div className="absolute bottom-3 right-3 w-20 h-14 rounded border border-white/20 bg-white-mid overflow-hidden z-10">
                 <div className="w-full h-full flex items-center justify-center bg-primary/10">
-                  <span className="text-[10px] font-bold text-white/40 font-mono">PS</span>
+                  <span className="text-[10px] font-bold text-text/40 font-mono">PS</span>
                 </div>
               </div>
 
               {/* Code overlay (small, bottom-left) */}
-              <div className="absolute bottom-16 left-3 w-[200px] bg-charcoal-mid/90 backdrop-blur-sm rounded border border-white/10 p-2 hidden lg:block z-10">
+              <div className="absolute bottom-16 left-3 w-[200px] bg-white-mid/90 backdrop-blur-sm rounded border border-white/10 p-2 hidden lg:block z-10">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[8px] font-mono text-slate-400">Code Context</span>
+                  <span className="text-[8px] font-mono text-text-secondary">Code Context</span>
                   <span className="text-[7px] font-mono text-secondary">TypeScript</span>
                 </div>
-                <pre className="text-[7px] font-mono leading-[1.5] text-slate-400 overflow-x-auto max-h-[80px] overflow-y-auto">
+                <pre className="text-[7px] font-mono leading-[1.5] text-text-secondary overflow-x-auto max-h-[80px] overflow-y-auto">
                   <code>{codeSnippet}</code>
                 </pre>
               </div>
@@ -169,10 +169,10 @@ export function InterviewMockup() {
           {/* Controls bar */}
           <div className="flex items-center justify-between px-4 py-2.5 bg-white border-t border-border">
             <div className="flex items-center gap-1.5">
-              <button className="w-8 h-8 rounded bg-secondary text-white flex items-center justify-center">
+              <button className="w-8 h-8 rounded bg-secondary text-text flex items-center justify-center">
                 <Mic size={14} />
               </button>
-              <button className="w-8 h-8 rounded bg-primary text-white flex items-center justify-center">
+              <button className="w-8 h-8 rounded bg-primary text-text flex items-center justify-center">
                 <Video size={14} />
               </button>
               <button className="w-8 h-8 rounded bg-gray-100 text-text-tertiary flex items-center justify-center">
@@ -181,7 +181,7 @@ export function InterviewMockup() {
             </div>
             <div className="flex items-center gap-2">
               <div className="text-[9px] text-text-tertiary font-mono">AI analyzing voice & video...</div>
-              <button className="px-3 py-1.5 bg-red-500 text-white rounded text-[10px] font-medium hover:bg-red-600 transition-colors">
+              <button className="px-3 py-1.5 bg-red-500 text-text rounded text-[10px] font-medium hover:bg-red-600 transition-colors">
                 End Interview
               </button>
             </div>

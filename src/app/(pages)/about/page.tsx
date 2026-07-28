@@ -15,7 +15,6 @@ export default function AboutPage() {
       <main className="flex-1">
         <section className="relative pt-32 pb-20 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
-          <div className="absolute inset-0 mesh-gradient" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <AnimatedSection>
               <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-6">
@@ -56,7 +55,7 @@ export default function AboutPage() {
               <AnimatedSection delay={0.2}>
                 <div className="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-3xl p-8 h-full border border-secondary/10">
                   <div className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mb-4">
-                    <Eye size={24} className="text-white" />
+                    <Eye size={24} className="text-text" />
                   </div>
                   <h3 className="text-xl font-bold text-text mb-3">Our Vision</h3>
                   <p className="text-text-secondary leading-relaxed">

@@ -13,7 +13,6 @@ export default function IndividualPage() {
       <main className="flex-1">
         <section className="relative pt-32 pb-12 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
-          <div className="absolute inset-0 mesh-gradient" />
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-6">
               <span className="text-sm font-medium text-primary">For Individual Students</span>

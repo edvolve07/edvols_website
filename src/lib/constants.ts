@@ -350,7 +350,7 @@ export const FAQ_DATA = [
   {
     category: "Pricing & Plans",
     items: [
-      { q: "How does the free trial work?", a: "EDVOLS offers a free demo interview so you can experience the platform before committing. No credit card required." },
+      { q: "Can I try before purchasing?", a: "EDVOLS offers a free demo interview so you can experience the platform before committing. No credit card required." },
       { q: "Can I upgrade my plan later?", a: "Yes! You can upgrade anytime. You only pay the difference and your features unlock instantly." },
       { q: "Is there a refund policy?", a: "We offer a 7-day money-back guarantee on all plans. Contact our support team for a full refund." },
       { q: "Do you offer student discounts?", a: "We periodically offer discounts during placement seasons. Subscribe to our newsletter to stay updated on offers." },

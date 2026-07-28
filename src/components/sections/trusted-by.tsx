@@ -36,9 +36,9 @@ export function TrustedBy() {
             {[...INSTITUTIONS, ...INSTITUTIONS].map((name, i) => (
               <div
                 key={`${name}-${i}`}
-                className="flex-shrink-0 flex items-center gap-3 px-5 py-2.5 rounded-lg border border-border-light bg-background/50"
+                className="flex-shrink-0 flex items-center gap-3 px-5 py-2.5 rounded-lg border border-border bg-white"
               >
-                <div className="w-8 h-8 rounded bg-primary/8 flex items-center justify-center">
+                <div className="w-8 h-8 rounded bg-primary/10 flex items-center justify-center">
                   <span className="text-primary text-xs font-bold font-mono">{name.charAt(0)}</span>
                 </div>
                 <span className="text-sm font-semibold text-text-secondary whitespace-nowrap">
@@ -56,12 +56,12 @@ export function TrustedBy() {
           className="flex items-center justify-center gap-6 text-xs text-text-tertiary"
         >
           <div className="flex items-center gap-2">
-            <Shield size={14} className="text-violet" />
+            <Shield size={14} className="text-primary" />
             <span className="font-mono">SOC 2 Compliant</span>
           </div>
-          <div className="w-px h-4 bg-border" />
+          <div className="w-px h-4 bg-gray-100/80" />
           <span className="font-mono">End-to-end encrypted</span>
-          <div className="w-px h-4 bg-border" />
+          <div className="w-px h-4 bg-gray-100/80" />
           <span className="font-mono">GDPR Ready</span>
         </motion.div>
       </div>

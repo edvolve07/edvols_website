@@ -87,14 +87,14 @@ export function ReportMockup() {
   return (
     <div className="bg-white rounded-lg border border-border overflow-hidden card-shadow-lg">
       {/* Browser chrome */}
-      <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
+      <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
         <div className="flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
         <div className="flex-1 flex justify-center">
-          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border/50 text-[11px] text-text-tertiary font-mono max-w-[260px]">
+          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-[260px]">
             <svg className="w-3 h-3 flex-shrink-0 text-secondary" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg>
             app.edvols.in/report/session-18
           </div>
@@ -103,7 +103,7 @@ export function ReportMockup() {
       </div>
 
       {/* Report header */}
-      <div className="px-5 pt-4 pb-3 border-b border-border bg-background">
+      <div className="px-5 pt-4 pb-3 border-b border-border bg-white">
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -114,7 +114,7 @@ export function ReportMockup() {
           </div>
           <div className="flex items-center gap-1.5">
             <button className="flex items-center gap-1 px-2.5 py-1 bg-white border border-border rounded text-[10px] text-text-secondary">
-              <Download size={10} /> PDF
+              <Download size={10} /> Download
             </button>
             <button className="flex items-center gap-1 px-2.5 py-1 bg-white border border-border rounded text-[10px] text-text-secondary">
               <Share2 size={10} /> Share
@@ -123,7 +123,7 @@ export function ReportMockup() {
         </div>
       </div>
 
-      <div className="p-5 space-y-5 bg-background">
+      <div className="p-5 space-y-5 bg-white">
         {/* Score overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Overall score ring */}
@@ -227,7 +227,7 @@ export function ReportMockup() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {recommendations.map((rec, i) => (
-              <div key={i} className="p-3 bg-background rounded-lg border border-border hover:border-secondary/30 transition-colors cursor-pointer group">
+              <div key={i} className="p-3 bg-white rounded-lg border border-border hover:border-secondary/30 transition-colors cursor-pointer group">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-base">{rec.icon}</span>
                   <span className="px-1.5 py-0.5 bg-primary/10 text-primary text-[8px] font-mono font-bold rounded">{rec.level}</span>
@@ -248,7 +248,7 @@ export function ReportMockup() {
             <Star size={14} className="text-secondary" />
             <span className="text-[11px] text-text">You&apos;re making great progress! <strong>3 more sessions</strong> to unlock Level 4.</span>
           </div>
-          <button className="px-3 py-1.5 bg-secondary text-white rounded text-[10px] font-medium">
+          <button className="px-3 py-1.5 bg-secondary text-text rounded text-[10px] font-medium">
             Practice Now →
           </button>
         </div>

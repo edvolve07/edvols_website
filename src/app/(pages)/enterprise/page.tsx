@@ -89,7 +89,7 @@ function EnterpriseInquiryForm({ isOpen, onClose, planName }: { isOpen: boolean;
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-text mb-1.5">Message (optional)</label>
-                    <textarea className="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-text transition-all placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none resize-none" rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+                    <textarea className="w-full rounded-xl border border-border bg-white-mid px-4 py-3 text-sm text-text transition-all placeholder:text-text-tertiary focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none resize-none" rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
                   </div>
                   <Button variant="primary" className="w-full" type="submit">Submit Inquiry <ArrowRight size={18} /></Button>
                 </form>
@@ -117,7 +117,6 @@ export default function EnterprisePage() {
       <main className="flex-1">
         <section className="relative pt-32 pb-24 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
-          <div className="absolute inset-0 mesh-gradient" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection>
               <div className="max-w-3xl mx-auto text-center">
@@ -192,7 +191,7 @@ export default function EnterprisePage() {
                   <motion.div
                     whileHover={{ y: -8 }}
                     className={`relative bg-white rounded-3xl border-2 card-shadow-lg transition-all duration-300 flex flex-col ${
-                      plan.popular ? "border-primary shadow-xl shadow-primary/10 scale-[1.02]" : plan.enterprise ? "border-secondary shadow-xl shadow-secondary/10 scale-[1.02]" : "border-border hover:border-primary/20"
+                      plan.popular ? "border-amber shadow-xl shadow-primary/10 scale-[1.02]" : plan.enterprise ? "border-secondary shadow-xl shadow-secondary/10 scale-[1.02]" : "border-border hover:border-primary/20"
                     }`}
                   >
                     {(plan.popular || plan.enterprise) && (
@@ -289,11 +288,11 @@ export default function EnterprisePage() {
         <div className="bg-gradient-to-br from-primary to-secondary py-16">
           <div className="max-w-3xl mx-auto px-4 text-center">
             <AnimatedSection>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Transform Your Institution&apos;s Placements?</h2>
-              <p className="text-white/70 mb-8 max-w-xl mx-auto">Schedule a free consultation with our team. No commitment required.</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-text mb-4">Ready to Transform Your Institution&apos;s Placements?</h2>
+              <p className="text-text/70 mb-8 max-w-xl mx-auto">Schedule a free consultation with our team. No commitment required.</p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Button variant="secondary" size="lg" onClick={() => openInquiry()}><Mail size={18} className="mr-2" /> Request a Demo</Button>
-                <Button variant="ghost" size="lg" className="text-white border border-white/20 hover:bg-white/10" onClick={() => openInquiry()}><Phone size={18} className="mr-2" /> Call Sales</Button>
+                <Button variant="ghost" size="lg" className="text-text border border-gray-200 hover:bg-gray-100/80" onClick={() => openInquiry()}><Phone size={18} className="mr-2" /> Call Sales</Button>
               </div>
             </AnimatedSection>
           </div>

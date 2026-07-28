@@ -7,19 +7,11 @@ interface SectionProps {
   children: React.ReactNode
   className?: string
   id?: string
-  dark?: boolean
 }
 
-export function Section({ children, className, id, dark }: SectionProps) {
+export function Section({ children, className, id }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={cn(
-        "relative py-24 md:py-32",
-        dark && "bg-charcoal text-white",
-        className
-      )}
-    >
+    <section id={id} className={cn("relative py-24 md:py-32", className)}>
       {children}
     </section>
   )
@@ -29,13 +21,11 @@ export function SectionHeader({
   title,
   subtitle,
   center = true,
-  light = false,
   badge,
 }: {
   title: string
   subtitle?: string
   center?: boolean
-  light?: boolean
   badge?: string
 }) {
   return (
@@ -51,18 +41,11 @@ export function SectionHeader({
           <span className="text-xs font-medium text-primary font-mono">{badge}</span>
         </div>
       )}
-      <h2 className={cn(
-        "text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-balance leading-[1.1]",
-        light ? "text-white" : "text-text"
-      )}>
+      <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text text-balance leading-[1.1]">
         {title}
       </h2>
       {subtitle && (
-        <p className={cn(
-          "mt-5 text-base md:text-lg leading-relaxed max-w-2xl",
-          center && "mx-auto",
-          light ? "text-white/60" : "text-text-secondary"
-        )}>
+        <p className="mt-5 text-base md:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
           {subtitle}
         </p>
       )}
@@ -70,17 +53,11 @@ export function SectionHeader({
   )
 }
 
-export function SectionBackground({ variant = "grid" }: { variant?: "grid" | "dots" | "gradient" }) {
+export function SectionBackground({ variant = "grid" }: { variant?: "grid" | "dots" }) {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {variant === "gradient" && (
-        <div className="absolute inset-0 hero-gradient" />
-      )}
       {variant === "grid" && (
-        <div className="absolute inset-0 grid-bg opacity-40" />
-      )}
-      {variant === "dots" && (
-        <div className="absolute inset-0 dot-bg opacity-40" />
+        <div className="absolute inset-0 grid-bg opacity-30" />
       )}
     </div>
   )
