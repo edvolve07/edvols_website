@@ -56,7 +56,7 @@ export function TrustedBy() {
           className="flex items-center justify-center gap-6 text-xs text-text-tertiary"
         >
           <div className="flex items-center gap-2">
-            <Shield size={14} className="text-secondary" />
+            <Shield size={14} className="text-violet" />
             <span className="font-mono">SOC 2 Compliant</span>
           </div>
           <div className="w-px h-4 bg-border" />

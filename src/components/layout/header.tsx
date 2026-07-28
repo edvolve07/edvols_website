@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X, ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const NAV_ITEMS = [
@@ -37,19 +36,22 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-[9999] transition-all duration-200",
+        "fixed top-0 left-0 right-0 z-[9999] transition-all duration-300",
         isScrolled
-          ? "bg-white/[0.96] backdrop-blur-md border-b border-border shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
-          : "bg-white/[0.9] backdrop-blur-sm border-b border-transparent"
+          ? "bg-[#0A0E0F]/95 backdrop-blur-md border-b border-violet/10 shadow-[0_1px_3px_rgba(0,0,0,0.3)]"
+          : "bg-[#0A0E0F]/40 backdrop-blur-sm border-b border-transparent"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 md:h-16">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{ background: "linear-gradient(135deg, #1B4332, #7C5CFF)" }}
+            >
               <span className="text-white font-bold text-sm font-mono">E</span>
             </div>
-            <span className="text-lg font-bold text-text tracking-tight">EDVOLS</span>
+            <span className="text-lg font-bold text-white tracking-tight">EDVOLS</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-0.5">
@@ -57,7 +59,7 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="px-3 py-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors rounded hover:bg-primary/5"
+                className="px-3 py-1.5 text-sm font-medium text-white/60 hover:text-violet transition-colors rounded hover:bg-white/5"
               >
                 {item.label}
               </a>
@@ -65,20 +67,19 @@ export function Header() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-2.5">
-            <a href="https://app.edvols.in" target="_blank" rel="noopener noreferrer">
-              <Button variant="ghost" size="sm" className="text-text-secondary">
-                Log in
-              </Button>
+            <a href="https://app.edvols.in" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 text-sm font-medium text-white/50 hover:text-white transition-colors">
+              Log in
             </a>
             <a href="https://app.edvols.in/signup?plan=advanced" target="_blank" rel="noopener noreferrer">
-              <Button variant="primary" size="sm" icon={<ArrowRight size={14} />}>
+              <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-violet/25 active:scale-[0.98] cursor-pointer" style={{ background: "linear-gradient(135deg, #1B4332, #7C5CFF)" }}>
+                <ArrowRight size={14} />
                 Get Started
-              </Button>
+              </button>
             </a>
           </div>
 
           <button
-            className="lg:hidden p-2 text-text rounded hover:bg-primary/5 transition-colors"
+            className="lg:hidden p-2 text-white/70 rounded hover:bg-white/10 transition-colors"
             onClick={() => setIsMobileOpen(!isMobileOpen)}
           >
             {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -93,7 +94,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden bg-white border-t border-border overflow-hidden"
+            className="lg:hidden bg-[#0A0E0F]/98 backdrop-blur-md border-t border-white/5 overflow-hidden"
           >
             <div className="px-4 py-4 space-y-0.5">
               {NAV_ITEMS.map((item) => (
@@ -101,21 +102,22 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMobileOpen(false)}
-                  className="block py-2.5 px-3 text-sm font-medium text-text-secondary hover:text-primary hover:bg-primary/5 rounded transition-colors"
+                  className="block py-2.5 px-3 text-sm font-medium text-white/60 hover:text-violet hover:bg-white/5 rounded transition-colors"
                 >
                   {item.label}
                 </a>
               ))}
-              <div className="pt-3 space-y-2 border-t border-border-light mt-2">
+              <div className="pt-3 space-y-2 border-t border-white/5 mt-2">
                 <a href="https://app.edvols.in" target="_blank" rel="noopener noreferrer" className="block">
-                  <Button variant="outline" className="w-full" onClick={() => setIsMobileOpen(false)}>
+                  <button className="w-full py-2.5 px-4 text-sm font-medium text-white/60 border border-white/10 rounded-lg hover:bg-white/5 hover:text-white transition-all cursor-pointer" onClick={() => setIsMobileOpen(false)}>
                     Log in
-                  </Button>
+                  </button>
                 </a>
                 <a href="https://app.edvols.in/signup?plan=advanced" target="_blank" rel="noopener noreferrer" className="block">
-                  <Button variant="primary" className="w-full" icon={<ArrowRight size={14} />} onClick={() => setIsMobileOpen(false)}>
+                  <button className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-violet/25 active:scale-[0.98] cursor-pointer" style={{ background: "linear-gradient(135deg, #1B4332, #7C5CFF)" }} onClick={() => setIsMobileOpen(false)}>
+                    <ArrowRight size={14} />
                     Get Started
-                  </Button>
+                  </button>
                 </a>
               </div>
             </div>

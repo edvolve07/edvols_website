@@ -9,19 +9,19 @@ import { Button } from "@/components/ui/button"
 
 const difficultyColor: Record<string, string> = {
   Easy: "bg-secondary/10 text-secondary border-secondary/20",
-  Medium: "bg-primary-light/10 text-primary-light border-primary-light/20",
+  Medium: "bg-violet/10 text-violet border-violet/20",
   Hard: "bg-primary/10 text-primary border-primary/20",
 }
 
 const nodeColor: Record<string, string> = {
   Easy: "border-secondary bg-white",
-  Medium: "border-primary-light bg-white",
+  Medium: "border-violet bg-white",
   Hard: "border-primary bg-white",
 }
 
 const nodeActiveColor: Record<string, string> = {
   Easy: "border-secondary bg-secondary text-white",
-  Medium: "border-primary-light bg-primary-light text-white",
+  Medium: "border-violet bg-violet text-white",
   Hard: "border-primary bg-primary text-white",
 }
 
@@ -61,8 +61,8 @@ export function PlacementJourney() {
 
         {/* Timeline */}
         <div className="relative">
-          {/* Vertical path line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-secondary/30 via-primary/40 to-secondary/30 md:-translate-x-px" />
+          {/* Vertical path line — green to violet gradient */}
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-secondary/40 via-violet/30 to-secondary/40 md:-translate-x-px" />
 
           <div className="space-y-8">
             {JOURNEY_LEVELS.map((level, index) => {
@@ -207,7 +207,7 @@ export function PlacementJourney() {
         >
           {[
             { plan: "Basic", level: "Level 1", interviews: "1–4", color: "border-secondary/20 bg-secondary/5", text: "text-secondary" },
-            { plan: "Advanced", level: "Levels 1–3", interviews: "1–12", color: "border-primary-light/20 bg-primary-light/5", text: "text-primary-light" },
+            { plan: "Advanced", level: "Levels 1–3", interviews: "1–12", color: "border-violet/20 bg-violet/5", text: "text-violet" },
             { plan: "Professional", level: "All 6 Levels", interviews: "1–24", color: "border-primary/20 bg-primary/5", text: "text-primary" },
           ].map((item) => (
             <div key={item.plan} className={cn("rounded-lg border p-4 text-center", item.color)}>

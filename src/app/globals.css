@@ -10,9 +10,12 @@
   --color-accent-light: #74C69D;
   --color-mint: #95D5B2;
   --color-light-green: #D8F3DC;
-  --color-charcoal: #0D1117;
-  --color-charcoal-light: #161B22;
-  --color-charcoal-mid: #21262D;
+  --color-violet: #7C5CFF;
+  --color-violet-dark: #6A4AE8;
+  --color-violet-light: #9B80FF;
+  --color-charcoal: #0A0E0F;
+  --color-charcoal-light: #111618;
+  --color-charcoal-mid: #1a1f27;
   --color-background: #FAFBFC;
   --color-white: #FFFFFF;
   --color-text: #0D1117;
@@ -84,22 +87,22 @@ body {
 }
 
 .card-shadow-glow {
-  box-shadow: 0 0 0 1px rgba(27, 67, 50, 0.05), 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 10px 20px -2px rgba(27, 67, 50, 0.08);
+  box-shadow: 0 0 0 1px rgba(124, 92, 255, 0.08), 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 10px 20px -2px rgba(124, 92, 255, 0.1);
 }
 
 .hero-gradient {
-  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(82, 183, 136, 0.12), transparent);
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 92, 255, 0.12), transparent);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #1B4332, #52B788);
+  background: linear-gradient(135deg, #1B4332, #7C5CFF);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-text-accent {
-  background: linear-gradient(135deg, #52B788, #1B4332);
+  background: linear-gradient(135deg, #7C5CFF, #52B788);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -115,7 +118,7 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, #1B4332, #52B788);
+  background: linear-gradient(135deg, #1B4332, #7C5CFF);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -142,7 +145,7 @@ body {
 }
 
 .dark-dot-bg {
-  background-image: radial-gradient(circle, rgba(82, 183, 136, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(124, 92, 255, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -208,10 +211,10 @@ body {
 
 .mesh-gradient {
   background:
-    radial-gradient(at 0% 0%, rgba(82, 183, 136, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(27, 67, 50, 0.05) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(82, 183, 136, 0.03) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(27, 67, 50, 0.03) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, rgba(124, 92, 255, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(27, 67, 50, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(82, 183, 136, 0.04) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(124, 92, 255, 0.03) 0px, transparent 50%);
 }
 
 .mono-number {
@@ -223,7 +226,7 @@ body {
 .terminal-cursor::after {
   content: '█';
   animation: terminal-blink 1s step-end infinite;
-  color: var(--color-secondary);
+  color: var(--color-violet);
 }
 
 .code-block {

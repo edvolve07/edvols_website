@@ -2,15 +2,17 @@
 
 import { motion } from "framer-motion"
 import { ArrowRight, Building2, User } from "lucide-react"
-import { Button } from "@/components/ui/button"
 
 export function CTASection() {
   return (
     <section className="relative py-24 overflow-hidden bg-charcoal">
-      <div className="absolute inset-0 dark-dot-bg opacity-40" />
-      <div className="absolute inset-0 dark-grid-bg opacity-20" />
+      <div className="absolute inset-0 dark-dot-bg opacity-30" />
+      <div className="absolute inset-0 dark-grid-bg opacity-15" />
 
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-secondary/20 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-violet/30 to-transparent" />
+
+      {/* Glow blobs */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-violet/[0.05] rounded-full blur-[100px] pointer-events-none" />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -38,16 +40,16 @@ export function CTASection() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.1 }}
             whileHover={{ y: -2 }}
-            className="group bg-charcoal-light border border-white/10 rounded-lg p-8 text-left hover:border-secondary/30 transition-all duration-200"
+            className="group bg-charcoal-light border border-white/10 rounded-lg p-8 text-left hover:border-violet/30 transition-all duration-200 hover:shadow-lg hover:shadow-violet/5"
           >
-            <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-5">
-              <User size={24} className="text-secondary" />
+            <div className="w-12 h-12 rounded-lg bg-violet/10 flex items-center justify-center mb-5">
+              <User size={24} className="text-violet" />
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Individual Student</h3>
             <p className="text-sm text-slate-400 mb-5 leading-relaxed">
               24 AI interviews, coding practice, aptitude tests, resume builder, and analytics. Start from ₹199/month.
             </p>
-            <div className="flex items-center gap-2 text-secondary text-sm font-semibold group-hover:gap-3 transition-all">
+            <div className="flex items-center gap-2 text-violet text-sm font-semibold group-hover:gap-3 transition-all">
               Start Free Trial <ArrowRight size={16} />
             </div>
           </motion.a>
@@ -59,7 +61,7 @@ export function CTASection() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.2 }}
             whileHover={{ y: -2 }}
-            className="group bg-charcoal-light border border-white/10 rounded-lg p-8 text-left hover:border-secondary/30 transition-all duration-200"
+            className="group bg-charcoal-light border border-white/10 rounded-lg p-8 text-left hover:border-secondary/30 transition-all duration-200 hover:shadow-lg hover:shadow-secondary/5"
           >
             <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-5">
               <Building2 size={24} className="text-secondary" />

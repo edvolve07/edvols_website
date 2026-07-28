@@ -24,11 +24,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
 
-          variant === "primary" && "bg-primary text-white hover:bg-primary-dark focus-visible:ring-primary shadow-sm hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98]",
-          variant === "secondary" && "bg-secondary text-white hover:bg-secondary-dark focus-visible:ring-secondary shadow-sm hover:shadow-lg hover:shadow-secondary/20 active:scale-[0.98]",
-          variant === "gradient" && "bg-gradient-to-r from-primary to-secondary text-white hover:shadow-lg hover:shadow-primary/20 focus-visible:ring-primary active:scale-[0.98]",
-          variant === "outline" && "border-2 border-border text-text hover:border-primary hover:text-primary focus-visible:ring-primary bg-white hover:bg-primary/5",
-          variant === "ghost" && "text-text-secondary hover:text-primary hover:bg-primary/5 focus-visible:ring-primary",
+          variant === "primary" && "bg-violet text-white hover:bg-violet-dark focus-visible:ring-violet shadow-sm hover:shadow-lg hover:shadow-violet/25 active:scale-[0.98]",
+          variant === "secondary" && "bg-secondary text-white hover:bg-secondary-dark focus-visible:ring-secondary shadow-sm hover:shadow-lg hover:shadow-secondary/25 active:scale-[0.98]",
+          variant === "gradient" && "bg-gradient-to-r from-primary via-primary-light to-violet text-white hover:shadow-lg hover:shadow-violet/25 focus-visible:ring-violet active:scale-[0.98]",
+          variant === "outline" && "border-2 border-border text-text hover:border-violet hover:text-violet focus-visible:ring-violet bg-white hover:bg-violet/5",
+          variant === "ghost" && "text-text-secondary hover:text-violet hover:bg-violet/5 focus-visible:ring-violet",
           variant === "danger" && "bg-danger text-white hover:bg-red-600 focus-visible:ring-red-500 shadow-sm",
 
           size === "sm" && "h-9 px-4 text-sm rounded-lg",

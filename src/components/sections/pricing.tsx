@@ -51,12 +51,12 @@ export function PricingSection() {
               className={cn(
                 "relative bg-white rounded-lg border-2 transition-all duration-200 flex flex-col overflow-hidden",
                 plan.popular
-                  ? "border-primary card-shadow-lg scale-[1.02] z-10"
-                  : "border-border hover:border-primary/20 card-shadow"
+                  ? "border-violet card-shadow-lg shadow-violet/10 scale-[1.02] z-10"
+                  : "border-border hover:border-violet/20 card-shadow"
               )}
             >
               {plan.popular && (
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-secondary" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-violet to-secondary" />
               )}
 
               <div className="p-6">
@@ -66,7 +66,7 @@ export function PricingSection() {
                     <p className="text-xs text-text-tertiary mt-0.5">{plan.tagline}</p>
                   </div>
                   {plan.popular && (
-                    <span className="inline-flex items-center gap-1 bg-primary/10 text-primary text-[10px] font-mono font-bold px-2 py-1 rounded">
+                    <span className="inline-flex items-center gap-1 bg-violet/10 text-violet text-[10px] font-mono font-bold px-2 py-1 rounded">
                       <Sparkles size={10} />
                       POPULAR
                     </span>
