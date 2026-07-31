@@ -69,7 +69,7 @@ function CheckoutContent() {
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                         <div className="min-w-0">
                           <span className="text-sm text-muted">Plan</span>
-                          <p className="text-lg font-bold text-primary break-words">{tier?.name} - {duration?.label}</p>
+                          <p className="text-lg font-bold text-primary wrap-break-word">{tier?.name} - {duration?.label}</p>
                         </div>
                         {tier?.popular && <Badge variant="popular"><Sparkles size={12} className="mr-1" /> Popular</Badge>}
                       </div>

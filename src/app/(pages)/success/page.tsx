@@ -50,7 +50,7 @@ function SuccessContent() {
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="p-3 bg-gray-50 rounded-xl">
                     <span className="text-muted text-xs flex items-center gap-1"><User size={10} /> Username</span>
-                    <p className="font-medium text-primary font-mono text-xs mt-0.5 break-words">edvols_student_001</p>
+                    <p className="font-medium text-primary font-mono text-xs mt-0.5 wrap-break-word">edvols_student_001</p>
                   </div>
                   <div className="p-3 bg-gray-50 rounded-xl">
                     <span className="text-muted text-xs flex items-center gap-1"><CreditCard size={10} /> Plan</span>

@@ -59,10 +59,7 @@ export function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-9999 flex justify-center pt-3 md:pt-4 pointer-events-none">
-      <div className={cn(
-        "w-full max-w-5xl mx-4 transition-all duration-300 relative",
-        isScrolled ? "pt-0" : "pt-0"
-      )}>
+      <div className="w-full max-w-5xl mx-4 transition-all duration-300 relative">
         <div
           className={cn(
             "pointer-events-auto flex items-center justify-between transition-all duration-300 rounded-full border",
