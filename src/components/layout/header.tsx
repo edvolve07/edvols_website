@@ -3,49 +3,28 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X, ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const NAV_ITEMS = [
-  { label: "Features", href: "/#features" },
-  { label: "Journey", href: "/#journey" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Features", href: "/features" },
+  { label: "Journey", href: "/journey" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Institutions", href: "/enterprise" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "FAQ", href: "/faq" },
 ]
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState("")
+  const pathname = usePathname()
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
-  useEffect(() => {
-    const sectionIds = ["features", "journey", "pricing", "faq"]
-    const elements = sectionIds.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[]
-    if (elements.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter(e => e.isIntersecting)
-        if (visible.length > 0) {
-          const topMost = visible.reduce((prev, curr) =>
-            curr.boundingClientRect.top < prev.boundingClientRect.top ? curr : prev
-          )
-          setActiveSection(topMost.target.id)
-        }
-      },
-      { rootMargin: "-30% 0px -40% 0px", threshold: 0 }
-    )
-
-    elements.forEach(el => observer.observe(el))
-    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -87,10 +66,9 @@ export function Header() {
 
           <nav className="hidden lg:flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
-              const sectionId = item.href.startsWith("/#") ? item.href.slice(2) : ""
-              const isActive = sectionId && activeSection === sectionId
+              const isActive = pathname === item.href
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
@@ -101,7 +79,7 @@ export function Header() {
                   )}
                 >
                   {item.label}
-                </a>
+                </Link>
               )
             })}
           </nav>
@@ -143,14 +121,19 @@ export function Header() {
             >
               <div className="px-4 py-4 space-y-0.5">
                 {NAV_ITEMS.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsMobileOpen(false)}
-                    className="block py-2.5 px-3 text-sm font-medium text-text-secondary hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                    className={cn(
+                      "block py-2.5 px-3 text-sm font-medium rounded-lg transition-colors",
+                      pathname === item.href
+                        ? "text-primary bg-primary/5"
+                        : "text-text-secondary hover:text-primary hover:bg-primary/5"
+                    )}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 ))}
                 <div className="pt-3 space-y-2 border-t border-gray-100 mt-2">
                   <a href="https://app.edvols.in" target="_blank" rel="noopener noreferrer" className="block">
