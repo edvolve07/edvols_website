@@ -8,13 +8,21 @@ function getJwtSecret(envName: string, devFallback: string): string {
   if (value) return value
   if (process.env.NODE_ENV === "production") {
     // Fail closed: never sign tokens with a public, guessable fallback in production.
-    throw new Error(`${envName} is not set. Refusing to start in production without a secret.`)
+    throw new Error(`${envName} is not set. Refusing to sign tokens in production without a secret.`)
   }
   return devFallback
 }
 
-const JWT_SECRET = getJwtSecret("JWT_SECRET", "edvols-jwt-secret-dev")
-const JWT_REFRESH_SECRET = getJwtSecret("JWT_REFRESH_SECRET", "edvols-refresh-secret-dev")
+// Resolved lazily so `next build` (which runs with NODE_ENV=production and no
+// env vars during page-data collection) can complete. The throw above still
+// fires fail-closed at runtime whenever a token is actually signed/verified.
+function jwtSecret(): string {
+  return getJwtSecret("JWT_SECRET", "edvols-jwt-secret-dev")
+}
+
+function jwtRefreshSecret(): string {
+  return getJwtSecret("JWT_REFRESH_SECRET", "edvols-refresh-secret-dev")
+}
 
 export interface JWTPayload {
   userId: string
@@ -23,14 +31,14 @@ export interface JWTPayload {
 }
 
 export function generateTokens(payload: JWTPayload) {
-  const accessToken = jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" })
-  const refreshToken = jwt.sign(payload, JWT_REFRESH_SECRET, { expiresIn: "30d" })
+  const accessToken = jwt.sign(payload, jwtSecret(), { expiresIn: "7d" })
+  const refreshToken = jwt.sign(payload, jwtRefreshSecret(), { expiresIn: "30d" })
   return { accessToken, refreshToken }
 }
 
 export function verifyToken(token: string): JWTPayload | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as JWTPayload
+    return jwt.verify(token, jwtSecret()) as JWTPayload
   } catch {
     return null
   }
@@ -38,7 +46,7 @@ export function verifyToken(token: string): JWTPayload | null {
 
 export function verifyRefreshToken(token: string): JWTPayload | null {
   try {
-    return jwt.verify(token, JWT_REFRESH_SECRET) as JWTPayload
+    return jwt.verify(token, jwtRefreshSecret()) as JWTPayload
   } catch {
     return null
   }
