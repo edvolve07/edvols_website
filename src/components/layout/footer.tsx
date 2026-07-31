@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import Image from "next/image"
 import { Mail, Phone, MapPin, Shield, ArrowUpRight } from "lucide-react"
 
@@ -7,12 +8,12 @@ const FOOTER_LINKS = {
   product: {
     title: "Product",
     links: [
-      { label: "AI Mock Interviews", href: "/#features" },
-      { label: "Programming Platform", href: "/#features" },
-      { label: "Aptitude Tests", href: "/#features" },
-      { label: "Resume Builder", href: "/#features" },
+      { label: "AI Mock Interviews", href: "/features" },
+      { label: "Programming Platform", href: "/features" },
+      { label: "Aptitude Tests", href: "/features" },
+      { label: "Resume Builder", href: "/features" },
       { label: "For Institutions", href: "/enterprise" },
-      { label: "Pricing", href: "/#pricing" },
+      { label: "Pricing", href: "/pricing" },
     ],
   },
   company: {
@@ -20,7 +21,7 @@ const FOOTER_LINKS = {
     links: [
       { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },
-      { label: "FAQ", href: "/#faq" },
+      { label: "FAQ", href: "/faq" },
       { label: "Privacy Policy", href: "#" },
       { label: "Terms of Service", href: "#" },
       { label: "Refund Policy", href: "#" },
@@ -29,8 +30,8 @@ const FOOTER_LINKS = {
   resources: {
     title: "Resources",
     links: [
-      { label: "Placement Journey", href: "/#journey" },
-      { label: "Success Stories", href: "/#testimonials" },
+      { label: "Placement Journey", href: "/journey" },
+      { label: "Success Stories", href: "/success-stories" },
       { label: "Enterprise", href: "/enterprise" },
       { label: "Individual Plans", href: "/individual" },
     ],
@@ -98,9 +99,9 @@ export function Footer() {
                 <ul className="space-y-2.5">
                   {section.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} className="text-sm text-text-secondary hover:text-primary transition-colors">
+                      <Link href={link.href} className="text-sm text-text-secondary hover:text-primary transition-colors">
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

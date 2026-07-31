@@ -39,7 +39,7 @@ export default function ContactPage() {
     <>
       <Header />
       <main className="flex-1">
-        <section className="relative pt-32 pb-20 overflow-hidden">
+        <section className="relative pt-12 md:pt-16 pb-20 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection>

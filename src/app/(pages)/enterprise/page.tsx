@@ -115,7 +115,7 @@ export default function EnterprisePage() {
     <>
       <Header />
       <main className="flex-1">
-        <section className="relative pt-32 pb-24 overflow-hidden">
+        <section className="relative pt-12 md:pt-16 pb-24 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
           <div className="relative container-layout">
             <AnimatedSection>
