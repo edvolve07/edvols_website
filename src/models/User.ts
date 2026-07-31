@@ -58,6 +58,8 @@ export interface IUserDocument extends Document {
   gstNumber?: string
   isVerified: boolean
   isActive: boolean
+  emailVerificationToken?: string
+  emailVerificationTokenExpires?: Date
   subscriptionId?: mongoose.Types.ObjectId
   profile: IUserProfile
   education?: IEducation
@@ -100,6 +102,8 @@ const UserSchema = new Schema<IUserDocument>(
     gstNumber: { type: String, trim: true },
     isVerified: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
+    emailVerificationToken: { type: String },
+    emailVerificationTokenExpires: { type: Date },
     subscriptionId: { type: Schema.Types.ObjectId, ref: "Subscription" },
     profile: {
       avatar: { type: String },

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import "./globals.css"
-
-const siteUrl = process.env.NEXT_PUBLIC_URL || "https://edvols.com"
+import { SITE_URL as siteUrl } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: {
@@ -92,11 +91,6 @@ export default function RootLayout({
                 highPrice: "1199",
                 priceCurrency: "INR",
                 offerCount: "3",
-              },
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.8",
-                ratingCount: "2500",
               },
               featureList: [
                 "AI Mock Interviews",

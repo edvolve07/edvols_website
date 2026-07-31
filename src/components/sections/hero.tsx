@@ -1,25 +1,104 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, AnimatePresence, useInView } from "framer-motion"
 import { ArrowRight, Video, Mic, Eye, Brain, Wifi, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 
 const stats = [
-  { value: "20,847", label: "Students placed" },
-  { value: "214", label: "Partner institutions" },
-  { value: "89%", label: "Avg. readiness" },
-  { value: "4.2", label: "Avg. interview score" },
+  { value: 20847, label: "Students placed", decimals: 0 },
+  { value: 214, label: "Partner institutions", decimals: 0 },
+  { value: 89, label: "Avg. readiness", suffix: "%", decimals: 0 },
+  { value: 4.2, label: "Avg. interview score", decimals: 1 },
 ]
+
+const interviewQuestions = [
+  {
+    title: "DEBUGGING",
+    question:
+      "Tell me about a time you had to debug a critical production issue. What was your approach and what was the outcome?",
+  },
+  {
+    title: "SYSTEM DESIGN",
+    question:
+      "How would you design a URL shortener that can handle 10 million requests a day? Walk me through your approach.",
+  },
+  {
+    title: "DATA STRUCTURES",
+    question:
+      "Given a large dataset, how would you find the top 10 most frequently occurring elements with minimal memory usage?",
+  },
+  {
+    title: "CODING",
+    question:
+      "Explain how you would optimise a slow SQL query that is causing a page to load 8 seconds slower than the target.",
+  },
+  {
+    title: "BEHAVIOURAL",
+    question:
+      "Describe a situation where you disagreed with a teammate on a technical decision. How did you handle it?",
+  },
+  {
+    title: "PROJECTS",
+    question:
+      "Walk me through your most challenging project. What were the biggest technical hurdles you overcame?",
+  },
+]
+
+interface AnimatedNumberProps {
+  target: number
+  decimals?: number
+  suffix?: string
+  delay?: number
+}
+
+function AnimatedNumber({ target, decimals = 0, suffix = "", delay = 0 }: AnimatedNumberProps) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true, margin: "-20px" })
+  const [value, setValue] = useState(0)
+
+  useEffect(() => {
+    if (!inView) return
+    let frame: number
+    const start = performance.now() + delay * 1000
+    const duration = 1800
+    const tick = (now: number) => {
+      const progress = Math.min(Math.max((now - start) / duration, 0), 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setValue(target * eased)
+      if (progress < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [inView, target, delay])
+
+  return (
+    <span ref={ref}>
+      {value.toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })}
+      {suffix}
+    </span>
+  )
+}
 
 export function HeroSection() {
   const [analysisStep, setAnalysisStep] = useState(0)
+  const [questionIndex, setQuestionIndex] = useState(2)
   const [waveformHeights, setWaveformHeights] = useState<number[]>(Array(20).fill(30))
 
   useEffect(() => {
     const timer = setInterval(() => {
       setAnalysisStep((prev) => (prev + 1) % 4)
     }, 3000)
+    return () => clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setQuestionIndex((prev) => (prev + 1) % interviewQuestions.length)
+    }, 3500)
     return () => clearInterval(timer)
   }, [])
 
@@ -94,7 +173,7 @@ export function HeroSection() {
                   size="lg"
                   icon={<Play size={16} />}
                 >
-                  Watch Demo
+                  For Institutions
                 </Button>
               </a>
             </motion.div>
@@ -114,7 +193,7 @@ export function HeroSection() {
                   transition={{ delay: 0.7 + i * 0.08 }}
                 >
                   <span className="text-2xl font-bold text-text font-mono tracking-tight block">
-                    {stat.value}
+                    <AnimatedNumber target={stat.value} decimals={stat.decimals} suffix={stat.suffix ?? ""} delay={0.7 + i * 0.15} />
                   </span>
                   <span className="text-[11px] text-text-tertiary mt-0.5 block">{stat.label}</span>
                 </motion.div>
@@ -155,10 +234,23 @@ export function HeroSection() {
                     {/* Question display */}
                     <div className="absolute top-3 left-3 right-3 z-10">
                       <div className="bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 border border-border shadow-sm">
-                        <div className="text-[9px] font-mono text-primary font-bold mb-1">QUESTION 3 OF 5</div>
-                        <p className="text-xs text-text leading-relaxed">
-                          Tell me about a time you had to debug a critical production issue. What was your approach and what was the outcome?
-                        </p>
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={questionIndex}
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.25 }}
+                          >
+                            <div className="text-[9px] font-mono text-primary font-bold mb-1">
+                              QUESTION {questionIndex + 1} OF {interviewQuestions.length} —{" "}
+                              {interviewQuestions[questionIndex].title}
+                            </div>
+                            <p className="text-xs text-text leading-relaxed">
+                              {interviewQuestions[questionIndex].question}
+                            </p>
+                          </motion.div>
+                        </AnimatePresence>
                       </div>
                     </div>
 
@@ -261,7 +353,7 @@ export function HeroSection() {
                 <div className="px-4 py-2.5 bg-gray-50 border-t border-border flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-[10px] text-text-tertiary font-mono">
-                      Q3 of 5 · <span className="text-primary font-medium">Answering</span>
+                      Q{questionIndex + 1} of {interviewQuestions.length} · <span className="text-primary font-medium">Answering</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">

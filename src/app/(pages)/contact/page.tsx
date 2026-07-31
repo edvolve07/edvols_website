@@ -22,7 +22,7 @@ const SOCIAL_LINKS = [
   { icon: MessageSquareShare, label: "LinkedIn", href: "https://linkedin.com/company/edvols" },
   { icon: ExternalLink, label: "Twitter", href: "https://twitter.com/edvols" },
   { icon: Globe, label: "YouTube", href: "https://youtube.com/@edvols" },
-  { icon: Globe, label: "Website", href: "https://edvols.com" },
+  { icon: Globe, label: "Website", href: "https://edvols.in" },
 ]
 
 export default function ContactPage() {

@@ -102,6 +102,47 @@ export function getWelcomeEmail(params: {
   `
 }
 
+export function getVerificationEmail(params: { name: string; verifyUrl: string }): string {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #F8FAF8; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+        .header { background: linear-gradient(135deg, #123D32, #2F7D5B); padding: 40px; border-radius: 16px 16px 0 0; text-align: center; }
+        .header h1 { color: white; margin: 0; font-size: 28px; }
+        .content { background: white; padding: 40px; border-radius: 0 0 16px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .btn { display: inline-block; background: #2F7D5B; color: white; padding: 14px 32px; border-radius: 12px; text-decoration: none; font-weight: 600; margin: 20px 0; }
+        .footer { text-align: center; padding: 24px; color: #6B7280; font-size: 12px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>Verify your email</h1>
+          <p>Confirm your EDVOLS account</p>
+        </div>
+        <div class="content">
+          <p>Hi <strong>${params.name}</strong>,</p>
+          <p>Thanks for creating an EDVOLS account. Please confirm your email address by clicking the button below. This link expires in 24 hours.</p>
+          <p style="text-align: center;">
+            <a href="${params.verifyUrl}" class="btn">Verify Email Address</a>
+          </p>
+          <p style="font-size: 13px; color: #6B7280; margin-top: 16px;">
+            If you didn't create an account on EDVOLS, you can safely ignore this email.
+          </p>
+        </div>
+        <div class="footer">
+          <p>EDVOLS - AI Powered Career Readiness Platform</p>
+          <p>Need help? Contact info@edvols.in</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `
+}
+
 export function getInvoiceEmail(params: {
   name: string
   invoiceNumber: string

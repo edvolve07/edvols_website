@@ -1,18 +1,31 @@
 import { NextRequest, NextResponse } from "next/server"
 import { connectDB } from "@/lib/db"
-import { Subscription } from "@/models/Subscription"
 import { User } from "@/models/User"
 import { requireAuth } from "@/lib/auth"
 import { PLANS } from "@/lib/constants"
+import { renewSchema, gatewaySchema, validateWithSchema } from "@/lib/validation"
+import { createPaymentOrder } from "@/lib/payments"
 
 export async function POST(request: NextRequest) {
   const auth = requireAuth(request)
   if (auth.response) return auth.response
 
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 })
+  }
+
+  const validation = validateWithSchema(renewSchema, body)
+  if (!validation.success) return validation.response
+  const { planId } = validation.data
+
+  const gatewayResult = gatewaySchema.safeParse((body as { gateway?: unknown }).gateway)
+  const gateway = gatewayResult.success ? gatewayResult.data : "razorpay"
+
   try {
     await connectDB()
-    const body = await request.json()
-    const { planId } = body
 
     const user = await User.findById(auth.payload.userId)
     if (!user) {
@@ -24,53 +37,28 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid plan" }, { status: 400 })
     }
 
-    // If existing subscription, extend it
-    if (user.subscriptionId) {
-      const existingSub = await Subscription.findById(user.subscriptionId)
-
-      if (existingSub && existingSub.status === "active") {
-        const currentExpiry = new Date(existingSub.expiryDate)
-        const newExpiry = new Date(currentExpiry)
-        newExpiry.setDate(newExpiry.getDate() + plan.duration)
-
-        existingSub.expiryDate = newExpiry
-        existingSub.amount += plan.price
-        await existingSub.save()
-
-        return NextResponse.json({
-          success: true,
-          message: `Subscription extended by ${plan.duration} days`,
-          newExpiry,
-        })
-      }
-    }
-
-    // New subscription
-    const startDate = new Date()
-    const expiryDate = new Date(startDate)
-    expiryDate.setDate(expiryDate.getDate() + plan.duration)
-
-    const subscription = await Subscription.create({
-      userId: user._id,
+    // This endpoint ONLY creates a pending renewal intent + a gateway order.
+    // The expiry extension is applied by the verified payment webhook,
+    // keyed by the order reference. Never extend the plan here.
+    const order = await createPaymentOrder({
+      gateway,
+      type: "renew",
       planId: plan.id,
       planName: plan.name,
-      startDate,
-      expiryDate,
-      status: "active",
       amount: plan.price,
+      durationDays: plan.duration,
+      userId: user._id.toString(),
     })
-
-    user.subscriptionId = subscription._id
-    await user.save()
 
     return NextResponse.json({
       success: true,
-      subscription: {
-        id: subscription._id,
-        planName: plan.name,
-        startDate,
-        expiryDate,
-      },
+      message: "Renewal order created. Complete payment to extend your subscription.",
+      orderRef: order.orderRef,
+      gateway: order.gateway,
+      gatewayOrderId: order.gatewayOrderId,
+      amountDue: plan.price,
+      checkoutUrl: order.checkoutUrl,
+      keyId: order.keyId,
     })
   } catch (error) {
     console.error("Renew error:", error)

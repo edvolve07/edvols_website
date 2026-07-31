@@ -1,9 +1,20 @@
 import jwt from "jsonwebtoken"
 import bcrypt from "bcryptjs"
+import crypto from "crypto"
 import { NextResponse } from "next/server"
 
-const JWT_SECRET = process.env.JWT_SECRET || "edvols-jwt-secret-dev"
-const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || "edvols-refresh-secret-dev"
+function getJwtSecret(envName: string, devFallback: string): string {
+  const value = process.env[envName]
+  if (value) return value
+  if (process.env.NODE_ENV === "production") {
+    // Fail closed: never sign tokens with a public, guessable fallback in production.
+    throw new Error(`${envName} is not set. Refusing to start in production without a secret.`)
+  }
+  return devFallback
+}
+
+const JWT_SECRET = getJwtSecret("JWT_SECRET", "edvols-jwt-secret-dev")
+const JWT_REFRESH_SECRET = getJwtSecret("JWT_REFRESH_SECRET", "edvols-refresh-secret-dev")
 
 export interface JWTPayload {
   userId: string
@@ -48,6 +59,14 @@ export function generateTempPassword(): string {
     password += chars.charAt(Math.floor(Math.random() * chars.length))
   }
   return password
+}
+
+export function generateVerificationToken(): string {
+  return crypto.randomBytes(32).toString("hex")
+}
+
+export function hashVerificationToken(token: string): string {
+  return crypto.createHash("sha256").update(token).digest("hex")
 }
 
 export function generateUsername(email: string): string {

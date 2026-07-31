@@ -22,9 +22,9 @@ const FOOTER_LINKS = {
       { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "FAQ", href: "/faq" },
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "Refund Policy", href: "#" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+      { label: "Refund Policy", href: "/refund-policy" },
     ],
   },
   resources: {
@@ -36,6 +36,14 @@ const FOOTER_LINKS = {
       { label: "Individual Plans", href: "/individual" },
     ],
   },
+}
+
+// Explicit map so each platform's real URL is used.
+// Must match the sameAs values in the JSON-LD Organization schema in layout.tsx.
+const SOCIAL_LINKS: Record<string, string> = {
+  LinkedIn: "https://linkedin.com/company/edvols",
+  Twitter: "https://twitter.com/edvols",
+  YouTube: "https://youtube.com/@edvols",
 }
 
 export function Footer() {
@@ -79,10 +87,10 @@ export function Footer() {
               </div>
 
               <div className="flex items-center gap-4">
-                {["LinkedIn", "Twitter", "YouTube"].map((platform) => (
+                {Object.entries(SOCIAL_LINKS).map(([platform, href]) => (
                   <a
                     key={platform}
-                    href={`https://${platform.toLowerCase()}.com/edvols`}
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs font-mono text-text-tertiary hover:text-primary transition-colors flex items-center gap-1"

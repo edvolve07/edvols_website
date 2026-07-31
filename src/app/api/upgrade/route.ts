@@ -4,15 +4,29 @@ import { Subscription } from "@/models/Subscription"
 import { User } from "@/models/User"
 import { requireAuth } from "@/lib/auth"
 import { PLANS } from "@/lib/constants"
+import { upgradeSchema, gatewaySchema, validateWithSchema } from "@/lib/validation"
+import { createPaymentOrder } from "@/lib/payments"
 
 export async function POST(request: NextRequest) {
   const auth = requireAuth(request)
   if (auth.response) return auth.response
 
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 })
+  }
+
+  const validation = validateWithSchema(upgradeSchema, body)
+  if (!validation.success) return validation.response
+  const { newPlanId } = validation.data
+
+  const gatewayResult = gatewaySchema.safeParse((body as { gateway?: unknown }).gateway)
+  const gateway = gatewayResult.success ? gatewayResult.data : "razorpay"
+
   try {
     await connectDB()
-    const body = await request.json()
-    const { newPlanId } = body
 
     const user = await User.findById(auth.payload.userId)
     if (!user || !user.subscriptionId) {
@@ -36,28 +50,37 @@ export async function POST(request: NextRequest) {
 
     // Calculate remaining value of current plan
     const totalDuration = currentPlan.duration
-    const elapsed = Math.floor((Date.now() - new Date(currentSub.startDate).getTime()) / (1000 * 60 * 60 * 24))
+    const elapsed = Math.floor(
+      (Date.now() - new Date(currentSub.startDate).getTime()) / (1000 * 60 * 60 * 24)
+    )
     const remaining = Math.max(0, totalDuration - elapsed)
     const remainingValue = (currentPlan.price / totalDuration) * remaining
 
     // Only pay the difference
-    const amountDue = Math.max(0, newPlan.price - remainingValue)
+    const amountDue = Math.round(Math.max(0, newPlan.price - remainingValue))
 
-    // Extend expiry
-    const newExpiry = new Date()
-    newExpiry.setDate(newExpiry.getDate() + newPlan.duration)
-
-    currentSub.planId = newPlan.id
-    currentSub.planName = newPlan.name
-    currentSub.expiryDate = newExpiry
-    currentSub.amount = newPlan.price
-    await currentSub.save()
+    // This endpoint ONLY creates a pending upgrade intent + a gateway order.
+    // The plan change itself is applied by the verified payment webhook,
+    // keyed by the order reference. Never mutate the plan here.
+    const order = await createPaymentOrder({
+      gateway,
+      type: "upgrade",
+      planId: newPlan.id,
+      planName: newPlan.name,
+      amount: amountDue,
+      durationDays: newPlan.duration,
+      userId: user._id.toString(),
+    })
 
     return NextResponse.json({
       success: true,
-      amountDue: Math.round(amountDue),
-      newExpiry: newExpiry,
-      message: `Upgraded to ${newPlan.name}`,
+      message: "Upgrade order created. Complete payment to apply the upgrade.",
+      orderRef: order.orderRef,
+      gateway: order.gateway,
+      gatewayOrderId: order.gatewayOrderId,
+      amountDue,
+      checkoutUrl: order.checkoutUrl,
+      keyId: order.keyId,
     })
   } catch (error) {
     console.error("Upgrade error:", error)
