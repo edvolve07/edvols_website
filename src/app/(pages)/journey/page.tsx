@@ -8,7 +8,7 @@ export default function JourneyPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 pt-20">
+      <main className="flex-1 [&>section]:pt-12 md:[&>section]:pt-16">
         <PlacementJourney />
       </main>
       <Footer />

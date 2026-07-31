@@ -22,7 +22,7 @@ export default function LoginPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 pt-32 pb-20">
+      <main className="flex-1 pt-12 md:pt-16 pb-20">
         <div className="max-w-md mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
