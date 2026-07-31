@@ -42,7 +42,7 @@ export function HeroSection() {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-white">
       <div className="absolute inset-0 grid-bg opacity-30" />
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -104,7 +104,7 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="mt-12 grid grid-cols-4 gap-4"
+              className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-6"
             >
               {stats.map((stat, i) => (
                 <motion.div
@@ -151,7 +151,7 @@ export function HeroSection() {
 
                 <div className="flex">
                   {/* Main video area */}
-                  <div className="flex-1 relative min-h-[280px]">
+                  <div className="flex-1 relative min-h-70">
                     {/* Question display */}
                     <div className="absolute top-3 left-3 right-3 z-10">
                       <div className="bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 border border-border shadow-sm">
@@ -163,7 +163,7 @@ export function HeroSection() {
                     </div>
 
                     {/* Camera preview */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-linear-to-br from-gray-50 to-gray-100 flex items-center justify-center">
                       <div className="w-32 h-32 rounded-full bg-primary/10 border-2 border-primary/20 flex items-center justify-center">
                         <span className="text-3xl font-bold text-primary/30 font-mono">PS</span>
                       </div>
@@ -188,13 +188,13 @@ export function HeroSection() {
                   </div>
 
                   {/* Right sidebar — live analysis */}
-                  <div className="w-[130px] bg-gray-50 border-l border-border p-3 space-y-3 hidden md:block">
+                  <div className="w-32.5 bg-gray-50 border-l border-border p-3 space-y-3 hidden md:block">
                     <div className="text-[9px] font-mono font-bold text-text-tertiary uppercase tracking-wider">Live Analysis</div>
 
                     {/* Waveform */}
                     <div className="bg-white rounded p-2 border border-border">
                       <div className="text-[8px] font-mono text-text-tertiary mb-1">VOICE</div>
-                      <div className="flex items-end gap-[2px] h-6">
+                      <div className="flex items-end gap-0.5 h-6">
                         {waveformHeights.map((h, i) => (
                           <div
                             key={i}

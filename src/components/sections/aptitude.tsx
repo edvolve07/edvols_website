@@ -14,7 +14,7 @@ const companies = ["TCS", "Infosys", "Wipro", "Cognizant", "HCL", "Tech Mahindra
 
 export function AptitudeSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 hero-gradient" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -134,7 +134,7 @@ export function AptitudeSection() {
                 </div>
 
                 {/* Stats bar */}
-                <div className="flex items-center justify-between p-3 bg-white-mid rounded-lg border border-border-light">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-white-mid rounded-lg border border-border-light">
                   <div className="flex items-center gap-4 text-[10px] text-text-tertiary font-mono">
                     <span>Attempted: <span className="text-text font-bold">13/14</span></span>
                     <span>Correct: <span className="text-secondary font-bold">11</span></span>

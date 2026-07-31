@@ -56,7 +56,7 @@ function StepCard({ step, index }: { step: typeof steps[0]; index: number }) {
       className="relative flex items-start gap-5"
     >
       {/* Timeline node */}
-      <div className="relative flex-shrink-0">
+      <div className="relative shrink-0">
         <motion.div
           initial={{ scale: 0 }}
           animate={isInView ? { scale: 1 } : { scale: 0 }}
@@ -72,7 +72,7 @@ function StepCard({ step, index }: { step: typeof steps[0]; index: number }) {
             initial={{ scaleY: 0 }}
             animate={isInView ? { scaleY: 1 } : { scaleY: 0 }}
             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-            className="absolute left-1/2 top-12 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-border to-transparent origin-top"
+            className="absolute left-1/2 top-12 -translate-x-1/2 w-px h-16 bg-linear-to-b from-border to-transparent origin-top"
           />
         )}
       </div>
@@ -129,7 +129,7 @@ export function AdaptiveIntelligence() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
 
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
+    <section ref={sectionRef} className="relative py-24 md:py-32 bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

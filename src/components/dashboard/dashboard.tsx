@@ -233,8 +233,8 @@ export function Dashboard({ user, progress }: DashboardProps) {
               />
             </div>
 
-            <div className="bg-gradient-to-r from-primary to-primary-dark rounded-2xl p-6 text-text">
-              <div className="flex items-center justify-between">
+            <div className="bg-linear-to-r from-primary to-primary-dark rounded-2xl p-6 text-text">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-semibold mb-1">Continue Your Journey</h3>
                   <p className="text-text/80 text-sm">

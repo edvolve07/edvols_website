@@ -42,7 +42,7 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-8 mb-20">
               <AnimatedSection delay={0.1}>
-                <div className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-3xl p-8 h-full border border-primary/10">
+                <div className="bg-linear-to-br from-primary/5 to-primary/10 rounded-3xl p-8 h-full border border-primary/10">
                   <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-4">
                     <Target size={24} className="text-white" />
                   </div>
@@ -53,7 +53,7 @@ export default function AboutPage() {
                 </div>
               </AnimatedSection>
               <AnimatedSection delay={0.2}>
-                <div className="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-3xl p-8 h-full border border-secondary/10">
+                <div className="bg-linear-to-br from-secondary/5 to-secondary/10 rounded-3xl p-8 h-full border border-secondary/10">
                   <div className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mb-4">
                     <Eye size={24} className="text-text" />
                   </div>

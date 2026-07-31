@@ -42,7 +42,7 @@ export function Footer() {
     <footer className="bg-primary/5 border-t border-primary/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 md:gap-12 mb-16">
             <div className="lg:col-span-2">
               <div className="flex items-center gap-2.5 mb-5">
                 <Image
@@ -50,7 +50,7 @@ export function Footer() {
                   alt="EDVOLS"
                   width={45}
                   height={32}
-                  className="flex-shrink-0 object-contain"
+                  className="shrink-0 object-contain"
                 />
                 <span className="text-lg font-bold text-text tracking-tight">EDVOLS</span>
               </div>

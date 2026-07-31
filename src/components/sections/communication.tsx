@@ -48,7 +48,7 @@ export function CommunicationSection() {
                 className="flex items-start gap-4 group p-4 rounded-lg hover:bg-white transition-colors"
               >
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
                   style={{ backgroundColor: skill.color + "10" }}
                 >
                   <skill.icon size={18} style={{ color: skill.color }} />
@@ -98,13 +98,13 @@ export function CommunicationSection() {
 
                 {/* Waveform */}
                 <div className="bg-white-mid rounded-lg p-4 mb-4 border border-border-light">
-                  <div className="flex items-end gap-[3px] h-16 justify-center">
-                    {[...Array(40)].map((_, i) => (
+                  <div className="flex items-end gap-0.75 h-16 justify-center">
+                    {[30, 55, 40, 52, 39, 31, 10, 61, 58, 56, 50, 20, 50, 11, 23, 44, 34, 69, 16, 63, 29, 23, 18, 14, 20, 48, 12, 58, 38, 69, 21, 37, 50, 56, 68, 38, 41, 36, 55, 69].map((h, i) => (
                       <div
                         key={i}
-                        className="w-1.5 bg-secondary/30 rounded-full"
+                        className="flex-1 max-w-1.5 min-w-0 bg-secondary/30 rounded-full"
                         style={{
-                          height: `${Math.random() * 60 + 10}%`,
+                          height: `${h}%`,
                           backgroundColor: i > 30 ? "#52B788" : undefined,
                         }}
                       />

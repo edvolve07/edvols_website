@@ -20,7 +20,7 @@ export function ProductShowcase() {
 
   return (
     <Section id="product">
-      <div className="relative grid-bg opacity-40 absolute inset-0 pointer-events-none" />
+      <div className="relative grid-bg opacity-40 inset-0 pointer-events-none" />
       <div className="relative z-10">
         <SectionHeader
           badge="PRODUCT"

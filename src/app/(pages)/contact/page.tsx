@@ -61,7 +61,7 @@ export default function ContactPage() {
                   {CONTACT_INFO.map((item) => (
                     <Card key={item.label}>
                       <CardContent className="flex items-start gap-4 p-5">
-                        <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center shrink-0">
                           <item.icon size={20} className="text-primary" />
                         </div>
                         <div>
@@ -79,7 +79,7 @@ export default function ContactPage() {
                     </Card>
                   ))}
 
-                  <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-2xl p-5 border border-primary/10">
+                  <div className="bg-linear-to-br from-primary/5 to-secondary/5 rounded-2xl p-5 border border-primary/10">
                     <p className="text-xs font-semibold text-text uppercase tracking-wider mb-3">Follow Us</p>
                     <div className="flex gap-3">
                       {SOCIAL_LINKS.map((link) => (
@@ -129,7 +129,7 @@ export default function ContactPage() {
             </div>
 
             <AnimatedSection>
-              <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-3xl p-8 border border-primary/10 text-center">
+              <div className="bg-linear-to-br from-primary/5 to-secondary/5 rounded-3xl p-8 border border-primary/10 text-center">
                 <HelpCircle size={32} className="mx-auto mb-3 text-primary" />
                 <h3 className="text-xl font-bold text-text mb-2">Still have questions?</h3>
                 <p className="text-text-secondary text-sm mb-6">Check our FAQ page for quick answers</p>

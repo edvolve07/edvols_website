@@ -62,7 +62,7 @@ export function PlacementJourney() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical path line — green to violet gradient */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-secondary/40 via-secondary/20 to-secondary/40 md:-translate-x-px" />
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-secondary/40 via-secondary/20 to-secondary/40 md:-translate-x-px" />
 
           <div className="space-y-8">
             {JOURNEY_LEVELS.map((level, index) => {
@@ -109,7 +109,7 @@ export function PlacementJourney() {
                   {/* Content card */}
                   <div className={cn(
                     "flex-1 md:w-[calc(50%-2rem)]",
-                    "ml-[72px] md:ml-0",
+                    "ml-18 md:ml-0",
                     isLeft ? "md:pr-10" : "md:pl-10"
                   )}>
                     <motion.button
@@ -174,7 +174,7 @@ export function PlacementJourney() {
                                 className="flex items-start gap-2.5 p-2.5 rounded bg-white-mid border border-border-light hover:border-primary/20 transition-colors"
                               >
                                 <div
-                                  className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-1.5"
+                                  className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5"
                                   style={{ backgroundColor: color }}
                                 />
                                 <div className="flex-1 min-w-0">

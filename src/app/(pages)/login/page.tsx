@@ -56,7 +56,7 @@ export default function LoginPage() {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                     />
-                    <div className="flex items-center justify-between mt-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
                       <label className="flex items-center gap-2 cursor-pointer">
                         <input type="checkbox" className="rounded border-border text-primary focus:ring-primary" />
                         <span className="text-xs text-muted">Remember me</span>

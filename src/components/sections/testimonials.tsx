@@ -32,7 +32,7 @@ export function TestimonialsSection() {
   }
 
   return (
-    <section id="testimonials" className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
+    <section id="testimonials" className="relative py-24 md:py-32 bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -68,7 +68,7 @@ export function TestimonialsSection() {
             <p className="text-base text-text leading-relaxed mb-5">
               &ldquo;{TESTIMONIALS[0].quote}&rdquo;
             </p>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 ${TESTIMONIALS[0].color} rounded-lg flex items-center justify-center text-text font-bold text-xs font-mono`}>
                   {TESTIMONIALS[0].avatar}
@@ -102,7 +102,7 @@ export function TestimonialsSection() {
               <p className="text-xs text-text leading-relaxed mb-4">
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-text font-bold text-[10px] font-mono`}>
                     {testimonial.avatar}
@@ -142,7 +142,7 @@ export function TestimonialsSection() {
               <p className="text-xs text-text leading-relaxed mb-4">
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-text font-bold text-[10px] font-mono`}>
                     {testimonial.avatar}

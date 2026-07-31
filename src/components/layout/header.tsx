@@ -58,7 +58,7 @@ export function Header() {
   }, [isMobileOpen])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[9999] flex justify-center pt-3 md:pt-4 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-9999 flex justify-center pt-3 md:pt-4 pointer-events-none">
       <div className={cn(
         "w-full max-w-5xl mx-4 transition-all duration-300 relative",
         isScrolled ? "pt-0" : "pt-0"
@@ -71,13 +71,13 @@ export function Header() {
               : "bg-white/95 backdrop-blur-md border-gray-200/80 shadow-md h-14 md:h-16 px-4 md:px-5"
           )}
         >
-          <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <Image
               src="/images/logo.png"
               alt="EDVOLS"
               width={45}
               height={32}
-              className="flex-shrink-0 object-contain"
+              className="shrink-0 object-contain"
               priority
             />
             <span className={cn(

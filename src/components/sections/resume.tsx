@@ -12,7 +12,7 @@ const features = [
 
 export function ResumeSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-bg-alt overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Coded resume mockup */}
@@ -38,7 +38,7 @@ export function ResumeSection() {
                 </div>
               </div>
 
-              <div className="flex min-h-[340px]">
+              <div className="flex min-h-85">
                 {/* Resume preview */}
                 <div className="flex-1 p-4 border-r border-border">
                   <div className="bg-white rounded border border-border p-4 text-[10px] space-y-3">
@@ -63,7 +63,7 @@ export function ResumeSection() {
                 </div>
 
                 {/* ATS Analysis panel */}
-                <div className="w-[180px] p-4 bg-white-mid">
+                <div className="w-35 sm:w-45 p-4 bg-white-mid">
                   <div className="text-[10px] font-mono font-bold text-text-tertiary uppercase tracking-wider mb-3">ATS Analysis</div>
                   
                   {/* Overall score */}
@@ -137,7 +137,7 @@ export function ResumeSection() {
                   className="flex items-start gap-4 group"
                 >
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
                     style={{ backgroundColor: item.color + "10" }}
                   >
                     <item.icon size={18} style={{ color: item.color }} />

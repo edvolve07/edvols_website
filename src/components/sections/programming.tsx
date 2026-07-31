@@ -50,12 +50,12 @@ export function ProgrammingSection() {
                   transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }}
                   className="flex items-center gap-3 group"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-gray-50/80 border border-gray-200/60 flex items-center justify-center flex-shrink-0 group-hover:bg-gray-100/80 transition-colors">
+                  <div className="w-9 h-9 rounded-lg bg-gray-50/80 border border-gray-200/60 flex items-center justify-center shrink-0 group-hover:bg-gray-100/80 transition-colors">
                     <item.icon size={16} className="text-green-400" />
                   </div>
                   <div>
-                    <span className="text-sm font-semibold text-text">{item.title}</span>
-                    <span className="text-sm text-text/40 ml-2">{item.desc}</span>
+                    <span className="block text-sm font-semibold text-text">{item.title}</span>
+                    <span className="block text-sm text-text/40 mt-0.5">{item.desc}</span>
                   </div>
                 </motion.div>
               ))}
@@ -71,7 +71,7 @@ export function ProgrammingSection() {
           >
             {/* Code editor mockup */}
             <div className="rounded-lg overflow-hidden card-shadow-lg">
-              <div className="flex items-center gap-2 px-4 py-3 bg-slate-800 border-b border-white/[0.06]">
+              <div className="flex items-center gap-2 px-4 py-3 bg-slate-800 border-b border-white/6">
                 <div className="flex items-center gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-red-400/80" />
                   <div className="w-3 h-3 rounded-full bg-yellow-400/80" />
@@ -110,8 +110,8 @@ export function ProgrammingSection() {
               transition={{ duration: 0.4, delay: 0.6 }}
               className="mt-3 bg-white rounded-lg border border-border p-4 card-shadow"
             >
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[10px] font-mono font-bold text-text-tertiary">TEST RESULTS</span>
                   <span className="px-1.5 py-0.5 bg-secondary/10 text-secondary text-[9px] font-mono font-bold rounded">3/3 PASSED</span>
                 </div>
@@ -122,7 +122,7 @@ export function ProgrammingSection() {
               <div className="space-y-1.5">
                 {testCases.map((tc, i) => (
                   <div key={i} className="flex items-center gap-3 p-2 bg-white rounded border border-border-light">
-                    <CheckCircle size={12} className="text-secondary flex-shrink-0" />
+                    <CheckCircle size={12} className="text-secondary shrink-0" />
                     <span className="text-[10px] font-mono text-text-secondary flex-1">{tc.input}</span>
                     <span className="text-[10px] font-mono text-secondary font-bold">{tc.output}</span>
                   </div>

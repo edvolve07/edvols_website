@@ -80,14 +80,14 @@ export function FAQSection() {
                     >
                       <button
                         onClick={() => setOpenIndex(isOpen ? null : { cat: catIdx, idx })}
-                        className="w-full flex items-center justify-between p-5 text-left"
+                        className="w-full flex items-center justify-between gap-3 p-5 text-left"
                       >
-                        <span className="text-sm font-semibold text-text pr-4">{item.q}</span>
+                        <span className="flex-1 min-w-0 text-sm font-semibold text-text">{item.q}</span>
                         <motion.div
                           animate={{ rotate: isOpen ? 180 : 0 }}
                           transition={{ duration: 0.2 }}
                         >
-                          <ChevronDown size={18} className="text-muted flex-shrink-0" />
+                          <ChevronDown size={18} className="text-muted shrink-0" />
                         </motion.div>
                       </button>
                       <AnimatePresence>
@@ -116,7 +116,7 @@ export function FAQSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          className="mt-16 text-center bg-gradient-to-br from-primary/5 to-secondary/5 rounded-lg p-8 border border-primary/10"
+          className="mt-16 text-center bg-linear-to-br from-primary/5 to-secondary/5 rounded-lg p-8 border border-primary/10"
         >
           <MessageCircle size={32} className="mx-auto mb-3 text-primary" />
           <h3 className="text-xl font-bold text-text mb-2">Still have questions?</h3>

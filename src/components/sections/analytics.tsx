@@ -32,7 +32,7 @@ const skillBreakdown = [
 
 export function AnalyticsSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -67,14 +67,14 @@ export function AnalyticsSection() {
                   className="flex items-center gap-3 group"
                 >
                   <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                     style={{ backgroundColor: item.color + "10" }}
                   >
                     <item.icon size={14} style={{ color: item.color }} />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-text">{item.title}</h4>
-                    <p className="text-xs text-text-secondary">{item.desc}</p>
+                    <h4 className="block text-sm font-bold text-text">{item.title}</h4>
+                    <p className="block text-xs text-text-secondary mt-0.5">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -106,7 +106,7 @@ export function AnalyticsSection() {
 
               <div className="p-5">
                 {/* Stats row */}
-                <div className="grid grid-cols-4 gap-3 mb-5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
                   {[
                     { label: "Interviews Done", value: "18", sub: "of 24", color: "#1B4332" },
                     { label: "Avg. Score", value: "83", sub: "%", color: "#52B788" },

@@ -423,7 +423,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
             </h3>
           </div>
 
-          <div className="p-6 min-h-[320px]">
+          <div className="p-6 min-h-80">
             <AnimatePresence mode="wait">{renderStep()}</AnimatePresence>
           </div>
 

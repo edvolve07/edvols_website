@@ -98,13 +98,13 @@ export function AIInterviewSection() {
               transition={{ duration: 0.5 }}
               className="bg-white rounded-lg border border-border p-5 card-shadow-md h-full"
             >
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div className="flex items-center gap-2">
                   <span className="text-xs font-mono font-bold text-text-tertiary uppercase tracking-wider">Interview Session</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                   <span className="text-[10px] font-mono text-red-500">REC</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {interviews.map((_, i) => (
                     <button
                       key={i}
@@ -139,7 +139,7 @@ export function AIInterviewSection() {
                       <span className="text-[10px] font-mono text-text-tertiary">{interviews[activeInterview].duration}</span>
                     </div>
 
-                    <div className="flex min-h-[200px]">
+                    <div className="flex min-h-50">
                       {/* Main video area */}
                       <div className="flex-1 relative">
                         {/* Question as text */}
@@ -170,7 +170,7 @@ export function AIInterviewSection() {
                       </div>
 
                       {/* Analysis sidebar */}
-                      <div className="w-[100px] bg-white-mid border-l border-gray-200/60 p-2 space-y-2">
+                      <div className="w-22.5 sm:w-25 bg-white-mid border-l border-gray-200/60 p-2 space-y-2">
                         <div className="text-[7px] font-mono text-text-tertiary uppercase">Analysis</div>
                         
                         <div className="space-y-1.5">

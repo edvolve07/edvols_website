@@ -151,7 +151,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col pt-16 md:pt-[72px]">{children}</body>
+      <body className="min-h-full flex flex-col pt-17 md:pt-20">{children}</body>
     </html>
   )
 }

@@ -107,7 +107,7 @@ export function EngineeringSection() {
             >
               <div className="flex items-start gap-4 mb-5">
                 <div
-                  className="w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0"
+                  className="w-11 h-11 rounded-lg flex items-center justify-center shrink-0"
                   style={{ backgroundColor: branch.color + "12" }}
                 >
                   <branch.icon size={22} style={{ color: branch.color }} />
@@ -130,7 +130,7 @@ export function EngineeringSection() {
               <div className="grid grid-cols-2 gap-2 mb-5">
                 {branch.topics.map((topic) => (
                   <div key={topic} className="flex items-center gap-2 text-xs text-text-secondary">
-                    <ChevronRight size={10} className="text-secondary flex-shrink-0" />
+                    <ChevronRight size={10} className="text-secondary shrink-0" />
                     <span>{topic}</span>
                   </div>
                 ))}
