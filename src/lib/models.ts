@@ -388,7 +388,7 @@ export interface INotification {
   type: "interview_reminder" | "achievement" | "level_unlock" | "subscription" | "streak" | "weekly_report" | "system" | "placement_drive" | "faculty_message"
   title: string
   message: string
-  data?: Record<string, any>
+  data?: Record<string, unknown>
   read: boolean
   readAt?: string
   actionUrl?: string

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowRight, ChevronDown, Zap, Target, Crown, Award } from "lucide-react"
+import { ArrowRight, ChevronDown, Zap, Target, Crown } from "lucide-react"
 import { JOURNEY_LEVELS } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -37,24 +37,24 @@ export function PlacementJourney() {
   const [expandedLevel, setExpandedLevel] = useState<number | null>(1)
 
   return (
-    <section id="journey" className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section id="journey" className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-40" />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded px-3 py-1.5 mb-4">
-            <span className="text-xs font-medium text-primary font-mono">24 INTERVIEWS · 6 LEVELS · 1 PATH</span>
+          <div className="section-badge bg-primary/10 border-primary/20">
+            <span className="section-badge-text">24 INTERVIEWS · 6 LEVELS · 1 PATH</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Your path to placement readiness
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+          <p className="section-subtitle">
             A structured journey from Foundation to Placement Master. Each level unlocks harder interviews and new skill dimensions. Complete all 24 to prove you&apos;re ready.
           </p>
         </motion.div>
@@ -164,14 +164,14 @@ export function PlacementJourney() {
                           transition={{ duration: 0.25 }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-2 bg-white rounded-lg border border-border p-3 card-shadow space-y-1.5">
+                          <div className="mt-2 card-base p-3 card-shadow space-y-1.5">
                             {level.interviews.map((interview, i) => (
                               <motion.div
                                 key={interview.id}
                                 initial={{ opacity: 0, y: 5 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.2, delay: i * 0.04 }}
-                                className="flex items-start gap-2.5 p-2.5 rounded bg-white-mid border border-border-light hover:border-primary/20 transition-colors"
+                                className="panel-mid flex items-start gap-2.5 p-2.5 hover:border-primary/20 transition-colors"
                               >
                                 <div
                                   className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5"

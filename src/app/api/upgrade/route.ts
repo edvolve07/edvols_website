@@ -44,7 +44,6 @@ export async function POST(request: NextRequest) {
     const amountDue = Math.max(0, newPlan.price - remainingValue)
 
     // Extend expiry
-    const currentExpiry = new Date(currentSub.expiryDate)
     const newExpiry = new Date()
     newExpiry.setDate(newExpiry.getDate() + newPlan.duration)
 

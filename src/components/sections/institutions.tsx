@@ -19,12 +19,12 @@ const departmentData = [
 
 export function InstitutionsSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 opacity-10"
         style={{ backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0)`, backgroundSize: "40px 40px" }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-layout">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -104,7 +104,7 @@ export function InstitutionsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="bg-white rounded-lg border border-border card-shadow-lg overflow-hidden">
+            <div className="card-base card-shadow-lg overflow-hidden">
               {/* Browser chrome */}
               <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
@@ -112,9 +112,9 @@ export function InstitutionsSection() {
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
-                <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
-                    app.edvols.in/admin/dashboard
+                <div className="flex-1 flex justify-center min-w-0">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-65 min-w-0">
+                    <span className="truncate">app.edvols.in/admin/dashboard</span>
                   </div>
                 </div>
               </div>

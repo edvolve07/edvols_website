@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ArrowUpRight,
   Star,
-  Clock,
   Target,
   ChevronRight,
   Download,
@@ -85,7 +84,7 @@ function ScoreRing({ score, size = 100, strokeWidth = 8 }: { score: number; size
 
 export function ReportMockup() {
   return (
-    <div className="bg-white rounded-lg border border-border overflow-hidden card-shadow-lg">
+    <div className="card-base overflow-hidden card-shadow-lg">
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
         <div className="flex items-center gap-1.5">
@@ -127,7 +126,7 @@ export function ReportMockup() {
         {/* Score overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Overall score ring */}
-          <div className="bg-white rounded-lg border border-border p-4 flex flex-col items-center card-shadow">
+          <div className="card-base p-4 flex flex-col items-center card-shadow">
             <div className="flex items-center gap-1.5 mb-3">
               <Trophy size={12} className="text-secondary" />
               <span className="text-[10px] font-bold text-text uppercase tracking-wider">Overall Score</span>
@@ -140,7 +139,7 @@ export function ReportMockup() {
           </div>
 
           {/* Category breakdown */}
-          <div className="bg-white rounded-lg border border-border p-4 card-shadow">
+          <div className="card-base p-4 card-shadow">
             <span className="text-[10px] font-bold text-text uppercase tracking-wider block mb-3">Category Scores</span>
             <div className="space-y-2">
               {categoryScores.map((cat) => (
@@ -164,7 +163,7 @@ export function ReportMockup() {
           </div>
 
           {/* Progress chart */}
-          <div className="bg-white rounded-lg border border-border p-4 card-shadow">
+          <div className="card-base p-4 card-shadow">
             <span className="text-[10px] font-bold text-text uppercase tracking-wider block mb-3">Score Trend</span>
             <div className="flex items-end gap-2 h-25">
               {scoreHistory.map((item, i) => (
@@ -187,7 +186,7 @@ export function ReportMockup() {
 
         {/* Strengths and improvements */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white rounded-lg border border-border p-4 card-shadow">
+          <div className="card-base p-4 card-shadow">
             <div className="flex items-center gap-1.5 mb-3">
               <CheckCircle2 size={12} className="text-secondary" />
               <span className="text-[10px] font-bold text-text uppercase tracking-wider">Strengths</span>
@@ -202,7 +201,7 @@ export function ReportMockup() {
             </div>
           </div>
 
-          <div className="bg-white rounded-lg border border-border p-4 card-shadow">
+          <div className="card-base p-4 card-shadow">
             <div className="flex items-center gap-1.5 mb-3">
               <AlertTriangle size={12} className="text-orange-500" />
               <span className="text-[10px] font-bold text-text uppercase tracking-wider">Areas to Improve</span>
@@ -219,7 +218,7 @@ export function ReportMockup() {
         </div>
 
         {/* AI Recommendations */}
-        <div className="bg-white rounded-lg border border-border p-4 card-shadow">
+        <div className="card-base p-4 card-shadow">
           <div className="flex items-center gap-1.5 mb-3">
             <Target size={12} className="text-primary" />
             <span className="text-[10px] font-bold text-text uppercase tracking-wider">AI Recommendations</span>
@@ -227,7 +226,7 @@ export function ReportMockup() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {recommendations.map((rec, i) => (
-              <div key={i} className="p-3 bg-white rounded-lg border border-border hover:border-secondary/30 transition-colors cursor-pointer group">
+              <div key={i} className="card-base p-3 hover:border-secondary/30 transition-colors cursor-pointer group">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-base">{rec.icon}</span>
                   <span className="px-1.5 py-0.5 bg-primary/10 text-primary text-[8px] font-mono font-bold rounded">{rec.level}</span>

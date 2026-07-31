@@ -4,7 +4,6 @@ import { Subscription } from "@/models/Subscription"
 import { User } from "@/models/User"
 import { requireAuth } from "@/lib/auth"
 import { PLANS } from "@/lib/constants"
-import { sendEmail } from "@/lib/email"
 
 export async function POST(request: NextRequest) {
   const auth = requireAuth(request)

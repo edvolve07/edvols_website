@@ -117,7 +117,7 @@ export default function EnterprisePage() {
       <main className="flex-1">
         <section className="relative pt-32 pb-24 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative container-layout">
             <AnimatedSection>
               <div className="max-w-3xl mx-auto text-center">
                 <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-6">
@@ -178,7 +178,7 @@ export default function EnterprisePage() {
 
         <Section id="enterprise-plans">
           <SectionBackground variant="grid" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-layout">
             <SectionHeader
               badge="Plans"
               title="Subscription Models"
@@ -258,7 +258,7 @@ export default function EnterprisePage() {
 
         <Section className="bg-white">
           <SectionBackground variant="grid" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-layout">
             <SectionHeader
               badge="Why EDVOLS"
               title="Why Partner with EDVOLS?"

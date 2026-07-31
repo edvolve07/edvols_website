@@ -212,24 +212,24 @@ const modules = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="relative py-24 md:py-32 bg-bg-alt overflow-hidden">
+    <section id="features" className="section-padding bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-50" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded px-3 py-1.5 mb-4">
-            <span className="text-xs font-medium text-primary font-mono">ALL-IN-ONE PLATFORM</span>
+          <div className="section-badge bg-primary/10 border-primary/20">
+            <span className="section-badge-text">ALL-IN-ONE PLATFORM</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Everything you need. <span className="gradient-text">Nothing you don&apos;t.</span>
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+          <p className="section-subtitle">
             Six core modules, one platform. Each built for how engineering placements actually work.
           </p>
         </motion.div>
@@ -242,11 +242,11 @@ export function FeaturesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.06 }}
-              className={`group bg-white rounded-lg border border-border p-5 card-shadow hover:border-primary/20 hover:card-shadow-md transition-all duration-300 ${module.span}`}
+              className={`group card-base p-5 card-shadow hover:border-primary/20 hover:card-shadow-md transition-all duration-300 ${module.span}`}
             >
               <div className="flex items-start justify-between gap-2 mb-4">
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  className="icon-chip"
                   style={{ backgroundColor: module.color + "10" }}
                 >
                   <module.icon size={20} style={{ color: module.color }} />

@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
 
     // Generate invoice
     const invoiceNumber = generateInvoiceNumber()
-    const invoice = await Invoice.create({
+    await Invoice.create({
       invoiceNumber,
       userId: user._id,
       subscriptionId: subscription._id,

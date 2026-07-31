@@ -6,12 +6,9 @@ import {
   Target,
   Mic,
   Code2,
-  Clock,
   Flame,
   ChevronRight,
   BookOpen,
-  Award,
-  ArrowUpRight,
   Activity,
 } from "lucide-react"
 
@@ -41,7 +38,7 @@ const weeklyData = [32, 45, 28, 67, 54, 78, 83]
 
 export function DashboardMockup() {
   return (
-    <div className="bg-white rounded-lg border border-border overflow-hidden card-shadow-lg">
+    <div className="card-base overflow-hidden card-shadow-lg">
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
         <div className="flex items-center gap-1.5">
@@ -125,7 +122,7 @@ export function DashboardMockup() {
           {/* Stats cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
             {stats.map((stat) => (
-              <div key={stat.label} className="bg-white rounded-lg border border-border p-3 card-shadow">
+              <div key={stat.label} className="card-base p-3 card-shadow">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[10px] text-text-tertiary">{stat.label}</span>
                   <div className="w-5 h-5 rounded flex items-center justify-center" style={{ backgroundColor: stat.color + "10" }}>
@@ -143,7 +140,7 @@ export function DashboardMockup() {
 
           <div className="grid lg:grid-cols-5 gap-3">
             {/* Chart */}
-            <div className="lg:col-span-3 bg-white rounded-lg border border-border p-3 card-shadow">
+            <div className="lg:col-span-3 card-base p-3 card-shadow">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[11px] font-bold text-text">Score Progress</span>
                 <span className="text-[9px] text-text-tertiary font-mono">Last 7 sessions</span>
@@ -167,7 +164,7 @@ export function DashboardMockup() {
             </div>
 
             {/* Skills */}
-            <div className="lg:col-span-2 bg-white rounded-lg border border-border p-3 card-shadow">
+            <div className="lg:col-span-2 card-base p-3 card-shadow">
               <span className="text-[11px] font-bold text-text block mb-3">Skill Breakdown</span>
               <div className="space-y-2.5">
                 {skillBars.map((skill) => (
@@ -186,7 +183,7 @@ export function DashboardMockup() {
           </div>
 
           {/* Recent activity */}
-          <div className="bg-white rounded-lg border border-border p-3 card-shadow">
+          <div className="card-base p-3 card-shadow">
             <div className="flex items-center justify-between mb-2.5">
               <span className="text-[11px] font-bold text-text">Recent Sessions</span>
               <span className="text-[9px] text-secondary font-medium cursor-pointer flex items-center gap-0.5">View all <ChevronRight size={9} /></span>

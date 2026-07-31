@@ -44,17 +44,17 @@ export function HeroSection() {
       <div className="absolute inset-0 grid-bg opacity-30" />
       <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 w-full">
+      <div className="relative container-layout py-20 md:py-28 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded px-3 py-1.5 mb-6"
+              className="section-badge bg-primary/10 border-primary/20 mb-6"
             >
               <Video size={14} className="text-primary" />
-              <span className="text-xs font-medium text-primary font-mono">Camera-based AI interviews</span>
+              <span className="section-badge-text">Camera-based AI interviews</span>
             </motion.div>
 
             <motion.h1
@@ -130,7 +130,7 @@ export function HeroSection() {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="relative"
             >
-              <div className="relative rounded-lg overflow-hidden border border-border bg-white card-shadow-lg">
+              <div className="relative rounded-lg overflow-hidden card-base card-shadow-lg">
                 {/* Top bar */}
                 <div className="flex items-center justify-between px-4 py-2.5 bg-gray-50 border-b border-border">
                   <div className="flex items-center gap-2">

@@ -30,7 +30,7 @@ export function ProductShowcase() {
 
         {/* Tab navigation */}
         <div className="flex justify-center mb-8">
-          <div className="inline-flex bg-white rounded-lg border border-border p-1 card-shadow">
+          <div className="inline-flex card-base p-1 card-shadow">
             {tabs.map((tab) => (
               <button
                 key={tab.id}

@@ -17,24 +17,24 @@ export function PricingSection() {
   const [expandedPlan, setExpandedPlan] = useState<string | null>(null)
 
   return (
-    <section id="pricing" className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section id="pricing" className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-            <span className="text-xs font-medium text-primary font-mono">PRICING</span>
+          <div className="section-badge">
+            <span className="section-badge-text">PRICING</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Simple, transparent pricing
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+          <p className="section-subtitle">
             Start free. Upgrade when you need more interviews and advanced features.
           </p>
         </motion.div>

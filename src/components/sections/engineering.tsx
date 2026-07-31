@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Code2, Cpu, Cog, Zap, ArrowRight, ChevronRight } from "lucide-react"
+import { Code2, Cpu, Cog, Zap, ChevronRight } from "lucide-react"
 
 const branches = [
   {
@@ -72,25 +72,25 @@ const branches = [
 
 export function EngineeringSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 grid-bg" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
+          <div className="section-badge">
             <Code2 size={14} className="text-primary" />
-            <span className="text-xs font-medium text-primary font-mono">BRANCH-SPECIFIC PREP</span>
+            <span className="section-badge-text">BRANCH-SPECIFIC PREP</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Not generic. <span className="gradient-text">Built for your branch.</span>
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
+          <p className="section-subtitle leading-relaxed">
             EDVOLS adapts questions, difficulty, and feedback based on your engineering branch and target company tier.
           </p>
         </motion.div>
@@ -103,7 +103,7 @@ export function EngineeringSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="group bg-white rounded-lg border border-border p-6 card-shadow hover:border-primary/20 hover:card-shadow-md transition-all duration-300"
+              className="group card-base p-6 card-shadow hover:border-primary/20 hover:card-shadow-md transition-all duration-300"
             >
               <div className="flex items-start gap-4 mb-5">
                 <div

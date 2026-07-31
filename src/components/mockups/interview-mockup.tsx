@@ -25,7 +25,7 @@ const scoreCategories = [
 
 export function InterviewMockup() {
   return (
-    <div className="bg-white rounded-lg border border-border overflow-hidden card-shadow-lg">
+    <div className="card-base overflow-hidden card-shadow-lg">
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
         <div className="flex items-center gap-1.5">

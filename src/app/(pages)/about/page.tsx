@@ -4,7 +4,6 @@ import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/ui/animated-section"
 import { Section, SectionBackground } from "@/components/ui/section"
-import { motion } from "framer-motion"
 import { Target, Eye, TrendingUp, Award, Users, Rocket, Heart, Brain, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -15,7 +14,7 @@ export default function AboutPage() {
       <main className="flex-1">
         <section className="relative pt-32 pb-20 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="relative container-layout text-center">
             <AnimatedSection>
               <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-6">
                 <span className="text-sm font-medium text-primary">About EDVOLS</span>
@@ -39,7 +38,7 @@ export default function AboutPage() {
 
         <Section className="bg-white">
           <SectionBackground variant="grid" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-layout">
             <div className="grid md:grid-cols-2 gap-8 mb-20">
               <AnimatedSection delay={0.1}>
                 <div className="bg-linear-to-br from-primary/5 to-primary/10 rounded-3xl p-8 h-full border border-primary/10">

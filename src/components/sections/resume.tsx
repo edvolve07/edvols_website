@@ -12,8 +12,8 @@ const features = [
 
 export function ResumeSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-bg-alt overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="section-padding bg-bg-alt overflow-hidden">
+      <div className="container-layout">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Coded resume mockup */}
           <motion.div
@@ -23,7 +23,7 @@ export function ResumeSection() {
             transition={{ duration: 0.6 }}
             className="order-2 lg:order-1"
           >
-            <div className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden">
+            <div className="card-base card-shadow-md overflow-hidden">
               {/* Browser chrome */}
               <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
@@ -31,9 +31,9 @@ export function ResumeSection() {
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
-                <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
-                    app.edvols.in/resume/builder
+                <div className="flex-1 flex justify-center min-w-0">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-65 min-w-0">
+                    <span className="truncate">app.edvols.in/resume/builder</span>
                   </div>
                 </div>
               </div>
@@ -116,10 +116,10 @@ export function ResumeSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="order-1 lg:order-2"
           >
-            <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-              <span className="text-xs font-medium text-primary font-mono">RESUME BUILDER</span>
+            <div className="section-badge">
+              <span className="section-badge-text">RESUME BUILDER</span>
             </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+            <h2 className="section-title mb-5">
               Build a resume that gets you hired
             </h2>
             <p className="text-lg text-text-secondary leading-relaxed mb-8">
@@ -137,7 +137,7 @@ export function ResumeSection() {
                   className="flex items-start gap-4 group"
                 >
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
+                    className="icon-chip shrink-0 transition-transform group-hover:scale-110"
                     style={{ backgroundColor: item.color + "10" }}
                   >
                     <item.icon size={18} style={{ color: item.color }} />

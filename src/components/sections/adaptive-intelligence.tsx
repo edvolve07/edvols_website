@@ -129,26 +129,26 @@ export function AdaptiveIntelligence() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
 
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 bg-bg-alt overflow-hidden">
+    <section ref={sectionRef} className="section-padding bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout max-w-5xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
+          <div className="section-badge">
             <Brain size={14} className="text-primary" />
-            <span className="text-xs font-medium text-primary font-mono">ADAPTIVE AI</span>
+            <span className="section-badge-text">ADAPTIVE AI</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             One interview in,<br className="hidden sm:block" />
             <span className="gradient-text">EDVOLS already knows you</span>
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
+          <p className="section-subtitle leading-relaxed">
             Every answer — what you say, how you say it, how fast you improve — feeds back into your next interview. No two students get the same path.
           </p>
         </motion.div>

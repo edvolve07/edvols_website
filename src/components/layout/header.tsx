@@ -128,7 +128,7 @@ export function Header() {
           </div>
 
           <button
-            className="lg:hidden p-2 text-text-secondary rounded-full hover:bg-gray-100 transition-colors pointer-events-auto"
+            className="lg:hidden p-3 text-text-secondary rounded-full hover:bg-gray-100 transition-colors pointer-events-auto"
             onClick={() => setIsMobileOpen(!isMobileOpen)}
           >
             {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
