@@ -32,10 +32,10 @@ const skillBreakdown = [
 
 export function AnalyticsSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
+    <section className="section-padding bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <div className="grid lg:grid-cols-3 gap-12 items-start">
           {/* Left: content */}
           <div className="lg:col-span-1">
@@ -45,8 +45,8 @@ export function AnalyticsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-                <span className="text-xs font-medium text-primary font-mono">ANALYTICS</span>
+              <div className="section-badge">
+                <span className="section-badge-text">ANALYTICS</span>
               </div>
               <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
                 Data that drives placement
@@ -67,14 +67,14 @@ export function AnalyticsSection() {
                   className="flex items-center gap-3 group"
                 >
                   <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                     style={{ backgroundColor: item.color + "10" }}
                   >
                     <item.icon size={14} style={{ color: item.color }} />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-text">{item.title}</h4>
-                    <p className="text-xs text-text-secondary">{item.desc}</p>
+                    <h4 className="block text-sm font-bold text-text">{item.title}</h4>
+                    <p className="block text-xs text-text-secondary mt-0.5">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -88,7 +88,7 @@ export function AnalyticsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden"
+              className="card-base card-shadow-md overflow-hidden"
             >
               {/* Browser chrome */}
               <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
@@ -97,23 +97,23 @@ export function AnalyticsSection() {
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
-                <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
-                    app.edvols.in/analytics
+                <div className="flex-1 flex justify-center min-w-0">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-65 min-w-0">
+                    <span className="truncate">app.edvols.in/analytics</span>
                   </div>
                 </div>
               </div>
 
               <div className="p-5">
                 {/* Stats row */}
-                <div className="grid grid-cols-4 gap-3 mb-5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
                   {[
                     { label: "Interviews Done", value: "18", sub: "of 24", color: "#1B4332" },
                     { label: "Avg. Score", value: "83", sub: "%", color: "#52B788" },
                     { label: "Day Streak", value: "12", sub: "days", color: "#D97706" },
                     { label: "Readiness", value: "81", sub: "%", color: "#2D6A4F" },
                   ].map((stat) => (
-                    <div key={stat.label} className="bg-white-mid rounded-lg p-3 border border-border-light">
+                    <div key={stat.label} className="panel-mid p-3">
                       <div className="text-[9px] text-text-tertiary mb-1">{stat.label}</div>
                       <div className="flex items-baseline gap-0.5">
                         <span className="text-lg font-bold font-mono text-text">{stat.value}</span>
@@ -125,7 +125,7 @@ export function AnalyticsSection() {
 
                 <div className="grid grid-cols-2 gap-4">
                   {/* Weekly chart */}
-                  <div className="bg-white-mid rounded-lg p-4 border border-border-light">
+                  <div className="panel-mid p-4">
                     <div className="text-[10px] font-mono font-bold text-text-secondary mb-3">SCORE PROGRESS</div>
                     <div className="flex items-end gap-2 h-24">
                       {weeklyScores.map((item, i) => (
@@ -144,7 +144,7 @@ export function AnalyticsSection() {
                   </div>
 
                   {/* Skill breakdown */}
-                  <div className="bg-white-mid rounded-lg p-4 border border-border-light">
+                  <div className="panel-mid p-4">
                     <div className="text-[10px] font-mono font-bold text-text-tertiary mb-3">SKILL BREAKDOWN</div>
                     <div className="space-y-2">
                       {skillBreakdown.map((skill) => (

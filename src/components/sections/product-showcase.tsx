@@ -20,7 +20,7 @@ export function ProductShowcase() {
 
   return (
     <Section id="product">
-      <div className="relative grid-bg opacity-40 absolute inset-0 pointer-events-none" />
+      <div className="relative grid-bg opacity-40 inset-0 pointer-events-none" />
       <div className="relative z-10">
         <SectionHeader
           badge="PRODUCT"
@@ -30,7 +30,7 @@ export function ProductShowcase() {
 
         {/* Tab navigation */}
         <div className="flex justify-center mb-8">
-          <div className="inline-flex bg-white rounded-lg border border-border p-1 card-shadow">
+          <div className="inline-flex card-base p-1 card-shadow">
             {tabs.map((tab) => (
               <button
                 key={tab.id}

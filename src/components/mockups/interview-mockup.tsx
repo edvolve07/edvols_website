@@ -25,7 +25,7 @@ const scoreCategories = [
 
 export function InterviewMockup() {
   return (
-    <div className="bg-white rounded-lg border border-border overflow-hidden card-shadow-lg">
+    <div className="card-base overflow-hidden card-shadow-lg">
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
         <div className="flex items-center gap-1.5">
@@ -33,20 +33,20 @@ export function InterviewMockup() {
           <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
-        <div className="flex-1 flex justify-center">
-          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-[260px]">
-            <svg className="w-3 h-3 flex-shrink-0 text-secondary" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
-            app.edvols.in/interview/active
+        <div className="flex-1 flex justify-center min-w-0">
+          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-65 min-w-0">
+            <svg className="w-3 h-3 shrink-0 text-secondary" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+            <span className="truncate">app.edvols.in/interview/active</span>
           </div>
         </div>
-        <div className="w-16" />
+        <div className="w-16 hidden sm:block" />
       </div>
 
-      <div className="flex min-h-[500px]">
+      <div className="flex min-h-125">
         {/* Main interview area */}
         <div className="flex-1 flex flex-col bg-white">
           {/* Interview header bar */}
-          <div className="flex items-center justify-between px-4 py-2 bg-white border-b border-border">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-white border-b border-border">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded bg-primary flex items-center justify-center">
                 <span className="text-text text-[10px] font-bold font-mono">E</span>
@@ -105,19 +105,19 @@ export function InterviewMockup() {
               </div>
 
               {/* Code overlay (small, bottom-left) */}
-              <div className="absolute bottom-16 left-3 w-[200px] bg-white-mid/90 backdrop-blur-sm rounded border border-white/10 p-2 hidden lg:block z-10">
+              <div className="absolute bottom-16 left-3 w-50 bg-white-mid/90 backdrop-blur-sm rounded border border-white/10 p-2 hidden lg:block z-10">
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[8px] font-mono text-text-secondary">Code Context</span>
                   <span className="text-[7px] font-mono text-secondary">TypeScript</span>
                 </div>
-                <pre className="text-[7px] font-mono leading-[1.5] text-text-secondary overflow-x-auto max-h-[80px] overflow-y-auto">
+                <pre className="text-[7px] font-mono leading-normal text-text-secondary overflow-x-auto max-h-20 overflow-y-auto">
                   <code>{codeSnippet}</code>
                 </pre>
               </div>
             </div>
 
             {/* Right sidebar — live analysis */}
-            <div className="w-[160px] bg-white border-l border-border p-3 space-y-3 hidden md:block">
+            <div className="w-40 bg-white border-l border-border p-3 space-y-3 hidden md:block">
               <div className="text-[10px] font-bold text-text uppercase tracking-wider">Live Analysis</div>
 
               {scoreCategories.map((cat) => (
@@ -141,11 +141,11 @@ export function InterviewMockup() {
                   (q, i) => (
                     <div key={i} className="flex items-center gap-1.5">
                       {i < 2 ? (
-                        <CheckCircle2 size={9} className="text-secondary flex-shrink-0" />
+                        <CheckCircle2 size={9} className="text-secondary shrink-0" />
                       ) : i === 2 ? (
-                        <Circle size={9} className="text-secondary flex-shrink-0 animate-pulse" />
+                        <Circle size={9} className="text-secondary shrink-0 animate-pulse" />
                       ) : (
-                        <Circle size={9} className="text-border flex-shrink-0" />
+                        <Circle size={9} className="text-border shrink-0" />
                       )}
                       <span className={`text-[8px] ${i === 2 ? "text-secondary font-medium" : i < 2 ? "text-text-tertiary line-through" : "text-text-tertiary"}`}>
                         {q}
@@ -167,7 +167,7 @@ export function InterviewMockup() {
           </div>
 
           {/* Controls bar */}
-          <div className="flex items-center justify-between px-4 py-2.5 bg-white border-t border-border">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-white border-t border-border">
             <div className="flex items-center gap-1.5">
               <button className="w-8 h-8 rounded bg-secondary text-text flex items-center justify-center">
                 <Mic size={14} />
@@ -179,7 +179,7 @@ export function InterviewMockup() {
                 <Code2 size={14} />
               </button>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <div className="text-[9px] text-text-tertiary font-mono">AI analyzing voice & video...</div>
               <button className="px-3 py-1.5 bg-red-500 text-text rounded text-[10px] font-medium hover:bg-red-600 transition-colors">
                 End Interview

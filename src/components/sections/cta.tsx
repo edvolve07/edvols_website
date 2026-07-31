@@ -9,23 +9,23 @@ export function CTASection() {
       <div className="absolute inset-0 grid-bg opacity-30" />
       <div className="absolute inset-0 grid-bg opacity-15" />
 
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
 
       {/* Glow blobs */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-primary/[0.05] rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-75 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="section-header mb-12"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-text mb-5 text-balance">
             Ready to get placed?
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
+          <p className="section-subtitle leading-relaxed">
             Choose your path. Start preparing today.
           </p>
         </motion.div>

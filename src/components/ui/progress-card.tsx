@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { CheckCircle, Lock, Circle } from "lucide-react"
+import { CheckCircle, Lock } from "lucide-react"
 
 interface ProgressCardProps {
   level: number

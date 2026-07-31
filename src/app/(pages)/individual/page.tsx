@@ -17,7 +17,7 @@ export default function IndividualPage() {
             <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-6">
               <span className="text-sm font-medium text-primary">For Individual Students</span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-text mb-4">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-text mb-4 text-balance">
               Choose Your Preparation
               <br />
               <span className="gradient-text">Journey</span>

@@ -9,11 +9,8 @@ import {
   Calculator,
   MessageSquare,
   BarChart3,
-  Award,
-  Clock,
   Target,
   Zap,
-  BookOpen,
   TrendingUp,
 } from "lucide-react"
 import { StatsCard } from "@/components/ui/stats-card"
@@ -98,7 +95,7 @@ export function Dashboard({ user, progress }: DashboardProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="container-layout py-8">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,7 +109,7 @@ export function Dashboard({ user, progress }: DashboardProps) {
           </p>
         </motion.div>
 
-        <div className="flex gap-2 mb-6 p-1 bg-gray-100 rounded-xl w-fit">
+        <div className="flex flex-wrap gap-2 mb-6 p-1 bg-gray-100 rounded-xl w-fit">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -233,12 +230,12 @@ export function Dashboard({ user, progress }: DashboardProps) {
               />
             </div>
 
-            <div className="bg-gradient-to-r from-primary to-primary-dark rounded-2xl p-6 text-text">
-              <div className="flex items-center justify-between">
+            <div className="bg-linear-to-r from-primary to-primary-dark rounded-2xl p-6 text-text">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-semibold mb-1">Continue Your Journey</h3>
                   <p className="text-text/80 text-sm">
-                    You're on Level {progress.currentLevel}. Complete {progress.levels[progress.currentLevel - 1]?.interviewsRequired - progress.levels[progress.currentLevel - 1]?.interviewsCompleted || 0} more interviews to unlock the next level.
+                    You&apos;re on Level {progress.currentLevel}. Complete {progress.levels[progress.currentLevel - 1]?.interviewsRequired - progress.levels[progress.currentLevel - 1]?.interviewsCompleted || 0} more interviews to unlock the next level.
                   </p>
                 </div>
                 <Button variant="secondary" size="lg">

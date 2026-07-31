@@ -20,6 +20,8 @@
   --color-bg-alt: #F7F9F8;
   --color-bg-card: #FFFFFF;
   --color-bg-input: #FFFFFF;
+  --color-white-light: #FAFBFC;
+  --color-white-mid: #F6F7F8;
 
   --color-surface: #FFFFFF;
   --color-surface-hover: #F9FAFB;
@@ -143,4 +145,51 @@ body {
 .section-divider {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+@layer components {
+  .container-layout {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply relative py-24 md:py-32;
+  }
+
+  .section-header {
+    @apply text-center mb-16;
+  }
+
+  .section-badge {
+    @apply inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4;
+  }
+
+  .section-badge-text {
+    @apply text-xs font-medium text-primary font-mono;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-text-secondary max-w-2xl mx-auto;
+  }
+
+  .card-base {
+    @apply bg-white rounded-lg border border-border;
+  }
+
+  .panel-mid {
+    @apply bg-white-mid rounded-lg border border-border-light;
+  }
+
+  .icon-chip {
+    @apply w-10 h-10 rounded-lg flex items-center justify-center;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl border border-border bg-white text-sm text-text outline-none transition-all;
+    @apply focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
 }

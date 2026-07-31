@@ -13,24 +13,24 @@ const skills = [
 
 export function CommunicationSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-            <span className="text-xs font-medium text-primary font-mono">COMMUNICATION</span>
+          <div className="section-badge">
+            <span className="section-badge-text">COMMUNICATION</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Communicate with <span className="gradient-text">confidence</span>
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+          <p className="section-subtitle">
             AI-powered communication practice covering English fluency, HR communication, group discussions, and more.
           </p>
         </motion.div>
@@ -48,7 +48,7 @@ export function CommunicationSection() {
                 className="flex items-start gap-4 group p-4 rounded-lg hover:bg-white transition-colors"
               >
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
+                  className="icon-chip shrink-0 transition-transform group-hover:scale-110"
                   style={{ backgroundColor: skill.color + "10" }}
                 >
                   <skill.icon size={18} style={{ color: skill.color }} />
@@ -68,7 +68,7 @@ export function CommunicationSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <div className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden">
+            <div className="card-base card-shadow-md overflow-hidden">
               {/* Browser chrome */}
               <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
@@ -76,9 +76,9 @@ export function CommunicationSection() {
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
-                <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
-                    app.edvols.in/communication/session
+                <div className="flex-1 flex justify-center min-w-0">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-65 min-w-0">
+                    <span className="truncate">app.edvols.in/communication/session</span>
                   </div>
                 </div>
               </div>
@@ -97,14 +97,14 @@ export function CommunicationSection() {
                 </div>
 
                 {/* Waveform */}
-                <div className="bg-white-mid rounded-lg p-4 mb-4 border border-border-light">
-                  <div className="flex items-end gap-[3px] h-16 justify-center">
-                    {[...Array(40)].map((_, i) => (
+                <div className="panel-mid p-4 mb-4">
+                  <div className="flex items-end gap-0.75 h-16 justify-center">
+                    {[30, 55, 40, 52, 39, 31, 10, 61, 58, 56, 50, 20, 50, 11, 23, 44, 34, 69, 16, 63, 29, 23, 18, 14, 20, 48, 12, 58, 38, 69, 21, 37, 50, 56, 68, 38, 41, 36, 55, 69].map((h, i) => (
                       <div
                         key={i}
-                        className="w-1.5 bg-secondary/30 rounded-full"
+                        className="flex-1 max-w-1.5 min-w-0 bg-secondary/30 rounded-full"
                         style={{
-                          height: `${Math.random() * 60 + 10}%`,
+                          height: `${h}%`,
                           backgroundColor: i > 30 ? "#52B788" : undefined,
                         }}
                       />

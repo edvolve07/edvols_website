@@ -18,24 +18,24 @@ export function FAQSection() {
   })).filter((cat) => cat.items.length > 0)
 
   return (
-    <section id="faq" className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section id="faq" className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 hero-gradient" />
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="section-header mb-12"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-            <span className="text-xs font-medium text-primary font-mono">FAQ</span>
+          <div className="section-badge">
+            <span className="section-badge-text">FAQ</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+          <p className="section-subtitle">
             Everything you need to know about EDVOLS and our placement preparation platform.
           </p>
         </motion.div>
@@ -74,20 +74,20 @@ export function FAQSection() {
                     <motion.div
                       key={item.q}
                       className={cn(
-                        "bg-white rounded-lg border border-border overflow-hidden transition-all duration-300",
+                        "card-base overflow-hidden transition-all duration-300",
                         isOpen ? "card-shadow-md border-primary/20" : "card-shadow border-border"
                       )}
                     >
                       <button
                         onClick={() => setOpenIndex(isOpen ? null : { cat: catIdx, idx })}
-                        className="w-full flex items-center justify-between p-5 text-left"
+                        className="w-full flex items-center justify-between gap-3 p-5 text-left"
                       >
-                        <span className="text-sm font-semibold text-text pr-4">{item.q}</span>
+                        <span className="flex-1 min-w-0 text-sm font-semibold text-text">{item.q}</span>
                         <motion.div
                           animate={{ rotate: isOpen ? 180 : 0 }}
                           transition={{ duration: 0.2 }}
                         >
-                          <ChevronDown size={18} className="text-muted flex-shrink-0" />
+                          <ChevronDown size={18} className="text-muted shrink-0" />
                         </motion.div>
                       </button>
                       <AnimatePresence>
@@ -116,7 +116,7 @@ export function FAQSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          className="mt-16 text-center bg-gradient-to-br from-primary/5 to-secondary/5 rounded-lg p-8 border border-primary/10"
+          className="mt-16 text-center bg-linear-to-br from-primary/5 to-secondary/5 rounded-lg p-8 border border-primary/10"
         >
           <MessageCircle size={32} className="mx-auto mb-3 text-primary" />
           <h3 className="text-xl font-bold text-text mb-2">Still have questions?</h3>

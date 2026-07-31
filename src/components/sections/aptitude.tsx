@@ -14,24 +14,24 @@ const companies = ["TCS", "Infosys", "Wipro", "Cognizant", "HCL", "Tech Mahindra
 
 export function AptitudeSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
+    <section className="section-padding bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 hero-gradient" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-            <span className="text-xs font-medium text-primary font-mono">APTITUDE</span>
+          <div className="section-badge">
+            <span className="section-badge-text">APTITUDE</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Ace your aptitude tests
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+          <p className="section-subtitle">
             Comprehensive aptitude preparation with quantitative, logical, and verbal reasoning — all with AI-powered analytics.
           </p>
         </motion.div>
@@ -47,10 +47,10 @@ export function AptitudeSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
                 whileHover={{ y: -4 }}
-                className="bg-white rounded-lg p-5 card-shadow border border-border group"
+                className="card-base p-5 card-shadow group"
               >
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center mb-3 transition-transform group-hover:scale-110"
+                  className="icon-chip mb-3 transition-transform group-hover:scale-110"
                   style={{ backgroundColor: cat.color + "10" }}
                 >
                   <cat.icon size={20} style={{ color: cat.color }} />
@@ -69,7 +69,7 @@ export function AptitudeSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <div className="bg-white rounded-lg border border-border card-shadow-md overflow-hidden">
+            <div className="card-base card-shadow-md overflow-hidden">
               {/* Browser chrome */}
               <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
@@ -77,9 +77,9 @@ export function AptitudeSection() {
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
-                <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
-                    app.edvols.in/aptitude/assessment
+                <div className="flex-1 flex justify-center min-w-0">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-65 min-w-0">
+                    <span className="truncate">app.edvols.in/aptitude/assessment</span>
                   </div>
                 </div>
               </div>
@@ -134,7 +134,7 @@ export function AptitudeSection() {
                 </div>
 
                 {/* Stats bar */}
-                <div className="flex items-center justify-between p-3 bg-white-mid rounded-lg border border-border-light">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-white-mid rounded-lg border border-border-light">
                   <div className="flex items-center gap-4 text-[10px] text-text-tertiary font-mono">
                     <span>Attempted: <span className="text-text font-bold">13/14</span></span>
                     <span>Correct: <span className="text-secondary font-bold">11</span></span>
@@ -146,7 +146,7 @@ export function AptitudeSection() {
             </div>
 
             {/* Company patterns */}
-            <div className="mt-4 p-4 bg-white rounded-lg border border-border card-shadow">
+            <div className="mt-4 p-4 card-base card-shadow">
               <div className="text-[10px] font-mono font-bold text-text-tertiary uppercase tracking-wider mb-3">Company Patterns</div>
               <div className="flex flex-wrap gap-2">
                 {companies.map((company) => (

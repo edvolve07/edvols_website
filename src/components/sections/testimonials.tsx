@@ -1,14 +1,14 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import { Quote, ChevronLeft, ChevronRight, BadgeCheck } from "lucide-react"
 import { TESTIMONIALS } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 export function TestimonialsSection() {
   const [current, setCurrent] = useState(0)
-  const [direction, setDirection] = useState(0)
+  const [, setDirection] = useState(0)
 
   const next = useCallback(() => {
     setDirection(1)
@@ -25,31 +25,25 @@ export function TestimonialsSection() {
     return () => clearInterval(interval)
   }, [next])
 
-  const variants = {
-    enter: (dir: number) => ({ x: dir > 0 ? 200 : -200, opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (dir: number) => ({ x: dir > 0 ? -200 : 200, opacity: 0 }),
-  }
-
   return (
-    <section id="testimonials" className="relative py-24 md:py-32 bg-[#F7F9F8] overflow-hidden">
+    <section id="testimonials" className="section-padding bg-bg-alt overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-            <span className="text-xs font-medium text-primary font-mono">SUCCESS STORIES</span>
+          <div className="section-badge">
+            <span className="section-badge-text">SUCCESS STORIES</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Real students. <span className="gradient-text">Real results.</span>
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+          <p className="section-subtitle">
             Verified outcomes from students and institutions across India.
           </p>
         </motion.div>
@@ -62,13 +56,13 @@ export function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.05 }}
-            className="md:col-span-2 bg-white rounded-lg border border-border p-6 card-shadow-md"
+            className="md:col-span-2 card-base p-6 card-shadow-md"
           >
             <Quote size={20} className="text-primary/15 mb-3" />
             <p className="text-base text-text leading-relaxed mb-5">
               &ldquo;{TESTIMONIALS[0].quote}&rdquo;
             </p>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 ${TESTIMONIALS[0].color} rounded-lg flex items-center justify-center text-text font-bold text-xs font-mono`}>
                   {TESTIMONIALS[0].avatar}
@@ -96,13 +90,13 @@ export function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
-              className="bg-white rounded-lg border border-border p-5 card-shadow"
+              className="card-base p-5 card-shadow"
             >
               <Quote size={16} className="text-primary/15 mb-2" />
               <p className="text-xs text-text leading-relaxed mb-4">
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-text font-bold text-[10px] font-mono`}>
                     {testimonial.avatar}
@@ -134,7 +128,7 @@ export function TestimonialsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.2 + i * 0.06 }}
               className={cn(
-                "bg-white rounded-lg border border-border p-5 card-shadow",
+                "card-base p-5 card-shadow",
                 i === 0 && "md:col-span-1"
               )}
             >
@@ -142,7 +136,7 @@ export function TestimonialsSection() {
               <p className="text-xs text-text leading-relaxed mb-4">
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className={`w-9 h-9 ${testimonial.color} rounded-lg flex items-center justify-center text-text font-bold text-[10px] font-mono`}>
                     {testimonial.avatar}
@@ -168,7 +162,7 @@ export function TestimonialsSection() {
         <div className="flex items-center justify-center gap-4">
           <button
             onClick={prev}
-            className="w-9 h-9 bg-white rounded-lg card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
+            className="w-11 h-11 bg-white rounded-lg card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
           >
             <ChevronLeft size={16} />
           </button>
@@ -186,7 +180,7 @@ export function TestimonialsSection() {
           </div>
           <button
             onClick={next}
-            className="w-9 h-9 bg-white rounded-lg card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
+            className="w-11 h-11 bg-white rounded-lg card-shadow border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/20 transition-all"
           >
             <ChevronRight size={16} />
           </button>

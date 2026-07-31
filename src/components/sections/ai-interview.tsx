@@ -68,22 +68,22 @@ export function AIInterviewSection() {
   const [activeInterview, setActiveInterview] = useState(0)
 
   return (
-    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded px-3 py-1.5 mb-4">
+          <div className="section-badge bg-primary/10 border-primary/20">
             <Terminal size={14} className="text-primary" />
-            <span className="text-xs font-medium text-primary font-mono">8 INTERVIEW TYPES · 24 SESSIONS</span>
+            <span className="section-badge-text">8 INTERVIEW TYPES · 24 SESSIONS</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance">
+          <h2 className="section-title">
             Interviews that feel <span className="gradient-text">real</span>
           </h2>
         </motion.div>
@@ -96,15 +96,15 @@ export function AIInterviewSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="bg-white rounded-lg border border-border p-5 card-shadow-md h-full"
+              className="card-base p-5 card-shadow-md h-full"
             >
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div className="flex items-center gap-2">
                   <span className="text-xs font-mono font-bold text-text-tertiary uppercase tracking-wider">Interview Session</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                   <span className="text-[10px] font-mono text-red-500">REC</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {interviews.map((_, i) => (
                     <button
                       key={i}
@@ -129,7 +129,7 @@ export function AIInterviewSection() {
                   transition={{ duration: 0.2 }}
                 >
                   {/* Video interview interface */}
-                  <div className="rounded-lg overflow-hidden border border-border bg-white mb-4">
+                  <div className="card-base overflow-hidden mb-4">
                     {/* Top bar */}
                     <div className="flex items-center justify-between px-3 py-2 bg-white-mid border-b border-gray-200/60">
                       <div className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export function AIInterviewSection() {
                       <span className="text-[10px] font-mono text-text-tertiary">{interviews[activeInterview].duration}</span>
                     </div>
 
-                    <div className="flex min-h-[200px]">
+                    <div className="flex min-h-50">
                       {/* Main video area */}
                       <div className="flex-1 relative">
                         {/* Question as text */}
@@ -170,7 +170,7 @@ export function AIInterviewSection() {
                       </div>
 
                       {/* Analysis sidebar */}
-                      <div className="w-[100px] bg-white-mid border-l border-gray-200/60 p-2 space-y-2">
+                      <div className="w-22.5 sm:w-25 bg-white-mid border-l border-gray-200/60 p-2 space-y-2">
                         <div className="text-[7px] font-mono text-text-tertiary uppercase">Analysis</div>
                         
                         <div className="space-y-1.5">
@@ -201,7 +201,7 @@ export function AIInterviewSection() {
                   </div>
 
                   {/* Feedback panel */}
-                  <div className="flex items-center gap-3 p-3 bg-white-mid rounded-lg border border-border-light">
+                  <div className="panel-mid flex items-center gap-3 p-3">
                     <div className="text-center">
                       <div className="text-xl font-bold font-mono text-secondary">{interviews[activeInterview].overallScore}</div>
                       <div className="text-[8px] text-text-tertiary font-mono">SCORE</div>
@@ -223,7 +223,7 @@ export function AIInterviewSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}
-                className="bg-white rounded-lg p-3 border border-border hover:border-primary/20 hover:card-shadow transition-all duration-200 group cursor-pointer"
+                className="card-base p-3 hover:border-primary/20 hover:card-shadow transition-all duration-200 group cursor-pointer"
               >
                 <div
                   className="w-8 h-8 rounded flex items-center justify-center mb-2 transition-transform group-hover:scale-105"

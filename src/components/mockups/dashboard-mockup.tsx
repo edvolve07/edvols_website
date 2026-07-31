@@ -6,12 +6,9 @@ import {
   Target,
   Mic,
   Code2,
-  Clock,
   Flame,
   ChevronRight,
   BookOpen,
-  Award,
-  ArrowUpRight,
   Activity,
 } from "lucide-react"
 
@@ -41,7 +38,7 @@ const weeklyData = [32, 45, 28, 67, 54, 78, 83]
 
 export function DashboardMockup() {
   return (
-    <div className="bg-white rounded-lg border border-border overflow-hidden card-shadow-lg">
+    <div className="card-base overflow-hidden card-shadow-lg">
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 border-b border-border/60">
         <div className="flex items-center gap-1.5">
@@ -49,19 +46,19 @@ export function DashboardMockup() {
           <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
-        <div className="flex-1 flex justify-center">
-          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-[260px]">
-            <svg className="w-3 h-3 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-            app.edvols.in/dashboard
+        <div className="flex-1 flex justify-center min-w-0">
+          <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-65 min-w-0">
+            <svg className="w-3 h-3 shrink-0 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <span className="truncate">app.edvols.in/dashboard</span>
           </div>
         </div>
-        <div className="w-16" />
+        <div className="w-16 hidden sm:block" />
       </div>
 
       {/* App layout */}
-      <div className="flex min-h-[480px]">
+      <div className="flex min-h-120">
         {/* Sidebar */}
-        <div className="w-[180px] bg-white border-r border-white/5 flex-shrink-0 hidden md:flex flex-col">
+        <div className="w-45 bg-white border-r border-white/5 shrink-0 hidden md:flex flex-col">
           <div className="p-3 border-b border-white/5">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 bg-secondary rounded flex items-center justify-center">
@@ -106,12 +103,12 @@ export function DashboardMockup() {
         {/* Main content */}
         <div className="flex-1 bg-white p-4 space-y-4 overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold text-text">Welcome back, Priya</h2>
               <p className="text-[11px] text-text-tertiary mt-0.5">Continue your placement preparation</p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white rounded border border-border text-[10px] font-mono text-text-secondary">
                 <Flame size={11} className="text-orange-500" />
                 <span className="font-bold text-orange-600">12</span> day streak
@@ -125,7 +122,7 @@ export function DashboardMockup() {
           {/* Stats cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
             {stats.map((stat) => (
-              <div key={stat.label} className="bg-white rounded-lg border border-border p-3 card-shadow">
+              <div key={stat.label} className="card-base p-3 card-shadow">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[10px] text-text-tertiary">{stat.label}</span>
                   <div className="w-5 h-5 rounded flex items-center justify-center" style={{ backgroundColor: stat.color + "10" }}>
@@ -143,12 +140,12 @@ export function DashboardMockup() {
 
           <div className="grid lg:grid-cols-5 gap-3">
             {/* Chart */}
-            <div className="lg:col-span-3 bg-white rounded-lg border border-border p-3 card-shadow">
+            <div className="lg:col-span-3 card-base p-3 card-shadow">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[11px] font-bold text-text">Score Progress</span>
                 <span className="text-[9px] text-text-tertiary font-mono">Last 7 sessions</span>
               </div>
-              <div className="flex items-end gap-1.5 h-[100px]">
+              <div className="flex items-end gap-1.5 h-25">
                 {weeklyData.map((val, i) => (
                   <div key={i} className="flex-1 flex flex-col items-center gap-1">
                     <div
@@ -167,7 +164,7 @@ export function DashboardMockup() {
             </div>
 
             {/* Skills */}
-            <div className="lg:col-span-2 bg-white rounded-lg border border-border p-3 card-shadow">
+            <div className="lg:col-span-2 card-base p-3 card-shadow">
               <span className="text-[11px] font-bold text-text block mb-3">Skill Breakdown</span>
               <div className="space-y-2.5">
                 {skillBars.map((skill) => (
@@ -186,7 +183,7 @@ export function DashboardMockup() {
           </div>
 
           {/* Recent activity */}
-          <div className="bg-white rounded-lg border border-border p-3 card-shadow">
+          <div className="card-base p-3 card-shadow">
             <div className="flex items-center justify-between mb-2.5">
               <span className="text-[11px] font-bold text-text">Recent Sessions</span>
               <span className="text-[9px] text-secondary font-medium cursor-pointer flex items-center gap-0.5">View all <ChevronRight size={9} /></span>

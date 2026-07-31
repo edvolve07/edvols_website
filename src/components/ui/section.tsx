@@ -11,7 +11,7 @@ interface SectionProps {
 
 export function Section({ children, className, id }: SectionProps) {
   return (
-    <section id={id} className={cn("relative py-24 md:py-32", className)}>
+    <section id={id} className={cn("section-padding", className)}>
       {children}
     </section>
   )
@@ -37,15 +37,15 @@ export function SectionHeader({
       className={cn("max-w-3xl mb-16", center && "mx-auto text-center")}
     >
       {badge && (
-        <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-          <span className="text-xs font-medium text-primary font-mono">{badge}</span>
+        <div className="section-badge">
+          <span className="section-badge-text">{badge}</span>
         </div>
       )}
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text text-balance leading-[1.1]">
+      <h2 className="section-title">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-5 text-base md:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
+        <p className="section-subtitle mt-5 text-base md:text-lg leading-relaxed">
           {subtitle}
         </p>
       )}

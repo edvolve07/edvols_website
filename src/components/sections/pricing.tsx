@@ -17,24 +17,24 @@ export function PricingSection() {
   const [expandedPlan, setExpandedPlan] = useState<string | null>(null)
 
   return (
-    <section id="pricing" className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section id="pricing" className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-layout">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="section-header"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded px-3 py-1.5 mb-4">
-            <span className="text-xs font-medium text-primary font-mono">PRICING</span>
+          <div className="section-badge">
+            <span className="section-badge-text">PRICING</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-text leading-[1.1] text-balance mb-5">
+          <h2 className="section-title mb-5">
             Simple, transparent pricing
           </h2>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+          <p className="section-subtitle">
             Start free. Upgrade when you need more interviews and advanced features.
           </p>
         </motion.div>
@@ -56,7 +56,7 @@ export function PricingSection() {
               )}
             >
               {plan.popular && (
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-amber to-secondary" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-primary via-amber to-secondary" />
               )}
 
               <div className="p-6">
@@ -74,7 +74,7 @@ export function PricingSection() {
                 </div>
 
                 <div className="mb-4">
-                  <div className="flex items-baseline gap-1">
+                  <div className="flex flex-wrap items-baseline gap-1">
                     <span className="text-4xl font-extrabold text-text font-mono tracking-tight">{plan.priceLabel}</span>
                     <span className="text-sm text-text-secondary font-mono">{plan.period}</span>
                   </div>
@@ -96,7 +96,7 @@ export function PricingSection() {
                 <div className="space-y-2.5 mb-5">
                   {plan.features.map((feature) => (
                     <div key={feature} className="flex items-start gap-2.5">
-                      <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0 mt-0.5 bg-secondary/10">
+                      <div className="w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 bg-secondary/10">
                         <Check size={12} className="text-secondary" strokeWidth={3} />
                       </div>
                       <span className="text-sm text-text">{feature}</span>
@@ -139,16 +139,16 @@ export function PricingSection() {
               >
                 <button
                   onClick={() => setExpandedPlan(isExpanded ? null : plan.id)}
-                  className="w-full flex items-center justify-between p-4 text-left"
+                  className="w-full flex items-center justify-between gap-4 p-4 text-left"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <h3 className="text-sm font-bold text-text">{plan.name}</h3>
                       {plan.popular && (
                         <span className="px-1.5 py-0.5 bg-primary/10 text-primary text-[8px] font-mono font-bold rounded">POPULAR</span>
                       )}
                     </div>
-                    <div className="flex items-baseline gap-1 mt-1">
+                    <div className="flex flex-wrap items-baseline gap-1 mt-1">
                       <span className="text-xl font-extrabold text-text font-mono">{plan.priceLabel}</span>
                       <span className="text-xs text-text-secondary font-mono">{plan.period}</span>
                     </div>
@@ -161,7 +161,7 @@ export function PricingSection() {
                     <div className="space-y-2 mb-4">
                       {plan.features.map((feature) => (
                         <div key={feature} className="flex items-start gap-2">
-                          <Check size={14} className="text-secondary mt-0.5 flex-shrink-0" strokeWidth={3} />
+                          <Check size={14} className="text-secondary mt-0.5 shrink-0" strokeWidth={3} />
                           <span className="text-xs text-text">{feature}</span>
                         </div>
                       ))}

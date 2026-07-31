@@ -113,7 +113,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
             </motion.div>
             <h2 className="text-2xl font-bold text-text mb-3">Welcome to EDVOLS!</h2>
             <p className="text-text-secondary mb-6">
-              Let's set up your profile to personalize your placement preparation journey.
+              Let&apos;s set up your profile to personalize your placement preparation journey.
             </p>
             <p className="text-sm text-text-secondary">
               This will take less than 2 minutes
@@ -137,7 +137,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                   value={data.name}
                   onChange={(e) => setData({ ...data, name: e.target.value })}
                   placeholder="Enter your full name"
-                  className="w-full px-4 py-3 rounded-xl border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className="form-input"
                 />
               </div>
               <div>
@@ -147,7 +147,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                   value={data.phone}
                   onChange={(e) => setData({ ...data, phone: e.target.value })}
                   placeholder="+91 98765 43210"
-                  className="w-full px-4 py-3 rounded-xl border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className="form-input"
                 />
               </div>
             </div>
@@ -175,10 +175,10 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                     })
                   }
                   placeholder="Enter your college/university name"
-                  className="w-full px-4 py-3 rounded-xl border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className="form-input"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-text mb-1">Degree</label>
                   <select
@@ -189,7 +189,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                         education: { ...data.education, degree: e.target.value },
                       })
                     }
-                    className="w-full px-4 py-3 rounded-xl border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white"
+                    className="form-input"
                   >
                     <option value="">Select</option>
                     {degrees.map((d) => (
@@ -207,7 +207,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                         education: { ...data.education, branch: e.target.value },
                       })
                     }
-                    className="w-full px-4 py-3 rounded-xl border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white"
+                    className="form-input"
                   >
                     <option value="">Select</option>
                     {branches.map((b) => (
@@ -353,9 +353,9 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
             >
               <CheckCircle size={40} className="text-green-600" />
             </motion.div>
-            <h2 className="text-2xl font-bold text-text mb-3">You're All Set!</h2>
+            <h2 className="text-2xl font-bold text-text mb-3">You&apos;re All Set!</h2>
             <p className="text-text-secondary mb-6">
-              Your profile is ready. We've personalized your journey based on your goals.
+              Your profile is ready. We&apos;ve personalized your journey based on your goals.
             </p>
             <div className="bg-primary/5 rounded-2xl p-4 text-left mb-6">
               <h4 className="font-semibold text-text mb-2">Your Personalized Plan:</h4>
@@ -423,7 +423,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
             </h3>
           </div>
 
-          <div className="p-6 min-h-[320px]">
+          <div className="p-6 min-h-80">
             <AnimatePresence mode="wait">{renderStep()}</AnimatePresence>
           </div>
 

@@ -61,8 +61,8 @@ function EnterpriseInquiryForm({ isOpen, onClose, planName }: { isOpen: boolean;
               </div>
             ) : (
               <>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
                       <Building2 size={20} className="text-primary" />
                     </div>
@@ -74,15 +74,15 @@ function EnterpriseInquiryForm({ isOpen, onClose, planName }: { isOpen: boolean;
                   <button onClick={onClose} className="p-1 hover:bg-primary/5 rounded-lg transition-colors"><X size={20} /></button>
                 </div>
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <Input label="Institution Name" placeholder="e.g. ABC Engineering College" value={form.institutionName} onChange={(e) => setForm({ ...form, institutionName: e.target.value })} required />
                     <Input label="Contact Person" placeholder="Full name" value={form.contactPerson} onChange={(e) => setForm({ ...form, contactPerson: e.target.value })} required />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <Input label="Email" type="email" placeholder="principal@institution.edu" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
                     <Input label="Phone" placeholder="+91 98765 43210" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required />
                   </div>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <Input label="No. of Students" type="number" placeholder="e.g. 5000" value={form.studentCount} onChange={(e) => setForm({ ...form, studentCount: e.target.value })} required />
                     <Input label="City" placeholder="e.g. Mumbai" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} required />
                     <Input label="State" placeholder="e.g. Maharashtra" value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} required />
@@ -117,7 +117,7 @@ export default function EnterprisePage() {
       <main className="flex-1">
         <section className="relative pt-32 pb-24 overflow-hidden">
           <div className="absolute inset-0 hero-gradient" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative container-layout">
             <AnimatedSection>
               <div className="max-w-3xl mx-auto text-center">
                 <div className="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-6">
@@ -178,7 +178,7 @@ export default function EnterprisePage() {
 
         <Section id="enterprise-plans">
           <SectionBackground variant="grid" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-layout">
             <SectionHeader
               badge="Plans"
               title="Subscription Models"
@@ -222,7 +222,7 @@ export default function EnterprisePage() {
                           { icon: Headphones, label: "Support", value: plan.support },
                         ].map((item) => (
                           <div key={item.label} className="flex items-start gap-3">
-                            <div className="w-5 h-5 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><item.icon size={12} className="text-primary" /></div>
+                            <div className="w-5 h-5 bg-primary/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5"><item.icon size={12} className="text-primary" /></div>
                             <div><span className="text-xs text-text-secondary">{item.label}</span><p className="text-sm font-medium text-primary">{item.value}</p></div>
                           </div>
                         ))}
@@ -258,7 +258,7 @@ export default function EnterprisePage() {
 
         <Section className="bg-white">
           <SectionBackground variant="grid" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-layout">
             <SectionHeader
               badge="Why EDVOLS"
               title="Why Partner with EDVOLS?"
@@ -285,7 +285,7 @@ export default function EnterprisePage() {
           </div>
         </Section>
 
-        <div className="bg-gradient-to-br from-primary to-secondary py-16">
+        <div className="bg-linear-to-br from-primary to-secondary py-16">
           <div className="max-w-3xl mx-auto px-4 text-center">
             <AnimatedSection>
               <h2 className="text-3xl md:text-4xl font-bold text-text mb-4">Ready to Transform Your Institution&apos;s Placements?</h2>

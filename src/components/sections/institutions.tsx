@@ -19,12 +19,12 @@ const departmentData = [
 
 export function InstitutionsSection() {
   return (
-    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
+    <section className="section-padding bg-white overflow-hidden">
       <div className="absolute inset-0 opacity-10"
         style={{ backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0)`, backgroundSize: "40px 40px" }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-layout">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -43,7 +43,7 @@ export function InstitutionsSection() {
               Comprehensive dashboards, analytics, and management tools for colleges, universities, and training institutes.
             </p>
 
-            <div className="flex gap-8 mb-10">
+            <div className="flex flex-wrap gap-6 sm:gap-8 mb-10">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -72,12 +72,12 @@ export function InstitutionsSection() {
                   transition={{ duration: 0.4, delay: 0.4 + i * 0.08 }}
                   className="flex items-center gap-3 group"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-gray-50/80 border border-gray-200/60 flex items-center justify-center flex-shrink-0 group-hover:bg-gray-100/80 transition-colors">
+                  <div className="w-9 h-9 rounded-lg bg-gray-50/80 border border-gray-200/60 flex items-center justify-center shrink-0 group-hover:bg-gray-100/80 transition-colors">
                     <item.icon size={16} className="text-green-400" />
                   </div>
                   <div>
-                    <span className="text-sm font-semibold text-text">{item.title}</span>
-                    <span className="text-sm text-text/40 ml-2">{item.desc}</span>
+                    <span className="block text-sm font-semibold text-text">{item.title}</span>
+                    <span className="block text-sm text-text/40 mt-0.5">{item.desc}</span>
                   </div>
                 </motion.div>
               ))}
@@ -104,7 +104,7 @@ export function InstitutionsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="bg-white rounded-lg border border-border card-shadow-lg overflow-hidden">
+            <div className="card-base card-shadow-lg overflow-hidden">
               {/* Browser chrome */}
               <div className="flex items-center gap-2 px-4 py-2.5 bg-white-mid border-b border-border">
                 <div className="flex items-center gap-1.5">
@@ -112,16 +112,16 @@ export function InstitutionsSection() {
                   <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
                 </div>
-                <div className="flex-1 flex justify-center">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono">
-                    app.edvols.in/admin/dashboard
+                <div className="flex-1 flex justify-center min-w-0">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded border border-border text-[11px] text-text-secondary font-mono max-w-65 min-w-0">
+                    <span className="truncate">app.edvols.in/admin/dashboard</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex min-h-[340px]">
+              <div className="flex min-h-85">
                 {/* Sidebar */}
-                <div className="w-[140px] bg-white border-r border-white/5 p-3 hidden md:block">
+                <div className="w-35 bg-white border-r border-white/5 p-3 hidden md:block">
                   <div className="flex items-center gap-2 mb-4">
                     <div className="w-6 h-6 bg-secondary rounded flex items-center justify-center">
                       <span className="text-primary text-[10px] font-bold font-mono">E</span>
@@ -192,7 +192,7 @@ export function InstitutionsSection() {
 
             {/* Data privacy note */}
             <div className="mt-4 flex items-center gap-2 px-3 py-2 bg-gray-50/80 rounded border border-gray-200/60">
-              <Shield size={12} className="text-green-400 flex-shrink-0" />
+              <Shield size={12} className="text-green-400 shrink-0" />
               <span className="text-[10px] text-text/50 font-mono">
                 All data encrypted at rest and in transit · SOC 2 Type II · GDPR compliant
               </span>

@@ -16,7 +16,6 @@ interface StreakTrackerProps {
 export function StreakTracker({
   currentStreak,
   longestStreak,
-  lastPracticeDate,
   freezeCount,
   maxFreezes,
   weeklyActivity,
