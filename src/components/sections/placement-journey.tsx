@@ -83,6 +83,8 @@ export function PlacementJourney() {
                     "md:gap-0",
                     isLeft ? "md:flex-row" : "md:flex-row-reverse"
                   )}
+                  onMouseEnter={() => setExpandedLevel(level.level)}
+                  onMouseLeave={() => setExpandedLevel(null)}
                 >
                   {/* Timeline node */}
                   <div className="absolute left-6 md:left-1/2 -translate-x-1/2 z-10">
@@ -91,15 +93,15 @@ export function PlacementJourney() {
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setExpandedLevel(isExpanded ? null : level.level)}
                       className={cn(
-                        "w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300",
+                        "group w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300",
                         isExpanded
                           ? cn(nodeActiveColor[level.difficulty], "card-shadow-md")
-                          : cn(nodeColor[level.difficulty], "hover:card-shadow-sm")
+                          : cn(nodeColor[level.difficulty], "hover:card-shadow-sm hover:border-primary/50")
                       )}
                     >
                       <span className={cn(
-                        "text-xs font-bold font-mono",
-                        isExpanded ? "text-text" : "text-slate-300"
+                        "text-xs font-bold font-mono transition-colors duration-300",
+                        isExpanded ? "text-text" : "text-slate-300 group-hover:text-primary"
                       )}>
                         L{level.level}
                       </span>
